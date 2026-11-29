@@ -1,47 +1,21 @@
 # Cesar latest report
 
-- Generated (UTC): 2026-11-29T05:11:37Z
+- Generated (UTC): 2026-11-29T09:54:28Z
 - Source repository: primelayer-dev/Milesign
 - Workflow: milesign-claude-codex-gate
-- Task: FX6C static legal pages
-- Source branch: cez/dac26c78
-- Base ref: origin/main
+- Task: Refresh work-item evidence media
+- Source branch: cez/64a03a60
+- Base ref: origin/main (fetched into FETCH_HEAD)
 - Base SHA: 9f86b3820051cb0b64d2ba668552143fd2e90165
-- Head SHA: ccafd31598fdd43d1da385a7f66cfb50dc5561bb
+- Fetched main SHA: 9f86b3820051cb0b64d2ba668552143fd2e90165
+- Head SHA: a97b51adef74257f23f790f59b294a4e81205821
 - Pull request: none
-- Diff statistics: 8,248 files changed; 14,903,537 insertions; 6,025 deletions
-- Review verdict: CHANGES
 
-## Verified final gate
+## Diff statistics
 
-The recorded final gate measured commit 39a9fdd4ea5dca5e1d0336655807653f1d63358e. Product paths are unchanged between that commit and the head.
+8257 files changed, 14903366 insertions(+), 6035 deletions(-).
 
-| Check | Status | Exit |
-|---|---:|---:|
-| Dependency install (offloaded) | PASS | 0 |
-| Local dependency install | PASS | 0 |
-| React type check | PASS | 0 |
-| Lint | PASS | 0 |
-| Typecheck | PASS | 0 |
-| Criterion suites | PASS | 0 |
-| Full Jest | PASS | 0 |
-| Handoff check | PASS | 0 |
-| Scripts tests | PASS | 0 |
-| Web build | PASS | 0 |
-| Post-build typecheck | PASS | 0 |
-| Localization suites | PASS | 0 |
-| Android export | PASS | 0 |
-| Scope guard | PASS | 0 |
-| Credential tracking guard | PASS | 0 |
-| PEM guard | PASS | 0 |
-| Diff whitespace check | PASS | 0 |
-| Pre-controls clean status | PASS | 0 |
-| Negative controls | PASS | 0 |
-| Post-controls clean status | PASS | 0 |
-
-Test counts: criterion suites 11/11 suites and 657/657 tests; full Jest 398/398 suites and 12,482/12,482 tests; localization 21/21 suites and 1,761/1,761 tests; negative controls 11/11.
-
-## Changed files
+## Changed files (8257)
 
 - .agents/memory/MEMORY.md
 - .agents/memory/milesign-auth-flow.md
@@ -292,13 +266,13 @@ Test counts: criterion suites 11/11 suites and 657/657 tests; full Jest 398/398 
 - artifacts/milesign/__tests__/spec/fx5-list-refresh.test.ts
 - artifacts/milesign/__tests__/spec/fx5-media-thumbnails.test.ts
 - artifacts/milesign/__tests__/spec/fx5-overview-loaders.test.ts
+- artifacts/milesign/__tests__/spec/fx5b-bare-images-sweep.test.ts
+- artifacts/milesign/__tests__/spec/fx5b-work-item-photos.test.ts
 - artifacts/milesign/__tests__/spec/fx6-auth-email-templates.test.ts
 - artifacts/milesign/__tests__/spec/fx6-auth-redirects-locale.test.ts
 - artifacts/milesign/__tests__/spec/fx6-public-site-auth-pages.test.ts
 - artifacts/milesign/__tests__/spec/fx6b-auth-confirm-email-change.test.ts
 - artifacts/milesign/__tests__/spec/fx6b-auth-email-templates.test.ts
-- artifacts/milesign/__tests__/spec/fx6c-public-site-delete-account.test.ts
-- artifacts/milesign/__tests__/spec/fx6c-public-site-legal-pages.test.ts
 - artifacts/milesign/__tests__/spec/h03-matrix-shards.test.ts
 - artifacts/milesign/__tests__/spec/lazy-catalogs.test.ts
 - artifacts/milesign/__tests__/spec/locale-registry.test.ts
@@ -939,8 +913,10 @@ Test counts: criterion suites 11/11 suites and 657/657 tests; full Jest 398/398 
 - artifacts/milesign/release/public-site/auth/confirm/index.html
 - artifacts/milesign/release/public-site/auth/reset-password/index.html
 - artifacts/milesign/release/public-site/auth/strings.js
-- artifacts/milesign/release/public-site/site.css
-- artifacts/milesign/release/publicSiteLegalPages.cjs
+- artifacts/milesign/release/public-site/delete-account/index.html
+- artifacts/milesign/release/public-site/permissions/index.html
+- artifacts/milesign/release/public-site/privacy/index.html
+- artifacts/milesign/release/public-site/terms/index.html
 - artifacts/milesign/release/redact.cjs
 - artifacts/milesign/release/syntheticCheck.cjs
 - artifacts/milesign/release/systemd/milesign-synthetic-check.service
@@ -1397,6 +1373,7 @@ Test counts: criterion suites 11/11 suites and 657/657 tests; full Jest 398/398 
 - docs/production_change_plan_voice_notes.md
 - docs/qa/fx3_offline_regression.md
 - docs/qa/fx5_lists_thumbnails_overview.md
+- docs/qa/fx5b_bare_images.md
 - docs/qa/rc101_internal_testing.md
 - docs/qa/rc102_internal_testing.md
 - docs/release/RELEASE_CANDIDATE.md
@@ -4511,6 +4488,43 @@ Test counts: criterion suites 11/11 suites and 657/657 tests; full Jest 398/398 
 - orchestrator/evidence/FX5-gate/realign.sh
 - orchestrator/evidence/FX5-gate/summarize-logs.py
 - orchestrator/evidence/FX5.json
+- orchestrator/evidence/FX5B-gate/controls-821731b1/C1-still-row-link.log
+- orchestrator/evidence/FX5B-gate/controls-821731b1/C2-video-row-frame.log
+- orchestrator/evidence/FX5B-gate/controls-821731b1/C3-submissions-no-signedat.log
+- orchestrator/evidence/FX5B-gate/controls-821731b1/C4-reviews-no-signedat.log
+- orchestrator/evidence/FX5B-gate/controls-821731b1/C5-review-no-reload.log
+- orchestrator/evidence/FX5B-gate/controls-821731b1/C6-submissions-no-frame-path.log
+- orchestrator/evidence/FX5B-gate/controls-821731b1/C7-video-no-reload.log
+- orchestrator/evidence/FX5B-gate/controls-821731b1/C8-bare-signed-image.log
+- orchestrator/evidence/FX5B-gate/controls-821731b1/C9-doc-row-dropped.log
+- orchestrator/evidence/FX5B-gate/controls-821731b1/controls.txt
+- orchestrator/evidence/FX5B-gate/evidence-coverage.cjs
+- orchestrator/evidence/FX5B-gate/files.txt
+- orchestrator/evidence/FX5B-gate/gate.sh
+- orchestrator/evidence/FX5B-gate/inventory-added.json
+- orchestrator/evidence/FX5B-gate/logs-821731b1/00-clean-tree.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/01-typecheck.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/02-lint.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/03-criterion.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/04-accepted-flow.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/05-localization.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/06-worker.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/07-jest-full.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/08-r39-scope.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/09-no-migration-no-dependency.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/10-accepted-tests.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/11-earlier-evidence-unchanged.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/12-diff-check.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/13-catalogs-unchanged.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/14-evidence-coverage.log
+- orchestrator/evidence/FX5B-gate/logs-821731b1/commit.txt
+- orchestrator/evidence/FX5B-gate/logs-821731b1/exits.txt
+- orchestrator/evidence/FX5B-gate/make-inventory-added.py
+- orchestrator/evidence/FX5B-gate/negative-controls.sh
+- orchestrator/evidence/FX5B-gate/realign-inventory.cjs
+- orchestrator/evidence/FX5B-gate/realign.sh
+- orchestrator/evidence/FX5B-gate/summarize-logs.py
+- orchestrator/evidence/FX5B.json
 - orchestrator/evidence/FX6-gate/TRANSLATE.md
 - orchestrator/evidence/FX6-gate/apply-keys.py
 - orchestrator/evidence/FX6-gate/email-text.json
@@ -4705,37 +4719,6 @@ Test counts: criterion suites 11/11 suites and 657/657 tests; full Jest 398/398 
 - orchestrator/evidence/FX6B-gate/translations/zh-Hans.json
 - orchestrator/evidence/FX6B-gate/translations/zh-Hant.json
 - orchestrator/evidence/FX6B.json
-- orchestrator/evidence/FX6C-gate/files.txt
-- orchestrator/evidence/FX6C-gate/gate.sh
-- orchestrator/evidence/FX6C-gate/inventory-added.json
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/01-install.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/01b-install-local.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/02-check-react-types.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/03-lint.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/04-typecheck.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/05-criterion-suites.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/06-jest-full.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/06b-handoff-check.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/07-scripts-test.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/08-build.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/08b-typecheck-after-build.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/09-localization.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/10-android-export.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/10a-scope.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/10b-no-credential-tracked.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/10c-pem-guard.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/11-git-diff-check.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/12-git-status.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/13-negative-controls.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/14-git-status-final.log
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/commit.txt
-- orchestrator/evidence/FX6C-gate/logs-39a9fdd4/exits.txt
-- orchestrator/evidence/FX6C-gate/make-inventory-added.py
-- orchestrator/evidence/FX6C-gate/negative-controls.sh
-- orchestrator/evidence/FX6C-gate/realign-inventory.cjs
-- orchestrator/evidence/FX6C-gate/realign.sh
-- orchestrator/evidence/FX6C-gate/summarize-logs.sh
-- orchestrator/evidence/FX6C.json
 - orchestrator/evidence/H01-gate/gate.sh
 - orchestrator/evidence/H01-gate/logs/00-sha.txt
 - orchestrator/evidence/H01-gate/logs/01-install.log
@@ -8164,9 +8147,9 @@ Test counts: criterion suites 11/11 suites and 657/657 tests; full Jest 398/398 
 - orchestrator/reports/FX4.md
 - orchestrator/reports/FX4B.md
 - orchestrator/reports/FX5.md
+- orchestrator/reports/FX5B.md
 - orchestrator/reports/FX6.md
 - orchestrator/reports/FX6B.md
-- orchestrator/reports/FX6C.md
 - orchestrator/reports/H01.md
 - orchestrator/reports/H02.md
 - orchestrator/reports/H03.md
@@ -8292,12 +8275,44 @@ Test counts: criterion suites 11/11 suites and 657/657 tests; full Jest 398/398 
 - scripts/package.json
 - scripts/src/retention-purge-workflow.test.ts
 
+## Verified final gate
+
+| Check | Result |
+|---|---|
+| clean tree | exit 0 |
+| typecheck | exit 0 |
+| lint | exit 0 |
+| criterion suites | exit 0 |
+| accepted-flow suites | exit 0 |
+| localization suites | exit 0 |
+| worker readiness | exit 0 |
+| full Jest | exit 0 |
+| R39 scope guard | exit 0 |
+| migration/dependency guard | exit 0 |
+| accepted-test inventory | exit 0 |
+| earlier evidence immutability | exit 0 |
+| diff check | exit 0 |
+| catalog immutability | exit 0 |
+| acceptance evidence coverage | exit 0 |
+
+## Test counts
+
+- Criterion: 7 suites, 189 tests passed.
+- Accepted flow: 47 suites, 1,388 tests passed.
+- Localization: 2 suites, 89 tests passed.
+- Full Jest: 398 suites, 12,472 tests passed.
+- Negative controls: 9 of 9 failed as required.
+
+## Review verdict
+
+Changes required before acceptance; ready for human review. The implementation gate is green, but the acceptance evidence marks the “FX1 suite unedited” criterion verified even though that test file changed. Human disposition of that criterion is required.
+
 ## Remaining risks
 
-- Strict approved-board fidelity is not proven: the required design source directory is absent at both the base and head, while the acceptance test checks implementation-authored classes and tokens. FX6C.A1 therefore lacks independent design-source evidence despite the green runtime gate.
-- Live static-host behavior remains unverified until the owner uploads the bundle and opens all four public URLs.
-- Header links depend on the later public-site landing-page work.
+- Physical-device behavior has not been verified; the planned owner-device check remains.
+- The acceptance criterion and the changed FX1 audit test are inconsistent.
+- The full-size media preview still consumes an expiring signed URL without a refresh path; this was documented as out of scope.
 
 ## Proposed next technical task
 
-**Restore and bind approved site-design evidence for FX6C.** Purpose: close the unsupported strict-fidelity claim before human acceptance. Exact scope: restore the approved site design README, manifest, and the Legal Privacy and Delete Account board files; verify every manifest digest; update only the FX6C board-fidelity tests and, where those source-derived checks expose a mismatch, the legal-page generator and shared site stylesheet. Acceptance criteria: the approved files are present with matching digests; tests derive layout, typography, colors, spacing, logo, card, and footer expectations from those approved sources rather than hard-coded implementation values; both legal-page suites pass; a deliberate board mismatch fails; the full gate remains green. Verification: repository manifest verification; the two FX6C criterion suites; lint; typecheck; full Jest; static public-site build.
+**Add signed-URL refresh to the full-size media preview.** Purpose: prevent an already-open gallery or document image from failing after its signed URL expires. Exact scope: the media preview component, the URL-refresh hook integration needed by that component, and focused preview tests only; do not change tile behavior, navigation, catalogs, schema, dependencies, or production configuration. Acceptance criteria: the preview uses the newest signed URL, refreshes an expired URL on initial draw and retry, preserves the existing failure and external-open behavior when refresh fails, and introduces no visible change while the URL is valid. Verification: focused preview tests, the existing storage-URL audit, typecheck, lint, and full Jest. Owner approval is required because this work is outside FX5B and overlaps the viewer scope.
