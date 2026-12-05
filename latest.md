@@ -1,20 +1,21 @@
 # Cezar latest report
 
-Generated: 2026-12-04T22:30:00Z
+Generated: 2026-12-05T00:34:30Z
 Source repository: primelayer-dev/Milesign
 Workflow: milesign-claude-codex-gate
-Task title: DXF2M live-catalog manifest rebuild
-Source branch: cez/7206350e
+Task title: DX2BM B1-30 reserved measurement
+Source branch: cez/f026e457
 Base ref: main
 Base SHA: 9f86b3820051cb0b64d2ba668552143fd2e90165
-Head SHA: 87aacc73ee57527cedb67e7fb24ca60fc6c01a09
+Head SHA: 71882ca890128b1490b68f68ce0f3414f3aaf1b5
 Pull request: none found for source branch
+Review verdict: not recorded; no pull request or independent review artifact was found in the verified source evidence
 
 ## Diff statistics
 
- 9053 files changed, 15077640 insertions(+), 6085 deletions(-)
+  9071 files changed, 15078364 insertions(+), 6085 deletions(-)
 
-## Changed files (9053)
+## Changed files (9071)
 
 .agents/memory/MEMORY.md
 .agents/memory/milesign-auth-flow.md
@@ -4048,6 +4049,23 @@ orchestrator/evidence/DX2B-gate/realign-inventory.cjs
 orchestrator/evidence/DX2B-gate/realign.sh
 orchestrator/evidence/DX2B-gate/summarize-logs.py
 orchestrator/evidence/DX2B.json
+orchestrator/evidence/DX2BM-gate/controls-f1056bb7/c0-baseline.log
+orchestrator/evidence/DX2BM-gate/controls-f1056bb7/c1-no-slot.log
+orchestrator/evidence/DX2BM-gate/controls-f1056bb7/c2-old-record.log
+orchestrator/evidence/DX2BM-gate/controls-f1056bb7/c3-no-unreserved.log
+orchestrator/evidence/DX2BM-gate/controls-f1056bb7/c4-no-rects.log
+orchestrator/evidence/DX2BM-gate/controls-f1056bb7/c5-below-90.log
+orchestrator/evidence/DX2BM-gate/controls-f1056bb7/commit.txt
+orchestrator/evidence/DX2BM-gate/controls-f1056bb7/exits.txt
+orchestrator/evidence/DX2BM-gate/logs-f1056bb7/00-worker-prepare.log
+orchestrator/evidence/DX2BM-gate/logs-f1056bb7/01-typecheck.log
+orchestrator/evidence/DX2BM-gate/logs-f1056bb7/02-lint.log
+orchestrator/evidence/DX2BM-gate/logs-f1056bb7/03-criterion-and-affected.log
+orchestrator/evidence/DX2BM-gate/logs-f1056bb7/04-full-jest.log
+orchestrator/evidence/DX2BM-gate/logs-f1056bb7/05-scope.log
+orchestrator/evidence/DX2BM-gate/logs-f1056bb7/commit.txt
+orchestrator/evidence/DX2BM-gate/logs-f1056bb7/exits.txt
+orchestrator/evidence/DX2BM.json
 orchestrator/evidence/DXF2-gate/files.txt
 orchestrator/evidence/DXF2-gate/gate.sh
 orchestrator/evidence/DXF2-gate/inventory-added-all.json
@@ -8914,6 +8932,7 @@ orchestrator/reports/DX0.md
 orchestrator/reports/DX1.md
 orchestrator/reports/DX2.md
 orchestrator/reports/DX2B.md
+orchestrator/reports/DX2BM.md
 orchestrator/reports/DXF2.md
 orchestrator/reports/DXF2M.md
 orchestrator/reports/E01.md
@@ -9072,24 +9091,27 @@ scripts/src/retention-purge-workflow.test.ts
 
 ## Verified gates
 
-- PASS: handoff consistency check; exit 0.
-- PASS: evidence coverage check; all DXF2M acceptance IDs covered; exit 0.
-- PASS: typecheck; exit 0.
-- PASS: lint; exit 0.
-- PASS: criterion and affected Jest suites; 13 suites, 259 tests; exit 0.
-- PASS: full Jest; 439 suites, 13,682 passed, 5 skipped, 0 failed; exit 0.
-- PASS: negative controls; 5/5 caught expected regressions.
-- Gate logs were measured on commit a077a2840c8367dd9104fdf31c75b0342c917d67; source freshness check was empty.
+- worker prepare: exit 0; worker online
+- typecheck: exit 0
+- lint: exit 0
+- criterion and affected suites: exit 0; 22 suites passed; 1,043 passed and 5 skipped tests
+- full Jest: exit 0; 439 suites passed; 13,683 passed and 5 skipped tests
+- scope check: exit 0
+- evidence coverage: exit 0; all DX2BM acceptance ids covered
+- negative controls: 5/5 caught
 
-## Review verdict
+## Task result
 
-No pull request or GitHub review verdict exists for this source branch; review is not applicable.
+- B1-30 at 390×844: 94.13 unreserved → 100 reserved; unreserved remains 94.13.
+- All 32 boards were compared in two identical runs; the other 31 boards were unchanged, with zero layout findings.
+- Gate log release asset: dx2bm-gate-logs-f1056bb7.zip; verified SHA256 da2cd597194a000e66b752e8f0b1b34481b61c8f2e6253d539ba8ce8b6936897.
+- Source changes are measurement fixtures, manifests, tests, evidence, report, and generated status only; no product code or dependency change.
 
 ## Remaining risks
 
-- Owner approval and production application remain separate follow-up work; this task left approval null and made no production writes.
-- The manifest is tied to the recorded production snapshot; a changed production catalog requires a fresh read-first and rebuild.
+- No device run applies because this task changes measurement only.
+- B1-30 scores at non-threshold viewports move with the reserved comparison region; rendered pixels are unchanged.
 
 ## Proposed next technical task
 
-Perform DXF2P only after a fresh read-first confirms the catalog and migration preconditions still match the approved manifest, then apply the committed migration in production with the required owner approval. Scope: read-first verification, approval recording, production migration application, and post-apply/rollback evidence; do not alter the migration or manifest. Acceptance: fresh read-only evidence matches the manifest, approval references the exact manifest SHA, apply and rollback complete without drift, and all required production safety gates pass. Verification: the DXF2P criterion suite, migration-history/catalog readback, manifest SHA check, and the repository’s production gate commands.
+DXD: measure the dark B1-30 board using the same accepted scrim-reservation rule. Purpose: close the explicitly recorded remaining DXD risk without changing product pixels. Scope: DXD harness fixture/manifest/report only; no product code, dependency, migration, or deployment. Acceptance: the dark B1-30 reservation is recorded with its owner evidence, two comparison runs are identical, all required layout and threshold checks pass, and the report/evidence file agree. Verification: the DXD criterion suite, the two-run DX comparison, evidence-coverage check, and the standard typecheck/lint/scope gate.
