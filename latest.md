@@ -1,98 +1,59 @@
 # Cezar latest report
 
-- Generated (UTC): 2026-12-06T00:00:00Z
+- Generation time (UTC): 2026-12-06
 - Source repository: primelayer-dev/Milesign
 - Workflow: milesign-claude-codex-gate
-- Task title: DXD dark Simple theme final inspection
-- Source branch: cez/3ab5571d
+- Task title: FX7B server-ended session review
+- Source branch: cez/ff17cc3d
 - Base ref: origin/main
 - Base SHA: 9f86b3820051cb0b64d2ba668552143fd2e90165
-- Head SHA: 92fce278822d84577498d0b73e1519fe3b3b233e
-- Pull request: none found for the source branch
-- Review verdict: changes required
+- Head SHA: d27c22c2e21990ab65fbd1539c36f86956637ff7
+- Pull request: none
 
 ## Diff
 
-The merge-base aggregate contains 9,197 changed files (15,108,535 insertions, 6,085 deletions). The task delta from the assigned integration head f958d6ca031f1aa510a86abbd33ecc9c18d87a93 contains 82 files (22,103 insertions, 271 deletions). The task delta file list is recorded below; gate-summary files are included because they are committed evidence.
+- Aggregate merge-base diff: 9,345 files changed; 15,095,601 insertions and 6,086 deletions.
+- FX7B task-scope diff from 91c42da663327ff3b886ca16230bdd1ac3ca60f6: 7 files changed; 841 insertions and 12 deletions.
 
-```text
-STATUS.md
-artifacts/milesign/__tests__/dx/dx0-results-manifest.test.ts
-artifacts/milesign/__tests__/dx/dx0.render.tsx
-artifacts/milesign/__tests__/dx/dx2-board-colours.test.ts
-artifacts/milesign/__tests__/dx/dx2-harness-navigator.test.ts
-artifacts/milesign/__tests__/dx/dx2-simple-board-scores.test.ts
-artifacts/milesign/__tests__/dx/dxd-dark-scores.test.ts
-artifacts/milesign/__tests__/dx/dxd-dark-tokens.test.ts
-artifacts/milesign/__tests__/dx/dxd-light-scores.test.ts
-artifacts/milesign/__tests__/dx/fixtures/B1-25-LogoutSheet.json
-artifacts/milesign/__tests__/dx/support/dxEntrySeams.tsx
-artifacts/milesign/__tests__/dx/support/dxWorld.ts
-artifacts/milesign/__tests__/spec/req-48.test.ts
-artifacts/milesign/__tests__/spec/splash-and-offline-overview.test.ts
-artifacts/milesign/app.json
-artifacts/milesign/app/onboarding.tsx
-artifacts/milesign/assets/images/splash-icon-dark.png
-artifacts/milesign/components/board/BoardAccountParts.tsx
-artifacts/milesign/components/board/BoardAuth.tsx
-artifacts/milesign/components/board/BoardCard.tsx
-artifacts/milesign/components/board/BoardChat.tsx
-artifacts/milesign/components/board/BoardChoiceList.tsx
-artifacts/milesign/components/board/BoardDialog.tsx
-artifacts/milesign/components/board/BoardEmptyState.tsx
-artifacts/milesign/components/board/BoardEntry.tsx
-artifacts/milesign/components/board/BoardFeed.tsx
-artifacts/milesign/components/board/BoardFirstRun.tsx
-artifacts/milesign/components/board/BoardHeader.tsx
-artifacts/milesign/components/board/BoardLevelChoice.tsx
-artifacts/milesign/components/board/BoardLevelSheet.tsx
-artifacts/milesign/components/board/BoardLevelStep.tsx
-artifacts/milesign/components/board/BoardListRow.tsx
-artifacts/milesign/components/board/BoardPeople.tsx
-artifacts/milesign/components/board/BoardProjectSheet.tsx
-artifacts/milesign/components/board/BoardSimpleParts.tsx
-artifacts/milesign/components/board/BoardStatus.tsx
-artifacts/milesign/components/board/BoardSync.tsx
-artifacts/milesign/components/board/BoardTabBar.tsx
-artifacts/milesign/components/board/boardStyle.ts
-artifacts/milesign/components/ui/Button.tsx
-artifacts/milesign/components/ui/FlowScreen.tsx
-artifacts/milesign/constants/boardPalette.ts
-artifacts/milesign/constants/boardTokens.ts
-artifacts/milesign/constants/colors.ts
-artifacts/milesign/scripts/dx/compare.mjs
-artifacts/milesign/scripts/dx/dxCore.ts
-artifacts/milesign/scripts/dx/renderBrandAssets.mjs
-artifacts/milesign/utils/themeBuilder.ts
-docs/design/dx/README.md
-docs/design/dx/boards/dark/dark-tokens.json
-docs/design/dx/dark_token_sources.md
-docs/design/dx/results/simple-dark.json
-docs/design/dx/results/simple.json
-docs/design/dx/threshold.md
-docs/design/dx/token_sources.json
-docs/localization_inventory.json
-orchestrator/evidence/DXD.json
-orchestrator/reports/DXD.md
-```
+Changed files in the FX7B task scope:
+
+- artifacts/milesign/__tests__/spec/fx7-sync-row-actions.test.tsx
+- artifacts/milesign/__tests__/spec/fx7b-server-ended-session.test.tsx
+- artifacts/milesign/context/AuthContext.tsx
+- artifacts/milesign/lib/accountPurge.ts
+- artifacts/milesign/lib/signInHint.ts
+- orchestrator/evidence/FX7B.json
+- orchestrator/reports/FX7B.md
 
 ## Verified gates
 
-- Fresh acceptance suites via offload: 5 suites passed; 35 tests passed, 1 skipped; 0 failed. `[offload] ran on milesign` with Node v22.23.2.
-- Typecheck: exit 0 on measured commit a8c3a0c6.
-- Lint: exit 0 on measured commit a8c3a0c6.
-- Criterion and affected suites: 29/29 suites, 1,222 passed and 6 skipped; exit 0.
-- Full Jest: 13,746 passed, 6 skipped, 0 failed tests; the command exited 1 because two afterAll concurrency hooks timed out. The two affected suites passed alone, 10/10 tests.
-- Negative controls: 11/11 caught the intended mutations.
-- Scope and whitespace checks: exit 0.
-- Evidence coverage: the committed evidence file contains DXD.A1–DXD.A5 and DXD.R references.
+- Gate measured commit: 9a915a731ea57a3b1b00b9f2f2db81db0602a70f.
+- Typecheck: PASS, exit 0.
+- Lint: PASS, exit 0.
+- Criterion and affected suites: PASS, 33 suites and 1,719 tests passed.
+- Full Jest: PASS, 444 suites; 13,761 passed, 5 skipped, 0 failed.
+- Negative controls: PASS, 5 expected-failure controls; exit 0.
+- R39 and dependency pins: PASS, unchanged.
+- Evidence coverage: PASS, all FX7B acceptance IDs covered.
+- Source worktree: clean after inspection.
+- Heavy checks: offloaded to the configured Mac runner under Node v22.23.2; verified run evidence identifies the offload host as milesign.
 
-## Acceptance status and risks
+## Review verdict
 
-DXD.A1, A3, A4 and A5 are supported by the fresh suites. DXD.A2 is not ready for approval: `simple-dark.json` records B1-25-LogoutSheet at 87.12 when the underlying dark area is counted, while the passing test uses a dark-only reservation introduced as a proposal. Current owner decisions explicitly reserve B1-14, B1-17/18/19 and B1-30, but do not decide B1-25. The committed report and evidence currently mark A2 true despite this unresolved discrepancy, so the source task is not ready for human approval.
+CHANGES REQUESTED. The tested FX7B behavior passes its accepted suites, but the account-deletion screen only schedules deletion and does not itself purge or sign out at `requestOnce`; this does not demonstrate the stated “account deletion purges at once” path. Also, the committed FX7B gate directory contains trimmed log files, `commit.txt`, and `exits.txt`, but no separate per-log summary files as required by the task order.
 
-No device result was claimed. No pull request was found. The source worktree was clean during inspection.
+## Remaining risks
 
-## One proposed next technical task
+- Device behavior remains unverified by Jest and requires RC104 / owner-phone verification.
+- The accepted downside remains: locked data persists until the same account returns or another account triggers the purge gate.
+- No PR was found for the task branch.
 
-Resolve the B1-25 measurement rule and rerun DXD: obtain the coordinator/owner decision for whether the dark-only area beneath B1-25 is reserved; if reserved, record the decision and regenerate the dark manifest and comparison PDF with that rule; if not reserved, keep the area counted and fix or explicitly reject the 87.12 result. Scope: `artifacts/milesign/__tests__/dx/fixtures/B1-25-LogoutSheet.json`, `artifacts/milesign/__tests__/dx/dxd-dark-scores.test.ts`, `docs/design/dx/results/simple-dark.json`, `docs/design/dx/threshold.md`, `orchestrator/reports/DXD.md`, and `orchestrator/evidence/DXD.json` only as needed. Acceptance: an explicit recorded rule, B1-25 meets the threshold under that rule, two dark runs are byte-identical with zero layout findings across seven viewports, and A2/report/evidence agree. Verification: the dark comparison command used by DXD with two runs; `node scripts/dx/verify.mjs`; `pnpm --filter @workspace/milesign exec jest --runInBand artifacts/milesign/__tests__/dx/dxd-dark-scores.test.ts`; evidence-coverage check; and `git diff --check`.
+## Proposed next technical task
+
+Purpose: close the account-deletion and gate-artifact findings without changing the approved recovery behavior.
+
+Exact scope: review `artifacts/milesign/app/delete-account.tsx` and the existing 30-day recovery/cancel flow; implement the owner-approved local purge/sign-out behavior if compatible, otherwise obtain an explicit owner decision; add only the required regression coverage; create the missing committed per-log summary files for the final gate run. Do not change schema, dependencies, R39-pinned files, or visible copy/layout.
+
+Acceptance criteria: account deletion follows the approved immediate-purge rule while recovery/cancel remains correct; app sign-out, account switch, revoke, invitation, and server-ended-session behavior remain passing; every gate log has its required summary with measured commit, result counts, tail, byte size, full-log path, asset name, and sha256; source worktree is clean.
+
+Verification: run the targeted auth/deletion suites, typecheck, lint, R39 guard, the full Jest gate through the configured heavy-run offload, the negative controls, the evidence-coverage check, and `git diff --check`; verify device behavior through RC104 / owner phone.
