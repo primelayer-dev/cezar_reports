@@ -1,109 +1,73 @@
-# Cezar latest report
+# FX10 final inspection
 
-- Generation time (UTC): 2026-12-06T22:19:25Z
+- Generation time (UTC): 2026-12-07T03:36:52Z
 - Source repository: primelayer-dev/Milesign
 - Workflow: milesign-claude-codex-gate
-- Task title: FX9 restore-hint defaults
-- Source branch: cez/36c7a38e
+- Task title: FX10 read error states
+- Source branch: cez/050ad429
 - Base ref: origin/main
 - Base SHA: 9f86b3820051cb0b64d2ba668552143fd2e90165
-- Head SHA: 74d9d501f3a498eafc428979b590b6027611eb39
-- Pull request: none
+- Integration head supplied to the task: 02b86e905d693dcae1b0f2b598fce063f585fe2d
+- Head SHA: edd484e7ce87e7c7defbd0cab18353044fa9c5d7
+- Pull request: none found
+- Review verdict: changes required
 
 ## Diff
 
-- Aggregate merge-base diff: 9,438 files changed; 15,100,203 insertions and 6,086 deletions.
-- FX9 task-scope diff from 47f1c08047319874eb542994796c2ba2ffd6d54e: 57 files changed; 1,188 insertions and 112 deletions.
+Compared with the supplied integration head: 36 files changed, 1,811 insertions, 215 deletions.
 
-Changed files in the FX9 task scope:
+Changed files:
 
 - STATUS.md
-- artifacts/milesign/__tests__/screens/appearance-settings.screen.test.tsx
-- artifacts/milesign/__tests__/spec/fx9-appearance-restore-hint.test.tsx
-- artifacts/milesign/app/settings/appearance.tsx
-- artifacts/milesign/i18n/catalogs/ar.ts
-- artifacts/milesign/i18n/catalogs/cs.ts
-- artifacts/milesign/i18n/catalogs/da.ts
-- artifacts/milesign/i18n/catalogs/de.ts
-- artifacts/milesign/i18n/catalogs/en.ts
-- artifacts/milesign/i18n/catalogs/es-MX.ts
-- artifacts/milesign/i18n/catalogs/es.ts
-- artifacts/milesign/i18n/catalogs/et.ts
-- artifacts/milesign/i18n/catalogs/fr.ts
-- artifacts/milesign/i18n/catalogs/hi.ts
-- artifacts/milesign/i18n/catalogs/hu.ts
-- artifacts/milesign/i18n/catalogs/id.ts
-- artifacts/milesign/i18n/catalogs/it.ts
-- artifacts/milesign/i18n/catalogs/ja.ts
-- artifacts/milesign/i18n/catalogs/ko.ts
-- artifacts/milesign/i18n/catalogs/lt.ts
-- artifacts/milesign/i18n/catalogs/lv.ts
-- artifacts/milesign/i18n/catalogs/nb.ts
-- artifacts/milesign/i18n/catalogs/nl.ts
-- artifacts/milesign/i18n/catalogs/pl.ts
-- artifacts/milesign/i18n/catalogs/pt-BR.ts
-- artifacts/milesign/i18n/catalogs/ro.ts
-- artifacts/milesign/i18n/catalogs/sk.ts
-- artifacts/milesign/i18n/catalogs/sv.ts
-- artifacts/milesign/i18n/catalogs/th.ts
-- artifacts/milesign/i18n/catalogs/tr.ts
-- artifacts/milesign/i18n/catalogs/uk.ts
-- artifacts/milesign/i18n/catalogs/vi.ts
-- artifacts/milesign/i18n/catalogs/zh-Hans.ts
-- artifacts/milesign/i18n/catalogs/zh-Hant.ts
-- docs/i18n_native_review.md
+- artifacts/milesign/__tests__/spec/fx10-read-error-states.test.tsx
+- artifacts/milesign/app/(tabs)/activity.tsx
+- artifacts/milesign/app/(tabs)/calendar.tsx
+- artifacts/milesign/app/project/[id]/stage/[stageId].tsx
+- artifacts/milesign/app/project/[id]/stages.tsx
+- artifacts/milesign/components/project/ActivityFeed.tsx
+- artifacts/milesign/constants/screenStateCoverage.ts
 - docs/localization_inventory.json
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/00-worker-prepare.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/01-typecheck.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/02-lint.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/03-criterion-and-affected.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/04-full-jest.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/05-r39-bytes.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/06-install-local.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/07-negative-controls.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/commit.txt
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/controls/C0-integration-head-47f1c080.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/controls/C1-uk-hint-says-coral.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/controls/C2-one-catalog-says-coral.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/controls/C3-screen-fills-nothing.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/controls/C4-second-colour-literal.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/controls/C5-hint-names-another-preset.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/controls/C6-restore-puts-coral-on-warm.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/controls/C7-hint-with-a-colour-literal.log
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/controls/controls-summary.txt
-- orchestrator/evidence/FX9-gate/logs-ae6159ad/exits.txt
-- orchestrator/evidence/FX9.json
-- orchestrator/reports/FX9.md
+- orchestrator/evidence/FX10-gate/files.txt
+- orchestrator/evidence/FX10-gate/inventory-added.json
+- orchestrator/evidence/FX10-gate/logs-c7384754/00-worker-prepare.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/01-typecheck.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/02-lint.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/03-criterion-and-affected.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/04-full-jest.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/05-r39-bytes.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/06-install-local.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/07-negative-controls.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/commit.txt
+- orchestrator/evidence/FX10-gate/logs-c7384754/controls/C0-integration-head-02b86e90.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/controls/C1-activity-tab-at-head.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/controls/C2-calendar-tab-at-head.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/controls/C3-project-activity-feed-at-head.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/controls/C4-stages-at-head.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/controls/C5-stage-page-at-head.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/controls/C6-calendar-retry-reads-nothing.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/controls/C7-stage-page-error-over-cached-rows.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/controls/C8-stages-rows-without-mark.log
+- orchestrator/evidence/FX10-gate/logs-c7384754/controls/controls-summary.txt
+- orchestrator/evidence/FX10-gate/logs-c7384754/exits.txt
+- orchestrator/evidence/FX10-gate/make-inventory-added.py
+- orchestrator/evidence/FX10-gate/realign-inventory.cjs
+- orchestrator/evidence/FX10-gate/realign.sh
+- orchestrator/evidence/FX10.json
+- orchestrator/reports/FX10.md
 
 ## Verified gates
 
-- Gate measured commit: ae6159ada021e306e3bdcbc96a9ed844cca98bb2.
-- Typecheck: PASS, exit 0.
-- Lint: PASS, exit 0.
-- Criterion and affected suites: PASS, 30 suites and 2,440 tests passed.
-- Full Jest: PASS, 446 suites; 13,783 passed, 5 skipped, 0 failed.
-- Negative controls: PASS, 8 expected-failure controls; exit 0.
-- R39 and dependency pins: PASS, unchanged.
-- Evidence coverage: PASS, FX9.A1, FX9.A9 and FX9.R verified.
-- Source worktree: clean after inspection.
-- Heavy checks: offloaded to the configured Mac runner under Node v22.23.2; verified run evidence identifies the offload host as milesign.
-
-## Review verdict
-
-APPROVE. Independent review reported FX9.A1, FX9.A9 and FX9.R passing; no blocking finding remained.
+- PASS, exit 0: FX10 criterion suite, 1 suite / 22 tests, offloaded to the Milesign Mac on head `edd484e7`.
+- PASS, exit 0: R39 visual guard, 1 suite / 4 tests, offloaded to the Milesign Mac on head `edd484e7`.
+- PASS, exit 0: req-173 handoff suite, 1 suite / 22 tests, offloaded to the Milesign Mac on head `edd484e7`.
+- PASS, exit 0: lint, offloaded to the Milesign Mac on head `edd484e7`.
+- NOT CURRENT: the recorded full gate measured `c7384754896cca52aa7eb9ef74b44c0d83913b56`; the freshness check found product changes after that commit (`activity.tsx` and `stages.tsx`). Its full-jest result (447 suites, 13,805 passed, 5 skipped) is not attributed to this head.
+- Device verification: not performed in this inspection; RC104/owner phone remains required.
 
 ## Remaining risks
 
-- Device behavior remains unverified by Jest and requires RC104 / owner-phone verification.
-- The non-Ukrainian catalog wording was assembled from existing locale labels and was not independently native-speaker reviewed.
-- No pull request was found for the task branch.
+The current committed evidence marks FX10.A1, FX10.A9, and FX10.R verified, but the committed report explicitly says the full gate is stale for this head. A fresh controller gate and commit-bound summaries are required before acceptance. No PR exists.
 
 ## Proposed next technical task
 
-Purpose: perform RC104 device validation of the restored Appearance hint and its wrapping on the approved phone/device matrix.
-
-Exact scope: exercise Settings → Appearance in uk and English, restore defaults from coral/warm/dark saved settings, verify the preview and draft behavior, confirm the rendered hint text and Apply behavior, and record the largest-font narrow-layout result. Do not change source code, catalogs, dependencies, schema, R39-pinned files, or approved layout.
-
-Acceptance criteria: on the owner phone, Restore defaults selects Air accent/background and System mode in the draft; the rendered hint names `#E5484D` and `#FAF8F5`; Apply persists the defaults; the hint does not clip or introduce an approved-board layout deviation; evidence records device, locale, font-size and result.
-
-Verification: follow the RC104 device checklist in the source §10 report; capture owner-phone results for uk and English; compare the source gate evidence for `fx9-appearance-restore-hint.test.tsx`, R39, typecheck, lint and full Jest; report any visual or behavioral discrepancy as a finding rather than converting it to PASS.
+Run the controller's complete FX10 gate on `edd484e7ce87e7c7defbd0cab18353044fa9c5d7`, with scope limited to the existing FX10 gate kit and its current changed files; regenerate outside-worktree logs/summaries and the §10 report/evidence only if the gate passes. Acceptance: every declared gate exits 0 on this exact head, the measured-code freshness check is empty for the product and dependency paths, and the evidence/report agree on the same measured commit. Verify with the controller gate, its freshness and clean-worktree checks, and the criterion/R39 suites.
