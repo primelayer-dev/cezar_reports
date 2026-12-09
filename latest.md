@@ -98,4 +98,103 @@ Exact scope: install only the recorded RC104 AAB through Google Play Internal te
 Acceptance criteria: both devices install version 1.0.4 / versionCode 9; all listed checks pass; any discrepancy is recorded as a blocker with device dimensions and reproduction; no release action is taken.
 
 Verification evidence: candidate record and AAB hash/signature checks; approved-board comparison checklist; two-device screenshots/notes; final clean-worktree and secret-scan checks.
+# Milesign DEP1b final inspection
 
+- Generated (UTC): 2026-12-09T00:24:27Z
+- Source repository: `primelayer-dev/Milesign`
+- Workflow: `milesign-claude-codex-gate`
+- Task title: Update shipped nanoid dependency
+- Source branch: `cez/5c9bedd7`
+- Base ref: `origin/main`
+- Base SHA: `9f86b3820051cb0b64d2ba668552143fd2e90165`
+- Head SHA: `f8d79d3c482e99e35168b6666d0e6aecbed973fb`
+- Pull request: none found for this branch
+
+## Diff
+
+- Task diff from the stated DEP1b base: 47 files changed, 18,042 insertions, 7 deletions.
+- Aggregate diff from the merge base with current `origin/main`: 9,846 files changed, 15,182,867 insertions, 6,091 deletions.
+
+Changed files in the task diff:
+
+```text
+STATUS.md
+artifacts/milesign/__tests__/spec/req-163.test.ts
+orchestrator/evidence/DEP1b-gate/controls-d4e120a8/C1.log
+orchestrator/evidence/DEP1b-gate/controls-d4e120a8/C2.log
+orchestrator/evidence/DEP1b-gate/controls-d4e120a8/C3.log
+orchestrator/evidence/DEP1b-gate/controls-d4e120a8/C4.log
+orchestrator/evidence/DEP1b-gate/controls-d4e120a8/commit.txt
+orchestrator/evidence/DEP1b-gate/controls-d4e120a8/controls.txt
+orchestrator/evidence/DEP1b-gate/controls-d4e120a8/exits.txt
+orchestrator/evidence/DEP1b-gate/gate.sh
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/00-clean-tree.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/01-typecheck.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/02-lint.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/03-criterion.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/04-accepted-flow.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/05-worker.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/06-jest-full.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/07-export-and-inspect.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/08-audit.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/09-triage.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/10-scope.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/11-diff-check.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/12-compare.log
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/commit.txt
+orchestrator/evidence/DEP1b-gate/logs-d4e120a8/exits.txt
+orchestrator/evidence/DEP1b-gate/negative-controls.sh
+orchestrator/evidence/DEP1b-gate/rerun-e6cbec9f/commit.txt
+orchestrator/evidence/DEP1b-gate/rerun-e6cbec9f/exits.txt
+orchestrator/evidence/DEP1b-gate/rerun-e6cbec9f/two-suites-2.log
+orchestrator/evidence/DEP1b-gate/rerun-e6cbec9f/two-suites.log
+orchestrator/evidence/DEP1b-gate/summarize-logs.py
+orchestrator/evidence/DEP1b.json
+orchestrator/evidence/DEP1b/after/bundle-packages.json
+orchestrator/evidence/DEP1b/after/export-and-inspect.log
+orchestrator/evidence/DEP1b/after/nanoid-consumers.json
+orchestrator/evidence/DEP1b/after/pnpm-audit.json
+orchestrator/evidence/DEP1b/after/triage.json
+orchestrator/evidence/DEP1b/before/bundle-packages.json
+orchestrator/evidence/DEP1b/before/export-and-inspect.log
+orchestrator/evidence/DEP1b/before/nanoid-consumers.json
+orchestrator/evidence/DEP1b/before/pnpm-audit.json
+orchestrator/evidence/DEP1b/before/triage.json
+orchestrator/evidence/DEP1b/compare.cjs
+orchestrator/evidence/DEP1b/nanoid-consumers.cjs
+orchestrator/reports/DEP1b.md
+pnpm-lock.yaml
+pnpm-workspace.yaml
+```
+
+## Verified gates
+
+The final gate measured commit `d4e120a8` and completed 13/13 steps with exit 0. The full test run reported 459/459 suites, 13,943 passed tests, and 6 skipped tests. The offloaded checks ran on the configured Mac worker.
+
+| Check | Result | Exit |
+|---|---:|---:|
+| Typecheck | pass | 0 |
+| Lint | pass | 0 |
+| DEP1b criterion suites | 3 suites / 56 tests | 0 |
+| Accepted-flow suites | 3 suites / 65 tests | 0 |
+| Full Jest | 459 suites / 13,943 passed / 6 skipped | 0 |
+| Android export and inspection | pass | 0 |
+| Web export and inspection | pass | 0 |
+| Dependency audit and artifact triage | pass; no new artifact advisory | 0 |
+| Scope and diff checks | pass | 0 |
+| Consumer/package comparison | 12 checks pass | 0 |
+| Negative controls | 4/4 expected failures reproduced | 0 |
+| Evidence coverage | all DEP1b criteria covered | 0 |
+
+A later controller run experienced two screen-suite timeouts under worker load. Both affected suites passed twice on the same head in a focused rerun; this is recorded as an environmental risk, not converted into a gate pass.
+
+## Review and risks
+
+- Review verdict: approve; independent review found no verified defects.
+- The high nanoid advisory is absent from shipped Android and web artifacts.
+- Two decode-uri-component advisories remain unchanged and are owner-accepted until the planned Expo SDK update.
+- The workspace still contains nanoid 3.3.16 for a build-tool path; it is not in the shipped artifacts.
+
+## Proposed next technical task
+
+Refresh the release-candidate SBOM and artifact inventory after DEP1b. Scope: regenerate only the T21 SBOM lock closure and Android/web bundle package inventories for the next release candidate, preserving the approved source tree and recording the nanoid 3.3.20 closure plus the two accepted decode-uri-component advisories. Acceptance: regenerated files are internally consistent, the four shipped consumers resolve nanoid at or above 3.3.18, no new artifact advisory appears, and unrelated product files remain byte-identical. Verification: run the existing T21 SBOM lock-closure and bundle-inspection checks, compare package inventories against the release-candidate baseline, run the dependency triage, and run the repository scope/diff check.
