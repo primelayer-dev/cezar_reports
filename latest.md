@@ -1,126 +1,93 @@
 # Cezar latest report
 
-Generation time (UTC): 2026-12-12T16:45:00Z
+Generation time (UTC): 2026-12-12T20:55:00Z
 Source repository: primelayer-dev/Milesign
 Workflow: milesign-claude-codex-gate
-Task: DX3R2 — owner decisions P1, P3, P4 (light B2-17 over «Файли», calendar confirmation guard, resend only valid invitations)
-Source branch: cez/0590a0e5
+Task: DXF4M — DX4 production manifest rebuilt from a read-only reading of the live catalog (no write)
+Source branch: cez/20f171d4
 Base ref: main
 Base SHA: 9f86b3820051cb0b64d2ba668552143fd2e90165 (merge base with origin/main = origin/main head)
-Task integration baseline: milesign/v1-integration at 4350e74c40f04b50e65032ebde28a6dfc8dfe368
-Head SHA: ddf4bd6a2b2b870a7747596580de02327b2f7f50
-Pull request: none (the branch has no pull request and is not pushed to the remote)
+Task integration baseline: milesign/v1-integration at a0a4302c2590e15cb773e3c5e8b51121c1a1c9fb
+Head SHA: bc69f05fb5a35af604c9e4f6d24415010ea9ea33
+Pull request: none (the branch has no pull request)
 
 ## Diff
 
-Compared with the task integration baseline 4350e74c: 52 files changed, 6747 insertions(+), 842 deletions(-) (4 commits).
-Compared with the merge base with main: 10540 files changed, 15500474 insertions(+), 6220 deletions(-) (2660 commits). This is the whole integration line carrying earlier accepted tasks, not this task's own change.
+Compared with the task integration baseline a0a4302c: 29 files changed, 7417 insertions(+), 49 deletions(-) (3 commits).
+Compared with the merge base with main: 10580 files changed, 15508253 insertions(+), 6220 deletions(-) (2665 commits). This is the whole integration line carrying earlier accepted tasks, not this task's own change; those files are not listed here.
 
 Changed files (against the task integration baseline):
 
 - STATUS.md
-- artifacts/milesign/__tests__/dx/dx0.render.tsx
-- artifacts/milesign/__tests__/dx/dx3-balanced-board-scores.test.ts
-- artifacts/milesign/__tests__/dx/dx3r2-b217-light-ground.test.ts
-- artifacts/milesign/__tests__/dx/dxd3-light-scores.test.ts
-- artifacts/milesign/__tests__/dx/fixtures/B2-17-PhotoCategory.json
-- artifacts/milesign/__tests__/spec/dx3r2-calendar-confirmed-guard.test.ts
-- artifacts/milesign/__tests__/spec/dx3r2-resend-invitation.test.ts
-- artifacts/milesign/__tests__/testUtils/laterPlannedMigrations.ts
-- artifacts/milesign/i18n/serverMessages.ts
-- artifacts/milesign/supabase/migrations/20261113090000_dx3r2_confirmation_guard_and_resend.sql
-- docs/data_model_dictionary.md
-- docs/design/dx/results/balanced.json
-- docs/effects_matrix_d1_d2_d3.md
-- docs/localization_inventory.json
-- orchestrator/evidence/DX3R2-gate/files.txt
-- orchestrator/evidence/DX3R2-gate/gate.sh
-- orchestrator/evidence/DX3R2-gate/inventory-added-all.json
-- orchestrator/evidence/DX3R2-gate/inventory-added.json
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/00-worker-prepare.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/01-typecheck.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/02-lint.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/03-criterion.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/04-affected.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/05-localization.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/06-offline.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/07-full-jest.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/08-android-export.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/09-scope.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/10-handoff-check.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/11-pem-guard.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/12-git-diff-check.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/13-git-status.log
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/commit.txt
-- orchestrator/evidence/DX3R2-gate/logs-6ad7bab2/exits.txt
-- orchestrator/evidence/DX3R2-gate/make-inventory-added.py
-- orchestrator/evidence/DX3R2-gate/realign-inventory.cjs
-- orchestrator/evidence/DX3R2-gate/realign.sh
-- orchestrator/evidence/DX3R2-gate/summarize-logs.py
-- orchestrator/evidence/DX3R2-schema/build-manifest.mjs
-- orchestrator/evidence/DX3R2-schema/local-replay-reading.json
-- orchestrator/evidence/DX3R2-schema/manifest.json
-- orchestrator/evidence/DX3R2-schema/reading.sql
-- orchestrator/evidence/DX3R2-schema/rollback.sql
-- orchestrator/evidence/DX3R2.json
-- orchestrator/evidence/T04L-local/01-local-migration-history.json
-- orchestrator/evidence/T04L-local/02-local-d1-material-delete-activity.json
-- orchestrator/evidence/T04L-local/03-local-d2-nine-indexes.json
-- orchestrator/evidence/T04L-local/04-local-d3-expenses-category.json
-- orchestrator/evidence/T04L-local/env.txt
-- orchestrator/evidence/T18L-restore-rehearsal.json
-- orchestrator/reports/DX3R2.md
+- artifacts/milesign/__tests__/spec/dx4-schema-migrations.test.ts (2 assertions changed, as the criterion allows)
+- artifacts/milesign/__tests__/spec/dxf4m-live-plan.test.ts (new)
+- artifacts/milesign/__tests__/testUtils/dx4LiveCatalog.ts (new)
+- docs/release/dx4_schema_window.md
+- orchestrator/evidence/DX4-schema/build-manifest.mjs
+- orchestrator/evidence/DX4-schema/live-align.sql (new)
+- orchestrator/evidence/DX4-schema/live-read.json (new)
+- orchestrator/evidence/DX4-schema/live-shadow-reading.json (new)
+- orchestrator/evidence/DX4-schema/manifest.json
+- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/C1-a2-replay-catalog.log
+- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/C2-a2-unnamed-entry.log
+- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/C3-a1-no-align.log
+- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/C4-a1-hand-edited-read.log
+- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/C5-a1-approval.log
+- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/commit.txt
+- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/controls.txt
+- orchestrator/evidence/DXF4M-gate/gate.sh
+- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/00-worker-prepare.log
+- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/01-typecheck.log
+- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/02-lint.log
+- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/03-criterion-and-affected.log
+- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/04-full-jest.log
+- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/commit.txt
+- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/exits.txt
+- orchestrator/evidence/DXF4M-gate/negative-controls.sh
+- orchestrator/evidence/DXF4M-gate/summarize-logs.py
+- orchestrator/evidence/DXF4M.json (new)
+- orchestrator/reports/DXF4M.md (new)
 
-Working tree: clean.
+The DX4 migration file, reading.sql, rollback.sql and local-replay-reading.json have an empty diff against the baseline. Rebuilt manifest sha256: ad9609dd21110db76c38eb3c8c88c4f4f32cc4f837c868e9a5761a91f4d85cf8. The production approval is not recorded (approval = null).
 
 ## Verified gates
 
-| Gate | Measured commit | Status | Exit |
+Task gate, measured on commit 40d9f23d. The product paths (artifacts, lib, scripts, lockfile, workspace) have an empty diff from 40d9f23d to the head, so these results apply to the head. All steps ran on the Mac worker.
+
+| Step | Status | Exit | Counts |
 |---|---|---|---|
-| Implementation gate (controller: install, lint, typecheck, full jest, workspace typecheck, build, diff check, status, PEM guard), Mac worker | ddf4bd6a (HEAD) | PASS | 0 |
-| Final gate (same kit, re-run), Mac worker | ddf4bd6a (HEAD) | PASS | 0 |
-| Task gate kit, 14 steps (worker check, typecheck, lint, criterion tests, affected set, localization, offline, full jest, Android export, scope, handoff check, PEM guard, diff check, status) | 6ad7bab2 | PASS, 14 of 14 | 0 each |
-| Evidence coverage check against the live registry (run in this step) | HEAD | PASS: every acceptance id covered | 0 |
-| Product files unchanged between the task gate commit 6ad7bab2 and HEAD (artifacts, lib, scripts, lockfile, workspace file) | 6ad7bab2..HEAD | PASS: no files listed | — |
-| Required byte-identical files (photos screen, media tile, first-look test, req-163 test, every package manifest, lockfile, workspace file, app config) against the baseline | 4350e74c..HEAD | PASS: no files listed | — |
-| New migrations | 4350e74c..HEAD | exactly one added (20261113090000) | — |
+| Worker prepare | PASS | 0 | worker online |
+| Typecheck | PASS | 0 | — |
+| Lint | PASS | 0 | — |
+| Criterion and affected suites | PASS | 0 | 22/22 suites, 388/388 tests |
+| Full jest | PASS | 0 | 491/491 suites; 15611 passed, 9 skipped, 15620 total |
+| Negative controls (5) | all caught | 1 each (expected) | C1–C5 each turn a criterion suite red |
 
-Test counts:
-- Final gate on HEAD: 490 of 490 suites passed; 15,598 tests passed, 9 skipped, 15,607 total.
-- Task gate on 6ad7bab2: full jest 490/490 suites (15,598 passed, 9 skipped). Criterion tests: 15/15 suites (211 passed, 1 skipped). Affected set: 108/108 suites (5,932 passed, 7 skipped). Offline: 7/7 suites (69 tests).
-- Negative control for DX3R2.A2, recorded in the task report: with the trigger removed, 4 tests failed on their assertions.
+Cross-review re-run on the head bc69f05f (Mac worker): both criterion suites PASS, 2/2 suites, 22/22 tests.
 
-The task gate logs are uploaded as a release asset, dx3r2-gate-logs-6ad7bab2.zip (sha256 b5dd51f6…dca38).
+Final automated gate on the head bc69f05f: exit 0, run on the Mac worker. Steps: frozen install, lint, typecheck, full jest, root typecheck, static build ("Build complete"), whitespace diff checks, PEM guard (ok). The output kept from this gate is only its tail, which has no jest count line. Its jest counts are therefore not published here; the counts above come from the task gate.
+
+Evidence-coverage check on the head: "DXF4M: every acceptance id covered", exit 0. The DXF4M.A3 grep (manifestSha256 in the owner window document) matches.
 
 ## Review verdict
 
-Codex was usage-limited, so Claude Opus ran the cross-review. Verdict: approve. It found no defects and changed nothing.
-- It checked the migration, the rollback, the three new criterion tests, the two amended accepted tests (only the named lines), the B2-17 re-measurement and the report hashes.
-- It did not re-run jest itself. It relied on the gate logs and the recorded negative control.
+Cross-review (Claude Opus): approve, no defects. A fresh read-only re-read of production matched the recorded md5 for all 11 catalog keys; migration history was unchanged at 101 rows. The change to the accepted DX4 test is limited to the two assertions the criterion allows, and nothing is weakened. The trigger-order analysis is correct. Nothing was written to production.
 
 ## Remaining risks
 
-1. The migration 20261113090000 is not applied in production. Its manifest has approval null and needs a production window with the owner's access.
-2. The window order is inconsistent. The report says this migration goes with DXF3's window. But its manifest precondition requires DX4's migration 20261112090000, and DX4's manifest names window DXF4. The DX3R and DX3R2 manifests name no window. If DXF3 runs before DXF4, the DX3R2 precondition fails and nothing is written.
-3. Accepted risk noted by review: any trigger-driven update may clear confirmed_by while confirmed_at stays as it is. This is the foreign-key path when an account is deleted. No client role or existing trigger does this.
-4. An owner question is still open: P2 (finding 6/21, the «Приймання робіт» entry on Balanced). Nobody has asked the owner about it yet.
-5. As for all migration tasks, the database checks ran on the local pglite replay, not on a live database.
+- The manifest pins production migration history at 101 rows, newest 20261108090000. DXF3 (the DX3 production window) is ordered before DXF4. If DXF3 is applied first, DXF4's fresh read-first will report drift and block, and this manifest will need another rebuild. The window document says so.
+- The final gate's kept tail has no jest counts. The full-suite counts above come from the task gate on 40d9f23d, which has the same product code.
+- The production apply (DXF4) still needs the owner's approval for this manifest sha256 and a fresh read-first with no drift. Neither has been done.
+- The branch is not merged and has no pull request.
 
-Ready for human review: yes. Both controller gates are green on HEAD. The task gate logs describe the final product code. Evidence coverage is complete, and the review found no defects.
+Ready for human review: yes. All four acceptance criteria are verified, and the tree is clean.
 
 ## Proposed next task (not created)
 
-DXW-ORDER: one plan for the production windows of DX3, DX3R, DX4 and DX3R2 (read-only, no production write).
+**DXF4R — re-base the DX4 manifest on the live catalog after the DXF3 window (only if DXF3 is applied before DXF4).**
 
-Purpose: four schema manifests now have to be applied in a fixed chain: 20261109090000, then 20261110090000, then 20261112090000, then 20261113090000. But their window fields disagree. DX3 names DXF3, DX4 names DXF4, and DX3R and DX3R2 name none. On top of that, DX3R2's precondition already assumes DX4 is applied. This task removes that ambiguity before any window opens.
-
-Scope: only the DX3R, DX4 and DX3R2 schema evidence manifests (the window field and the notes on window order), the production window document for DX3, the registry text of DXF3 and DXF4 if the coordinator approves the order, and one new criterion test. No migration, product code or production access.
-
-Acceptance criteria:
-- Every one of the four manifests names its window.
-- The window order applies the chain in version order.
-- Each manifest's precondition is the postcondition of the manifest before it.
-- A test fails if a manifest's precondition refers to a migration from a later window.
-- The DX3, DX3R, DX4 and DX3R2 migration files keep their bytes.
-
-Verification: the new ordering test, plus the accepted DX3, DX3R, DX4 and DX3R2 schema-migration tests, run alone through the offload runner. Then a scope check showing that no migration or product file changed, and the evidence coverage check.
+- Purpose: keep DXF4 runnable. Its precondition requires history count 101 and newest version 20261108090000, but DXF3, which is ordered first, adds versions 20261109090000 and 20261110090000.
+- Scope: read-only only. Re-run the unchanged DX4 reading.sql against production through the read-only role. Update live-read.json, live-align.sql, live-shadow-reading.json and manifest.json with the same builder. Update manifestSha256 in docs/release/dx4_schema_window.md. Leave the migration file byte-identical and record no approval.
+- Acceptance: the dxf4m-live-plan and dx4-schema-migrations suites pass with the new history count and newest version. The manifest precondition equals the new live read. The window document names the new sha256. approval stays null.
+- Verification: both criterion suites through heavy-run, the evidence-coverage check, and an empty diff for the migration file against its accepted SHA.
+- If DXF4 runs before DXF3, this task is not needed.
