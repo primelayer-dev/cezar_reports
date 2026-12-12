@@ -1,200 +1,156 @@
 # Cezar latest report
 
-Generation time (UTC): 2026-12-08T03:55:28Z
+Generation time (UTC): 2026-12-12T00:21:00Z
 Source repository: primelayer-dev/Milesign
 Workflow: milesign-claude-codex-gate
-Task: RC104 internal-testing candidate inspection
-Source branch: cez/25971bda
+Task: DXD3 — Balanced-level dark theme from the approved dark boards
+Source branch: cez/4e0497d1
 Base ref: main
-Base SHA: 9f86b3820051cb0b64d2ba668552143fd2e90165
-Head SHA: f498fd55d95c1c870c8e01e6ecfec435d3455532
-Pull request: none
+Base SHA: 9f86b3820051cb0b64d2ba668552143fd2e90165 (merge base with origin/main = origin/main head)
+Task integration baseline: milesign/v1-integration at 7b52a2037b89bd29973d49db3b7981e80d094bdc
+Head SHA: 0fbfbc9e68696db243e86e9af6fd330ae48beb3a
+Pull request: none (the branch has no pull request and is not pushed to the remote)
 
 ## Diff
 
-Compared with the task integration baseline 2cea6f2350c6941ca6b2b4d2ced7102fbb026ca2: 54 files changed, 2,488 insertions, 421 deletions.
+Compared with the task integration baseline 7b52a203: 73 files changed, 15403 insertions(+), 378 deletions(-) (9 commits).
+Compared with the merge base with main: 10219 files changed, 15336336 insertions(+), 6127 deletions(-) (2519 commits; this is the whole integration line carrying earlier accepted tasks, not this task's own change).
 
-Changed files:
+Changed files (against the task integration baseline):
 
 - STATUS.md
-- artifacts/milesign/app.json
+- artifacts/milesign/__tests__/dx/dx0.render.tsx
+- artifacts/milesign/__tests__/dx/dx3-balanced-board-scores.test.ts
+- artifacts/milesign/__tests__/dx/dxd-dark-tokens.test.ts
+- artifacts/milesign/__tests__/dx/dxd3-dark-scores.test.ts
+- artifacts/milesign/__tests__/dx/dxd3-light-scores.test.ts
+- artifacts/milesign/__tests__/dx/fixtures/B2-17-PhotoCategory.json
+- artifacts/milesign/__tests__/spec/req-48.test.ts
+- artifacts/milesign/app/project/[id]/index.tsx
+- artifacts/milesign/components/balanced/BalancedProfile.tsx
+- artifacts/milesign/components/balanced/BalancedProject.tsx
+- artifacts/milesign/components/balanced/BalancedProjectStage.tsx
+- artifacts/milesign/components/balanced/BalancedProjectWorkItem.tsx
+- artifacts/milesign/components/board/B2ContractorView.tsx
+- artifacts/milesign/components/board/B2ExpenseForm.tsx
+- artifacts/milesign/components/board/B2Form.tsx
+- artifacts/milesign/components/board/B2Photos.tsx
+- artifacts/milesign/components/board/B2ProjectForm.tsx
+- artifacts/milesign/components/board/B2ProjectStatus.tsx
+- artifacts/milesign/components/board/B2SourceSheet.tsx
+- artifacts/milesign/components/board/B2WorkParts.tsx
+- artifacts/milesign/components/board/BoardAppearance.tsx
+- artifacts/milesign/components/board/BoardHome.tsx
+- artifacts/milesign/components/board/BoardMore.tsx
+- artifacts/milesign/components/board/BoardPeopleBalanced.tsx
+- artifacts/milesign/components/board/BoardProfile.tsx
+- artifacts/milesign/components/board/BoardProjectOverview.tsx
+- artifacts/milesign/components/board/BoardProjectsList.tsx
+- artifacts/milesign/components/board/BoardSearch.tsx
+- artifacts/milesign/components/board/BoardStagesList.tsx
+- artifacts/milesign/components/board/BoardStagesPage.tsx
+- artifacts/milesign/components/board/BoardStagesPageManage.tsx
+- artifacts/milesign/components/board/BoardSyncCentre.tsx
+- artifacts/milesign/components/board/BoardToday.tsx
+- artifacts/milesign/components/board/BoardWorkItem.tsx
+- artifacts/milesign/components/project/CaptureSourceSheet.tsx
+- artifacts/milesign/constants/boardPalette.ts
+- artifacts/milesign/constants/boardTokens.ts
+- artifacts/milesign/scripts/dx/compare.mjs
+- docs/design/dx/README.md
+- docs/design/dx/dark_token_sources.md
+- docs/design/dx/results/balanced-dark.json
+- docs/design/dx/results/balanced.json
+- docs/design/dx/threshold.md
+- docs/design/dx/token_sources.json
 - docs/localization_inventory.json
-- docs/qa/rc103_internal_testing.md
-- docs/qa/rc104_internal_testing.md
-- docs/release/RELEASE_CANDIDATE.md
-- orchestrator/evidence/RC104-gate/gate.sh
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/01-install.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/01b-install-local.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/02-check-react-types.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/03-lint.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/04-typecheck.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/05-criterion-suites.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/06-jest-full.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/06b-handoff-check.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/07-scripts-test.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/08-build.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/08b-typecheck-after-build.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/09-localization.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/10-android-export.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/10a-version-and-scope.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/10a2-base-content.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/10b-no-schema-change.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/10c-candidate-on-disk.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/10d-public-site-zip.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/10e-no-credential-tracked.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/10f-pem-guard.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/11-git-diff-check.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/12-git-status.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/13-negative-controls.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/14-git-status-final.log
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/commit.txt
-- orchestrator/evidence/RC104-gate/logs-7ed526dc/exits.txt
-- orchestrator/evidence/RC104-gate/negative-controls.sh
-- orchestrator/evidence/RC104-gate/summarize-logs.sh
-- orchestrator/evidence/RC104.json
-- orchestrator/evidence/RC104/check-public-site.cjs
-- orchestrator/evidence/RC104/public-site.json
-- orchestrator/evidence/T20-candidate/candidate.json
-- orchestrator/evidence/T20-candidate/logs/00-build.txt
-- orchestrator/evidence/T20-candidate/logs/01-web-export.log
-- orchestrator/evidence/T20-candidate/logs/02b-prebuild-tracked-diff.patch
-- orchestrator/evidence/T20-candidate/logs/03-gradle-bundle.log
-- orchestrator/evidence/T20-candidate/logs/05-merged-AndroidManifest.xml
-- orchestrator/evidence/T20-candidate/logs/06-record.log
-- orchestrator/evidence/T20-candidate/logs/07-leak-check.txt
-- orchestrator/evidence/T20-candidate/verify-nginx.json
-- orchestrator/evidence/T20-candidate/verify-nginx.txt
-- orchestrator/evidence/T21-sbom/bundle-packages.json
-- orchestrator/evidence/T21-sbom/sbom.cdx.json
-- orchestrator/evidence/T21-sbom/secret-scan.json
-- orchestrator/evidence/T21-sbom/vulnerabilities.json
-- orchestrator/reports/RC104.md
-- orchestrator/reports/T21.md
+- docs/qa/fx5b_bare_images.md
+- orchestrator/evidence/DXD3-gate/files.txt
+- orchestrator/evidence/DXD3-gate/gate.sh
+- orchestrator/evidence/DXD3-gate/inventory-added-all.json
+- orchestrator/evidence/DXD3-gate/inventory-added.json
+- orchestrator/evidence/DXD3-gate/logs-804310c7/00-worker-prepare.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/01-typecheck.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/02-lint.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/03-criterion.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/04-affected.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/05-localization.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/06-offline.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/07-full-jest.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/08-android-export.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/09-scope.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/10-handoff-check.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/11-pem-guard.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/12-git-diff-check.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/13-git-status.log
+- orchestrator/evidence/DXD3-gate/logs-804310c7/commit.txt
+- orchestrator/evidence/DXD3-gate/logs-804310c7/exits.txt
+- orchestrator/evidence/DXD3-gate/make-inventory-added.py
+- orchestrator/evidence/DXD3-gate/realign-inventory.cjs
+- orchestrator/evidence/DXD3-gate/realign.sh
+- orchestrator/evidence/DXD3-gate/summarize-logs.py
+- orchestrator/evidence/DXD3.json
+- orchestrator/reports/DXD3.md
+
+Working tree: clean.
 
 ## Verified gates
 
-- Final gate: PASS, 24 steps passed and 0 failed on measured commit 7ed526dc25bc0aaa979e087bced6d37a0c576c3a.
-- Criterion suites: PASS, 8 suites and 170 tests.
-- Full Jest: PASS, 458 suites; 13,909 passed, 6 skipped, 0 failed.
-- Localization: PASS, 22 suites and 1,766 tests.
-- Lint: PASS.
-- Typecheck: PASS.
-- Web build and Android export: PASS.
-- Candidate and signer checks: PASS; candidate metadata and artifact checks matched the recorded release candidate.
-- Gate freshness and clean-worktree checks: PASS.
-- Review verdict: approve.
-- No pull request exists for this branch.
+| Gate | Commit measured | Status | Exit |
+|---|---|---|---|
+| Implementation gate (controller step 1) | earlier head, before the review fix | done | 0 |
+| Final gate, attempt 1 | 9a2fe5f5 | FAILED: 2 localization suites (inventory line anchors stale after the review fix in BoardHome.tsx); 471/473 suites passed | 1 |
+| Final gate, attempt 2: frozen install, lint, typecheck, full jest, workspace typecheck, build, whitespace checks, status check, PEM guard | 0fbfbc9e (HEAD) | PASS, ran on the owner's Mac worker (Node v22.23.2) | 0 |
+| Evidence coverage check (all 5 acceptance ids DXD3.A1–A4, DXD3.R) | HEAD | PASS: every acceptance id covered | 0 |
+| PEM guard | 9 commits since the baseline + working tree | ok | 0 |
+
+Test counts (final gate on HEAD): 473 of 473 suites passed; 15,310 tests passed, 8 skipped, 15,318 total; 0 snapshots.
+
+The final gate's captured output has typecheck "Done" lines for every package and a completed build. Lint has no separate result line in the captured tail. Lint is covered only by the overall exit 0.
+
+Task results recorded in the branch (measured by the implementation agent on fed9bdb8):
+- Dark Balanced boards: 41 of 41 score at least 90 at 390×844, with zero layout findings at all seven viewports and two identical runs.
+- Light re-run: 280 of 287 scores unchanged, 7 higher, none lower.
+- pnpm-lock.yaml, the two R39-pinned files, the R39 guard test, req-163 and supabase/ are unchanged against the baseline (checked with git diff).
+
+## Review verdict
+
+Codex was usage-limited, so Claude Opus ran the cross-review. It found one defect and fixed it: on a dark scheme with the "Повітря" preset and a non-board accent, the N-Home waiting-card link fell to 3.86:1 contrast. Now the board's red is used only when the accent is the board's own value. The review then fixed the stale localization inventory that this fix caused. The final gate is green on HEAD. Neither reviewer has given a written PASS verdict for each criterion.
 
 ## Remaining risks
 
-Internal testing has not started and no real-device verification has been performed. There is no public-release claim, Play Console action, deployment, or production mutation in this task.
+1. Stale committed evidence. The committed section 10 report and the gate-log summaries describe gate 804310c7. The product code changed after that commit: the files that differ between 804310c7 and HEAD in artifacts/ are only artifacts/milesign/components/board/BoardHome.tsx. Under the task's own rule, those logs are out of date. The controller's final gate on HEAD is green, but no task-gate logs, summaries or report text name HEAD. The controller may reject the head for this.
+2. The review fix (BoardHome.tsx) changes the dark link colour only when the accent differs from the board's. The DX dark and light results were not re-run after it. Unchanged scores follow from the code but were not measured.
+3. Two dark boards pass with a small margin: B2-25 scores 90.08 and B2-17 scores 90.17 (both deterministic).
+4. These are web renders with test data. No phone or iPhone result is claimed; the RC105 build on devices is still owed.
+5. Five proposals for the owner are open in the section 10 report. None is built.
 
-## Proposed next technical task
+Ready for human review: not yet. The code and the controller gate are green on HEAD, but the committed report and gate evidence must be refreshed for HEAD first (risk 1).
 
-Purpose: perform owner-controlled Internal testing verification of the RC104 candidate before any release decision.
+## Proposed next task (not created)
 
-Exact scope: install only the recorded RC104 AAB through Google Play Internal testing on two Android phones of different widths; check onboarding language → “Як ти працюєш?” → account → Simple, each Simple screen against its approved board, one-time permissions, A–Z country/currency/time-zone lists with country defaults, larger system font, and the release notes. Do not change product code, production data, Play release state, or public availability.
+**DXD3 evidence refresh for the head (no product change).**
 
-Acceptance criteria: both devices install version 1.0.4 / versionCode 9; all listed checks pass; any discrepancy is recorded as a blocker with device dimensions and reproduction; no release action is taken.
+Purpose: make the committed section 10 report, the gate-log summaries and the DX result claims describe the commit that will be accepted. The cross-review fix in BoardHome.tsx made them stale.
 
-Verification evidence: candidate record and AAB hash/signature checks; approved-board comparison checklist; two-device screenshots/notes; final clean-worktree and secret-scan checks.
-# Milesign DEP1b final inspection
+Scope:
+- orchestrator/evidence/DXD3-gate/logs-<new sha8>/: new summaries, commit.txt and exits.txt.
+- orchestrator/reports/DXD3.md: the gate section, the summary and a note on the review fix.
+- orchestrator/evidence/DXD3.json, only if a reference changes.
+- docs/design/dx/results/balanced-dark.json and balanced.json, only if a re-run changes them.
+- STATUS.md (handoff write).
+- No change under artifacts/, lib/, scripts/, pnpm-lock.yaml or supabase/.
 
-- Generated (UTC): 2026-12-09T00:24:27Z
-- Source repository: `primelayer-dev/Milesign`
-- Workflow: `milesign-claude-codex-gate`
-- Task title: Update shipped nanoid dependency
-- Source branch: `cez/5c9bedd7`
-- Base ref: `origin/main`
-- Base SHA: `9f86b3820051cb0b64d2ba668552143fd2e90165`
-- Head SHA: `f8d79d3c482e99e35168b6666d0e6aecbed973fb`
-- Pull request: none found for this branch
+Acceptance criteria:
+- The task gate kit runs on the new head. All steps exit 0, and full jest passes all suites on the offload worker.
+- With GATE = the measured commit, the diff of artifacts, lib, scripts, pnpm-lock.yaml and pnpm-workspace.yaml between GATE and HEAD is empty.
+- The DX dark and light comparisons are re-run on the head. Dark: 41 of 41 at least 90, zero layout findings, two runs identical. Light: no score below the pre-DXD3 value. Result paths and sha256 are recorded in the report.
+- The report names the review fix and the new gate commit. It names no older gate as current.
+- The evidence coverage check prints that every DXD3 acceptance id is covered.
+- The gate-log zip is uploaded to the draft status release, and the report records its name and sha256.
 
-## Diff
-
-- Task diff from the stated DEP1b base: 47 files changed, 18,042 insertions, 7 deletions.
-- Aggregate diff from the merge base with current `origin/main`: 9,846 files changed, 15,182,867 insertions, 6,091 deletions.
-
-Changed files in the task diff:
-
-```text
-STATUS.md
-artifacts/milesign/__tests__/spec/req-163.test.ts
-orchestrator/evidence/DEP1b-gate/controls-d4e120a8/C1.log
-orchestrator/evidence/DEP1b-gate/controls-d4e120a8/C2.log
-orchestrator/evidence/DEP1b-gate/controls-d4e120a8/C3.log
-orchestrator/evidence/DEP1b-gate/controls-d4e120a8/C4.log
-orchestrator/evidence/DEP1b-gate/controls-d4e120a8/commit.txt
-orchestrator/evidence/DEP1b-gate/controls-d4e120a8/controls.txt
-orchestrator/evidence/DEP1b-gate/controls-d4e120a8/exits.txt
-orchestrator/evidence/DEP1b-gate/gate.sh
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/00-clean-tree.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/01-typecheck.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/02-lint.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/03-criterion.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/04-accepted-flow.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/05-worker.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/06-jest-full.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/07-export-and-inspect.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/08-audit.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/09-triage.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/10-scope.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/11-diff-check.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/12-compare.log
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/commit.txt
-orchestrator/evidence/DEP1b-gate/logs-d4e120a8/exits.txt
-orchestrator/evidence/DEP1b-gate/negative-controls.sh
-orchestrator/evidence/DEP1b-gate/rerun-e6cbec9f/commit.txt
-orchestrator/evidence/DEP1b-gate/rerun-e6cbec9f/exits.txt
-orchestrator/evidence/DEP1b-gate/rerun-e6cbec9f/two-suites-2.log
-orchestrator/evidence/DEP1b-gate/rerun-e6cbec9f/two-suites.log
-orchestrator/evidence/DEP1b-gate/summarize-logs.py
-orchestrator/evidence/DEP1b.json
-orchestrator/evidence/DEP1b/after/bundle-packages.json
-orchestrator/evidence/DEP1b/after/export-and-inspect.log
-orchestrator/evidence/DEP1b/after/nanoid-consumers.json
-orchestrator/evidence/DEP1b/after/pnpm-audit.json
-orchestrator/evidence/DEP1b/after/triage.json
-orchestrator/evidence/DEP1b/before/bundle-packages.json
-orchestrator/evidence/DEP1b/before/export-and-inspect.log
-orchestrator/evidence/DEP1b/before/nanoid-consumers.json
-orchestrator/evidence/DEP1b/before/pnpm-audit.json
-orchestrator/evidence/DEP1b/before/triage.json
-orchestrator/evidence/DEP1b/compare.cjs
-orchestrator/evidence/DEP1b/nanoid-consumers.cjs
-orchestrator/reports/DEP1b.md
-pnpm-lock.yaml
-pnpm-workspace.yaml
-```
-
-## Verified gates
-
-The final gate measured commit `d4e120a8` and completed 13/13 steps with exit 0. The full test run reported 459/459 suites, 13,943 passed tests, and 6 skipped tests. The offloaded checks ran on the configured Mac worker.
-
-| Check | Result | Exit |
-|---|---:|---:|
-| Typecheck | pass | 0 |
-| Lint | pass | 0 |
-| DEP1b criterion suites | 3 suites / 56 tests | 0 |
-| Accepted-flow suites | 3 suites / 65 tests | 0 |
-| Full Jest | 459 suites / 13,943 passed / 6 skipped | 0 |
-| Android export and inspection | pass | 0 |
-| Web export and inspection | pass | 0 |
-| Dependency audit and artifact triage | pass; no new artifact advisory | 0 |
-| Scope and diff checks | pass | 0 |
-| Consumer/package comparison | 12 checks pass | 0 |
-| Negative controls | 4/4 expected failures reproduced | 0 |
-| Evidence coverage | all DEP1b criteria covered | 0 |
-
-A later controller run experienced two screen-suite timeouts under worker load. Both affected suites passed twice on the same head in a focused rerun; this is recorded as an environmental risk, not converted into a gate pass.
-
-## Review and risks
-
-- Review verdict: approve; independent review found no verified defects.
-- The high nanoid advisory is absent from shipped Android and web artifacts.
-- Two decode-uri-component advisories remain unchanged and are owner-accepted until the planned Expo SDK update.
-- The workspace still contains nanoid 3.3.16 for a build-tool path; it is not in the shipped artifacts.
-
-## Proposed next technical task
-
-Refresh the release-candidate SBOM and artifact inventory after DEP1b. Scope: regenerate only the T21 SBOM lock closure and Android/web bundle package inventories for the next release candidate, preserving the approved source tree and recording the nanoid 3.3.20 closure plus the two accepted decode-uri-component advisories. Acceptance: regenerated files are internally consistent, the four shipped consumers resolve nanoid at or above 3.3.18, no new artifact advisory appears, and unrelated product files remain byte-identical. Verification: run the existing T21 SBOM lock-closure and bundle-inspection checks, compare package inventories against the release-candidate baseline, run the dependency triage, and run the repository scope/diff check.
+Verification:
+- the DXD3 gate kit through the offload runner;
+- the criterion suites dx/dxd3-dark-scores, dx/dxd3-light-scores, spec/req-163 and screens/first-look-visual-clarity;
+- the evidence coverage check;
+- the empty-diff check above between GATE and HEAD.
