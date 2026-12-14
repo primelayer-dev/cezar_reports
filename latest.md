@@ -1,93 +1,93 @@
 # Cezar latest report
 
-Generation time (UTC): 2026-12-12T20:55:00Z
-Source repository: primelayer-dev/Milesign
-Workflow: milesign-claude-codex-gate
-Task: DXF4M — DX4 production manifest rebuilt from a read-only reading of the live catalog (no write)
-Source branch: cez/20f171d4
-Base ref: main
-Base SHA: 9f86b3820051cb0b64d2ba668552143fd2e90165 (merge base with origin/main = origin/main head)
-Task integration baseline: milesign/v1-integration at a0a4302c2590e15cb773e3c5e8b51121c1a1c9fb
-Head SHA: bc69f05fb5a35af604c9e4f6d24415010ea9ea33
-Pull request: none (the branch has no pull request)
+- **Generated (UTC):** 2026-12-14T05:36:35Z
+- **Source repository:** primelayer-dev/Milesign
+- **Workflow:** milesign-claude-codex-gate
+- **Task:** RCC — one control native release build after DX5 (checks that the native PDF viewer library builds); audit, no Play upload, no phone
+- **Source branch:** cez/810652dd (not pushed; no pull request)
+- **Base ref / SHA:** milesign/v1-integration @ 14d46d1a7952a48530ecba103c9a002c6e5fdb16 (task base)
+- **Merge base with origin/main:** 9f86b3820051cb0b64d2ba668552143fd2e90165
+- **Head SHA:** a040f4abf56995dfdd736e819253c1eccf1be1c8
+- **Pull request:** none
 
-## Diff
+## Diff statistics
 
-Compared with the task integration baseline a0a4302c: 29 files changed, 7417 insertions(+), 49 deletions(-) (3 commits).
-Compared with the merge base with main: 10580 files changed, 15508253 insertions(+), 6220 deletions(-) (2665 commits). This is the whole integration line carrying earlier accepted tasks, not this task's own change; those files are not listed here.
+- Task diff (base 14d46d1a → head): 25 files changed, 801 insertions, 4 deletions; 5 commits.
+- Aggregate vs origin/main merge base: 10,822 files and 2,939 commits. Almost all of this is the integration line, which hasn't been merged to main yet. It isn't this task's work.
 
-Changed files (against the task integration baseline):
+## Changed files (task diff)
 
-- STATUS.md
-- artifacts/milesign/__tests__/spec/dx4-schema-migrations.test.ts (2 assertions changed, as the criterion allows)
-- artifacts/milesign/__tests__/spec/dxf4m-live-plan.test.ts (new)
-- artifacts/milesign/__tests__/testUtils/dx4LiveCatalog.ts (new)
-- docs/release/dx4_schema_window.md
-- orchestrator/evidence/DX4-schema/build-manifest.mjs
-- orchestrator/evidence/DX4-schema/live-align.sql (new)
-- orchestrator/evidence/DX4-schema/live-read.json (new)
-- orchestrator/evidence/DX4-schema/live-shadow-reading.json (new)
-- orchestrator/evidence/DX4-schema/manifest.json
-- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/C1-a2-replay-catalog.log
-- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/C2-a2-unnamed-entry.log
-- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/C3-a1-no-align.log
-- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/C4-a1-hand-edited-read.log
-- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/C5-a1-approval.log
-- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/commit.txt
-- orchestrator/evidence/DXF4M-gate/controls-40d9f23d/controls.txt
-- orchestrator/evidence/DXF4M-gate/gate.sh
-- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/00-worker-prepare.log
-- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/01-typecheck.log
-- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/02-lint.log
-- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/03-criterion-and-affected.log
-- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/04-full-jest.log
-- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/commit.txt
-- orchestrator/evidence/DXF4M-gate/logs-40d9f23d/exits.txt
-- orchestrator/evidence/DXF4M-gate/negative-controls.sh
-- orchestrator/evidence/DXF4M-gate/summarize-logs.py
-- orchestrator/evidence/DXF4M.json (new)
-- orchestrator/reports/DXF4M.md (new)
-
-The DX4 migration file, reading.sql, rollback.sql and local-replay-reading.json have an empty diff against the baseline. Rebuilt manifest sha256: ad9609dd21110db76c38eb3c8c88c4f4f32cc4f837c868e9a5761a91f4d85cf8. The production approval is not recorded (approval = null).
+| File | Lines |
+|---|---|
+| `STATUS.md` | +1 / -0 |
+| `artifacts/milesign/components/board/BoardRareG5A.tsx` | +2 / -2 |
+| `artifacts/milesign/components/board/BoardRareP.tsx` | +2 / -2 |
+| `orchestrator/evidence/RCC-gate/gate.sh` | +64 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/01-protected-unchanged.log` | +8 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/02-product-diff.log` | +13 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/03-aab-readback.log` | +23 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/04-pdf-renderer-in-aab.log` | +46 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/04b-control-rc104-aab.log` | +8 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/05-autolinking-captured.log` | +15 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/06-no-credential-tracked.log` | +7 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/07-pem-guard.log` | +7 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/07b-handoff-check.log` | +7 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/08-install.log` | +22 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/09-lint.log` | +12 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/10-typecheck.log` | +34 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/11-criterion-suites.log` | +49 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/12-jest-full.log` | +49 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/13-git-diff-check.log` | +6 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/14-git-status.log` | +6 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/commit.txt` | +6 / -0 |
+| `orchestrator/evidence/RCC-gate/logs-93dd95a6/exits.txt` | +18 / -0 |
+| `orchestrator/evidence/RCC-gate/summarize-logs.sh` | +30 / -0 |
+| `orchestrator/evidence/RCC.json` | +23 / -0 |
+| `orchestrator/reports/RCC.md` | +343 / -0 |
 
 ## Verified gates
 
-Task gate, measured on commit 40d9f23d. The product paths (artifacts, lib, scripts, lockfile, workspace) have an empty diff from 40d9f23d to the head, so these results apply to the head. All steps ran on the Mac worker.
+| Gate | Commit | Result |
+|---|---|---|
+| Controller final gate (install, lint, typecheck, full jest, workspace typecheck, build, whitespace check, git status), run on the offload worker | a040f4ab (head) | **PASS**, exit 0 |
+| Full jest in that final gate | a040f4ab | 513/513 suites; 15,971 passed, 10 skipped, 0 failed (15,981 total) |
+| pem-guard (no PEM header literal) | a040f4ab | ok |
+| Evidence coverage check (REC-49), re-run in this step | a040f4ab | "RCC: every acceptance id covered", exit 0 |
+| Protected files (app.json, every package.json, lockfile, workspace file, T20 candidate record, docs/qa) unchanged since base, re-checked in this step | a040f4ab | no diff |
+| Task's own 16-step gate kit | 93dd95a6 | PASS, 16/16 exit 0. It didn't measure the head because the two board files changed after it |
+| Earlier controller final gates | 14d46d1a-based heads before the fix | FAIL: exit 2 (milesign typecheck TS2769, inherited from DX5); exit 1 (req-158 hit its 300 s timeout under -w 4; re-run alone on the same commit, it passed) |
 
-| Step | Status | Exit | Counts |
-|---|---|---|---|
-| Worker prepare | PASS | 0 | worker online |
-| Typecheck | PASS | 0 | — |
-| Lint | PASS | 0 | — |
-| Criterion and affected suites | PASS | 0 | 22/22 suites, 388/388 tests |
-| Full jest | PASS | 0 | 491/491 suites; 15611 passed, 9 skipped, 15620 total |
-| Negative controls (5) | all caught | 1 each (expected) | C1–C5 each turn a criterion suite red |
+## Build result (re-verified in this step)
 
-Cross-review re-run on the head bc69f05f (Mac worker): both criterion suites PASS, 2/2 suites, 22/22 tests.
-
-Final automated gate on the head bc69f05f: exit 0, run on the Mac worker. Steps: frozen install, lint, typecheck, full jest, root typecheck, static build ("Build complete"), whitespace diff checks, PEM guard (ok). The output kept from this gate is only its tail, which has no jest count line. Its jest counts are therefore not published here; the counts above come from the task gate.
-
-Evidence-coverage check on the head: "DXF4M: every acceptance id covered", exit 0. The DXF4M.A3 grep (manifestSha256 in the owner window document) matches.
+- The release AAB was built natively from 14d46d1a with RC104's pipeline: build-candidate script → gradlew bundleRelease, BUILD SUCCESSFUL, 21 min 25 s end to end (Gradle 18 min 49 s).
+- AAB: 57,741,668 bytes, sha256 9f65c68f13d87281841e87d957eaea81f362e6e5169d0cfbfb3b4cbad875b5ca. It stays on the build host, outside the repo.
+- Signer certificate read back from the AAB: CN=Milesign Upload, SHA-256 66:EA:57:37:EA:70:C4:CF:58:D0:E0:74:D7:AC:EF:6B:25:82:1B:51:C6:4E:41:CC:71:83:62:B6:CC:F6:A3:D6.
+- Native part of react-native-pdf-renderer, as reported by the task:
+  - 34 classes in base/dex/classes2.dex.
+  - The library ships no .so of its own; its codegen is in libappmodules.so for arm64-v8a and armeabi-v7a.
+  - PdfRendererPackage is registered in the generated PackageList.
+- Nothing was uploaded to Play and nothing was installed on a device. Production wasn't touched.
 
 ## Review verdict
 
-Cross-review (Claude Opus): approve, no defects. A fresh read-only re-read of production matched the recorded md5 for all 11 catalog keys; migration history was unchanged at 101 rows. The change to the accepted DX4 test is limited to the two assertions the criterion allows, and nothing is weakened. The trigger-order analysis is correct. Nothing was written to production.
+Cross-review (3 rounds): approve after fixes. Round 1 found no defect. Round 2 found an inherited typecheck error and fixed it with a type-only cast. Round 3 corrected the report so it discloses that change. The final gate on the head is green. **Ready for human review.**
 
 ## Remaining risks
 
-- The manifest pins production migration history at 101 rows, newest 20261108090000. DXF3 (the DX3 production window) is ordered before DXF4. If DXF3 is applied first, DXF4's fresh read-first will report drift and block, and this manifest will need another rebuild. The window document says so.
-- The final gate's kept tail has no jest counts. The full-suite counts above come from the task gate on 40d9f23d, which has the same product code.
-- The production apply (DXF4) still needs the owner's approval for this manifest sha256 and a fresh read-first with no drift. Neither has been done.
-- The branch is not merged and has no pull request.
+- The audit task was meant to be read-only for the product, but it contains a **type-only product change** in 2 files (BoardRareG5A.tsx, BoardRareP.tsx: a cast on boxShadow). There's no change to runtime behaviour or appearance. The report discloses it, but a human should accept it explicitly.
+- The task's own committed gate logs measure 93dd95a6, not the head. The head is proven only by the controller final gate.
+- PDF rendering on a real device is unverified. That's left to the final RC105 device tests.
+- The AAB carries RC104's version (1.0.4 / 9), so it must never be uploaded.
+- The req-158 suite runs close to its 300 s timeout under -w 4 (627 s once), so gates can flake.
 
-Ready for human review: yes. All four acceptance criteria are verified, and the tree is clean.
+## Proposed next task (not started)
 
-## Proposed next task (not created)
+**Make milesign typecheck deterministic regardless of whether expo-env.d.ts exists.**
 
-**DXF4R — re-base the DX4 manifest on the live catalog after the DXF3 window (only if DXF3 is applied before DXF4).**
-
-- Purpose: keep DXF4 runnable. Its precondition requires history count 101 and newest version 20261108090000, but DXF3, which is ordered first, adds versions 20261109090000 and 20261110090000.
-- Scope: read-only only. Re-run the unchanged DX4 reading.sql against production through the read-only role. Update live-read.json, live-align.sql, live-shadow-reading.json and manifest.json with the same builder. Update manifestSha256 in docs/release/dx4_schema_window.md. Leave the migration file byte-identical and record no approval.
-- Acceptance: the dxf4m-live-plan and dx4-schema-migrations suites pass with the new history count and newest version. The manifest precondition equals the new live read. The window document names the new sha256. approval stays null.
-- Verification: both criterion suites through heavy-run, the evidence-coverage check, and an empty diff for the migration file against its accepted SHA.
-- If DXF4 runs before DXF3, this task is not needed.
+- **Purpose:** On the base, milesign typecheck passed or failed depending on whether an earlier expo export had generated expo-env.d.ts. That cost RCC one gate round and forced an audit task to touch product files.
+- **Scope:** the milesign typecheck setup (how expo-env.d.ts and its type references are provided), plus a sweep for other style-type errors that only appear with the Expo env types. No behaviour or visual change.
+- **Acceptance criteria:**
+  1. Typecheck gives the same result with and without a prior expo export.
+  2. Typecheck exits 0 at integration head in both states.
+  3. No lint, typecheck or test is weakened.
+- **Verification:** run typecheck through heavy-run on a clean slot; run expo export, then typecheck again; then run lint and the related board suites. Both typecheck runs must exit 0.
