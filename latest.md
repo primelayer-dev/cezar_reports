@@ -13,7 +13,7 @@
 
 ## Diff statistics
 
-- Task diff (base 822d0839 → head): 104 files changed, 35,829 insertions, 27,685 deletions; 7 commits. Most of the line count is the regenerated localization inventory (`docs/localization_inventory.json`, +27,499 / -27,685) and the DX comparison results.
+- Task diff (base 822d0839 → head): 104 files changed, 35,829 insertions, 27,685 deletions; 7 commits. Most of the line count is the regenerated localization inventory (`docs/localization_inventory.json`, +27,868 / -27,316) and the DX comparison results.
 - Aggregate vs origin/main merge base: 10,968 files changed (10,835 added, 132 modified, 1 deleted) across 2,977 commits. Almost all of this is the integration line, which hasn't been merged to main yet. It isn't this task's work, so it isn't listed file by file below.
 - `pnpm-lock.yaml`: unchanged (no new dependency).
 - Working tree: clean.
