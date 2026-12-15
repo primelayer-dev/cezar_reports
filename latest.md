@@ -1,136 +1,196 @@
 # Cezar latest report
 
-- **Generated (UTC):** 2026-12-14T19:02:00Z
+- **Generated (UTC):** 2026-12-15T04:48:19Z
 - **Source repository:** primelayer-dev/Milesign
 - **Workflow:** milesign-claude-codex-gate
-- **Task:** F8 — optional event addressee («Для кого») on the event form, and one visibility rule for Calendar / Home / Today and the project overview (app side; the schema change is listed for DXM)
-- **Source branch:** cez/4d1ae4a3 (not pushed; no pull request)
-- **Base ref / SHA:** milesign/v1-integration @ 4c9cadd304412ee44955d5d5e113a63086bac8b3 (task base)
+- **Task:** DXM — the schema no design level writes: the event addressee (F8), the session-less invitation preview with the invitation card on the sign-in screen (B1-14), and the listings sort «more accepted works first» (B5-11); written and checked on a local replay only, packaged for the DXP production window
+- **Source branch:** cez/a71b0b10 (not pushed; no pull request)
+- **Base ref / SHA:** milesign/v1-integration @ 822d0839ada2b8b64e7d51c268ed4297c52199c9 (task base)
 - **Merge base with origin/main:** 9f86b3820051cb0b64d2ba668552143fd2e90165
-- **Head SHA:** 274ed2faea2abf649684b1e58e08b60963f22c4e
+- **Head SHA:** 3000f2a0a8a8b026f08dca5aaaf3a95e38c086d1
 - **Pull request:** none
-- **Outcome:** **Code DONE, gate green on head. The committed task report is stale.** The final automated gate passed on the head commit. The committed §10 report and gate summaries still describe an earlier gate commit (ed88257d). After that gate, product files changed in a later type-only commit, so the report's "gate freshness is empty" claim is no longer true.
+- **Outcome:** **DONE. Gate green on the head commit, ready for human review.** The final automated gate passed on the head. The agent's own gate ran on 99458e09, and the product paths (artifacts, lib, scripts, lockfile, workspace file) are identical between that commit and the head: the diff between them over those paths is empty. The independent review found no defect. Nothing was applied to production.
 
 ## Diff statistics
 
-- Task diff (base 4c9cadd3 → head): 67 files changed, 2,302 insertions, 130 deletions; 6 commits.
-- Aggregate vs origin/main merge base: 10,852 files and 2,948 commits. Almost all of this is the integration line, which hasn't been merged to main yet. It isn't this task's work.
+- Task diff (base 822d0839 → head): 104 files changed, 35,829 insertions, 27,685 deletions; 7 commits. Most of the line count is the regenerated localization inventory (`docs/localization_inventory.json`, +27,499 / -27,685) and the DX comparison results.
+- Aggregate vs origin/main merge base: 10,968 files changed (10,835 added, 132 modified, 1 deleted) across 2,977 commits. Almost all of this is the integration line, which hasn't been merged to main yet. It isn't this task's work, so it isn't listed file by file below.
+- `pnpm-lock.yaml`: unchanged (no new dependency).
 - Working tree: clean.
 
 ## Changed files (task diff)
 
 | File | Lines |
 |---|---|
-| `STATUS.md` | +1 / -0 |
-| `artifacts/milesign/__tests__/spec/f8-event-addressee.test.tsx` | +399 / -0 |
-| `artifacts/milesign/app/(tabs)/calendar.tsx` | +50 / -17 |
-| `artifacts/milesign/components/board/BoardRareG5A.tsx` | +2 / -2 |
-| `artifacts/milesign/components/board/BoardRareP.tsx` | +2 / -2 |
-| `artifacts/milesign/hooks/useProjectOverview.ts` | +3 / -1 |
-| `artifacts/milesign/i18n/catalogs/ar.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/cs.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/da.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/de.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/en.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/es-MX.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/es.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/et.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/fr.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/hi.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/hu.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/id.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/it.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/ja.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/ko.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/lt.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/lv.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/nb.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/nl.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/pl.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/pt-BR.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/ro.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/sk.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/sv.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/th.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/tr.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/uk.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/vi.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/zh-Hans.ts` | +3 / -0 |
-| `artifacts/milesign/i18n/catalogs/zh-Hant.ts` | +3 / -0 |
-| `artifacts/milesign/services/calendar.ts` | +8 / -3 |
-| `artifacts/milesign/utils/eventAddressee.ts` | +114 / -0 |
-| `docs/design/dx/schema_pending.md` | +2 / -1 |
-| `docs/localization_inventory.json` | +632 / -104 |
-| `orchestrator/evidence/F8-gate/controls-ed88257d/c0-baseline.log` | +46 / -0 |
-| `orchestrator/evidence/F8-gate/controls-ed88257d/c1-no-row.log` | +47 / -0 |
-| `orchestrator/evidence/F8-gate/controls-ed88257d/c2-delivery-label-lost.log` | +47 / -0 |
-| `orchestrator/evidence/F8-gate/controls-ed88257d/c3-sent-not-held.log` | +47 / -0 |
-| `orchestrator/evidence/F8-gate/controls-ed88257d/c4-tabs-user-only.log` | +47 / -0 |
-| `orchestrator/evidence/F8-gate/controls-ed88257d/c5-addressed-for-all.log` | +47 / -0 |
-| `orchestrator/evidence/F8-gate/controls-ed88257d/c6-overview-unfiltered.log` | +47 / -0 |
-| `orchestrator/evidence/F8-gate/controls-ed88257d/c7-creator-listed.log` | +47 / -0 |
-| `orchestrator/evidence/F8-gate/controls-ed88257d/c8-revoked-listed.log` | +47 / -0 |
-| `orchestrator/evidence/F8-gate/controls-ed88257d/c9-delivery-receiver-dropped.log` | +47 / -0 |
-| `orchestrator/evidence/F8-gate/controls-ed88257d/commit.txt` | +1 / -0 |
-| `orchestrator/evidence/F8-gate/controls-ed88257d/exits.txt` | +11 / -0 |
-| `orchestrator/evidence/F8-gate/files.txt` | +34 / -0 |
-| `orchestrator/evidence/F8-gate/inventory-added.json` | +4 / -0 |
-| `orchestrator/evidence/F8-gate/logs-ed88257d/00-worker-prepare.log` | +5 / -0 |
-| `orchestrator/evidence/F8-gate/logs-ed88257d/01-typecheck.log` | +10 / -0 |
-| `orchestrator/evidence/F8-gate/logs-ed88257d/02-lint.log` | +10 / -0 |
-| `orchestrator/evidence/F8-gate/logs-ed88257d/03-criterion-and-affected.log` | +47 / -0 |
-| `orchestrator/evidence/F8-gate/logs-ed88257d/04-full-jest.log` | +47 / -0 |
-| `orchestrator/evidence/F8-gate/logs-ed88257d/05-scope.log` | +44 / -0 |
-| `orchestrator/evidence/F8-gate/logs-ed88257d/commit.txt` | +1 / -0 |
-| `orchestrator/evidence/F8-gate/logs-ed88257d/exits.txt` | +7 / -0 |
-| `orchestrator/evidence/F8-gate/make-inventory-added.py` | +33 / -0 |
-| `orchestrator/evidence/F8-gate/realign-inventory.cjs` | +44 / -0 |
-| `orchestrator/evidence/F8-gate/realign.sh` | +15 / -0 |
-| `orchestrator/evidence/F8.json` | +29 / -0 |
-| `orchestrator/reports/F8.md` | +188 / -0 |
+| `STATUS.md` | +28 / -22 |
+| `artifacts/milesign/__tests__/dx/dxm-invite-preview.test.tsx` | +57 / -0 |
+| `artifacts/milesign/__tests__/dx/dxm-schema-features.test.tsx` | +44 / -0 |
+| `artifacts/milesign/__tests__/dx/fixtures/B1-14-InviteSignIn.json` | +13 / -16 |
+| `artifacts/milesign/__tests__/dx/fixtures/B1-15-InviteJoined.json` | +3 / -4 |
+| `artifacts/milesign/__tests__/dx/support/dxEntrySeams.tsx` | +5 / -2 |
+| `artifacts/milesign/__tests__/screens/dxm-invite-preview.screen.test.tsx` | +233 / -0 |
+| `artifacts/milesign/__tests__/screens/dxm-schema-features.screen.test.tsx` | +276 / -0 |
+| `artifacts/milesign/__tests__/screens/support/d09World.tsx` | +11 / -3 |
+| `artifacts/milesign/__tests__/spec/dx5-g2-notification-types.test.ts` | +3 / -1 |
+| `artifacts/milesign/__tests__/spec/dx5-schema-migrations.test.ts` | +3 / -1 |
+| `artifacts/milesign/__tests__/spec/dxm-schema-migrations.test.ts` | +247 / -0 |
+| `artifacts/milesign/__tests__/spec/f8-event-addressee.test.tsx` | +8 / -6 |
+| `artifacts/milesign/__tests__/spec/req-106.test.ts` | +4 / -0 |
+| `artifacts/milesign/__tests__/spec/req-119.test.ts` | +2 / -0 |
+| `artifacts/milesign/__tests__/spec/req-158.test.ts` | +3 / -1 |
+| `artifacts/milesign/__tests__/spec/req-37.test.ts` | +6 / -0 |
+| `artifacts/milesign/__tests__/spec/req-38.test.ts` | +5 / -0 |
+| `artifacts/milesign/__tests__/spec/req-41.test.ts` | +7 / -1 |
+| `artifacts/milesign/__tests__/spec/req-56.test.ts` | +3 / -0 |
+| `artifacts/milesign/__tests__/spec/req-88.test.ts` | +3 / -1 |
+| `artifacts/milesign/__tests__/testUtils/laterPlannedMigrations.ts` | +4 / -1 |
+| `artifacts/milesign/app/invite.tsx` | +30 / -9 |
+| `artifacts/milesign/i18n/catalogs/ar.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/cs.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/da.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/de.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/en.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/es-MX.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/es.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/et.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/fr.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/hi.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/hu.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/id.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/it.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/ja.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/ko.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/lt.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/lv.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/nb.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/nl.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/pl.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/pt-BR.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/ro.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/sk.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/sv.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/th.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/tr.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/uk.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/vi.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/zh-Hans.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/catalogs/zh-Hant.ts` | +2 / -0 |
+| `artifacts/milesign/i18n/serverMessages.ts` | +1 / -0 |
+| `artifacts/milesign/services/participants.ts` | +7 / -0 |
+| `artifacts/milesign/supabase/migrations/20261215090000_dxm_schema_pending.sql` | +421 / -0 |
+| `artifacts/milesign/types/database.types.ts` | +8 / -0 |
+| `artifacts/milesign/utils/eventAddressee.ts` | +5 / -2 |
+| `artifacts/milesign/utils/marketplace.ts` | +7 / -1 |
+| `artifacts/milesign/utils/offlineDomain.ts` | +3 / -2 |
+| `docs/data_model_dictionary.md` | +4 / -2 |
+| `docs/design/dx/results/simple-batch1.json` | +135 / -263 |
+| `docs/design/dx/schema_pending.md` | +9 / -8 |
+| `docs/design/dx/simple_batch1.md` | +3 / -3 |
+| `docs/effects_matrix_d1_d2_d3.md` | +9 / -2 |
+| `docs/localization_inventory.json` | +27868 / -27316 |
+| `docs/release/dx_schema_window.md` | +47 / -0 |
+| `orchestrator/evidence/DXM-gate/controls-21517137/c1-no-anon-grant.log` | +48 / -0 |
+| `orchestrator/evidence/DXM-gate/controls-21517137/c2-anon-sees-closed-status.log` | +48 / -0 |
+| `orchestrator/evidence/DXM-gate/controls-21517137/c3-card-not-drawn.log` | +48 / -0 |
+| `orchestrator/evidence/DXM-gate/controls-21517137/c4-addressee-held.log` | +48 / -0 |
+| `orchestrator/evidence/DXM-gate/controls-21517137/c5-policy-not-narrowed.log` | +48 / -0 |
+| `orchestrator/evidence/DXM-gate/controls-21517137/c6-rollback-incomplete.log` | +33 / -0 |
+| `orchestrator/evidence/DXM-gate/controls-21517137/commit.txt` | +1 / -0 |
+| `orchestrator/evidence/DXM-gate/controls-21517137/exits.txt` | +7 / -0 |
+| `orchestrator/evidence/DXM-gate/controls.sh` | +26 / -0 |
+| `orchestrator/evidence/DXM-gate/files.txt` | +37 / -0 |
+| `orchestrator/evidence/DXM-gate/gate.sh` | +22 / -0 |
+| `orchestrator/evidence/DXM-gate/inventory-added.json` | +71 / -0 |
+| `orchestrator/evidence/DXM-gate/logs-99458e09/00-worker-prepare.log` | +5 / -0 |
+| `orchestrator/evidence/DXM-gate/logs-99458e09/01-typecheck.log` | +10 / -0 |
+| `orchestrator/evidence/DXM-gate/logs-99458e09/02-lint.log` | +10 / -0 |
+| `orchestrator/evidence/DXM-gate/logs-99458e09/03-criterion-and-affected.log` | +47 / -0 |
+| `orchestrator/evidence/DXM-gate/logs-99458e09/04-full-jest.log` | +47 / -0 |
+| `orchestrator/evidence/DXM-gate/logs-99458e09/05-scope.log` | +44 / -0 |
+| `orchestrator/evidence/DXM-gate/logs-99458e09/commit.txt` | +1 / -0 |
+| `orchestrator/evidence/DXM-gate/logs-99458e09/exits.txt` | +7 / -0 |
+| `orchestrator/evidence/DXM-gate/make-inventory-added.py` | +33 / -0 |
+| `orchestrator/evidence/DXM-gate/realign-inventory.cjs` | +44 / -0 |
+| `orchestrator/evidence/DXM-gate/realign.sh` | +10 / -0 |
+| `orchestrator/evidence/DXM-gate/summarize-logs.py` | +50 / -0 |
+| `orchestrator/evidence/DXM-schema/build-manifest.mjs` | +159 / -0 |
+| `orchestrator/evidence/DXM-schema/local-replay-reading.json` | +2316 / -0 |
+| `orchestrator/evidence/DXM-schema/manifest.json` | +2347 / -0 |
+| `orchestrator/evidence/DXM-schema/reading.sql` | +75 / -0 |
+| `orchestrator/evidence/DXM-schema/rollback.sql` | +251 / -0 |
+| `orchestrator/evidence/DXM.json` | +47 / -0 |
+| `orchestrator/evidence/T04L-local/01-local-migration-history.json` | +6 / -2 |
+| `orchestrator/evidence/T04L-local/02-local-d1-material-delete-activity.json` | +1 / -1 |
+| `orchestrator/evidence/T04L-local/03-local-d2-nine-indexes.json` | +1 / -1 |
+| `orchestrator/evidence/T04L-local/04-local-d3-expenses-category.json` | +1 / -1 |
+| `orchestrator/evidence/T04L-local/env.txt` | +4 / -4 |
+| `orchestrator/evidence/T18L-restore-rehearsal.json` | +9 / -9 |
+| `orchestrator/reports/DXM.md` | +282 / -0 |
 
 ## Verified gates
 
-| Gate | Commit measured | Status | Exit |
-|---|---|---|---|
-| Final automated gate (offloaded to the owner's Mac worker): install, lint, app typecheck, full jest, workspace typecheck, static build, diff whitespace checks, PEM guard | 274ed2fa (head) | PASS | 0 |
-| Same final gate, iteration 1 | 9aa722c4 | FAIL: a typecheck error inherited from the base (TS2769, a boxShadow style on a TextInput in two board components) | 2 |
-| Task gate kit: typecheck, lint, criterion + affected suites, full jest, scope | ed88257d | PASS (6/6 steps) | 0 |
-| Negative controls (9 product mutations against the criterion suite) | ed88257d | 9/9 caught | — |
-| Criterion + R39 suites (cross-review re-run) | 9aa722c4 | PASS 13/13 tests | 0 |
-| Gate freshness: product paths changed between the report's gate commit and head | ed88257d → head | **Not empty**: 2 board component files (type-only cast) | — |
+| Gate | Commit measured | Result |
+|---|---|---|
+| Final automated verification (orchestrator): frozen install, lint, typecheck, full jest, workspace typecheck, production build, whitespace check, PEM guard | head 3000f2a0 (ran on the owner's Mac worker) | **exit 0**: full jest 522/522 suites, 16,036 passed, 13 skipped, 0 failed; the build completed; the PEM guard was clean |
+| Implementation gate (orchestrator), same command | head 3000f2a0 | **exit 0**: full jest 522/522 suites, 16,036 passed, 13 skipped |
+| Agent gate: typecheck | 99458e09 | exit 0 |
+| Agent gate: lint (eslint, max warnings 0) | 99458e09 | exit 0 |
+| Agent gate: criterion and affected suites | 99458e09 | exit 0: 60/60 suites, 1,803 passed, 2 skipped |
+| Agent gate: full jest (Mac) | 99458e09 | exit 0: 522/522 suites |
+| Negative controls (6 mutations, each must fail a criterion test) | 21517137 | 6/6 caught |
+| Gate freshness: product paths changed between 99458e09 and head | — | none (empty diff) |
 
-## Test counts
+Note: the orchestrator gates run their steps in one chain, and their retained log tail doesn't show the lint step's own output. Lint is proven by the agent gate on 99458e09, which has identical product code.
 
-- Final gate on head: 514 of 514 suites passed; 15,980 tests passed and 10 skipped (15,990 total); 0 failed.
-- Task gate on ed88257d: criterion + affected suites 42/42 (1,757 passed, 1 skipped); full jest 514/514 (15,980 passed, 10 skipped).
+## Acceptance criteria (evidence file vs. the gates above)
 
-## Acceptance criteria
+| Criterion | Status |
+|---|---|
+| DXM.A1: migration test on the local replay (before, after, rollback; RLS on new tables) | verified (criterion suite passed) |
+| DXM.A2: every schema_pending entry works end to end, and each is marked done | verified |
+| DXM.A3: req-47 (no definer routine returns phone or company) | verified |
+| DXM.A4: the window document names the manifestSha256 | verified (68ac4ddd…; it matches the manifest file's sha256) |
+| DXM.A5: no new dependency, req-163 unedited | verified (lockfile unchanged) |
+| DXM.A6: signed out, a valid link shows the invitation card; B1-14 at 390×844 meets the threshold with no zone reserved; any other link shows nothing | verified (B1-14 scores 100 with the card) |
+| DXM.R: committed §10 report | present |
 
-- F8.A1 (event-addressee criterion test): PASS in the full jest on head.
-- F8.A2 (schema_pending lists the F8 addressee change for DXM): present.
-- F8.A9 (R39 guard: the two pinned files and the guard test unchanged): PASS. None of the three pinned files is in the task diff.
-- F8.R (§10 report): committed, but it cites the ed88257d gate and doesn't record the later type-only fix. It needs a refresh before acceptance.
+One migration: version 20261215090000, sha256 d3524731d6d6bca301787d0783ff087f0e7c81de11e5bff6215eae0a2c534323. It's additive and was tested only on a throwaway local replay. The production manifest has approval null.
 
 ## Review verdict
 
-- Cross-review (Claude Opus; the Codex reviewer was usage-limited): **no blocking defect.** One latent note: four tab device-copy (offline) fallback paths don't apply the new reader filter yet. This is inert until DXM adds the addressee column.
+**Approve (no verified defect).** This was an independent Claude Opus review, because Codex was usage-limited for this run. The reviewer checked:
+- the migration against the prior function definitions (the signed-in preview path is unchanged apart from one appended column, and the listings query is unchanged apart from the new count);
+- the app code;
+- the amended accepted tests;
+- gate freshness and the unchanged lockfile;
+- that the manifest and migration hashes match.
+
+The files were left unchanged.
 
 ## Remaining risks
 
-1. The report and evidence are stale. The §10 report, its gate summaries and the gate-log release asset measure ed88257d. The head adds a type-only fix in two board components, and the report neither lists nor measures it. The controller's "gate commit vs head" check on product paths will fail until the report is refreshed.
-2. The type-only fix landed in an automatic turn-end save commit with no descriptive message.
-3. Offline fallbacks on the Today, Home and Simple/Balanced Today paths skip the addressee filter. The four paths are listed in the review note. This is inert until DXM adds the server column.
-4. The addressee is only held, not sent: the server column, read policy and notification trigger are DXM's. The device behaviour isn't proven by jest. It needs the release candidate build on the owner's phone.
-5. The branch isn't pushed, and there is no pull request.
+- **Release order.** The app code on this branch sends the event addressee and asks for the invitation preview without a session. Any release that carries this code needs the DXM migration in production first. That happens in the DXP window, which needs the owner's approval of a manifest rebuilt from a live read-only reading. Until then, the integration line is ahead of the production schema.
+- **Dark B1-14 is not re-measured.** The dark comparison results still record B1-14-InviteSignIn with the card's zone reserved. DXM's criterion covers the light 390×844 board only.
+- **No device check.** All proofs are jest and pixel comparisons. Nothing ran on a phone.
+- **Main is far behind.** origin/main is 2,977 commits behind this head. Merging the integration line to main is a separate and large step.
 
-## Ready for human review?
+## Proposed next task (not created)
 
-**The code is ready for review. The task isn't ready for acceptance** until the report and gate evidence are refreshed for the head commit (risk 1).
-
-## Proposed next task
-
-- **Purpose:** bring the F8 §10 report and gate evidence in line with the head that the final gate actually passed. Then the controller's freshness rule (gate commit vs head, product paths empty) holds, and F8.R can be accepted.
-- **Exact scope:** F8's own report file and F8 gate evidence directory only. Add a short descriptive commit (or record in the report) for the inherited type-only fix in the two board components, with file:line and reason. No product code changes.
-- **Acceptance criteria:** (1) The task gate kit is re-run on the commit that carries the refreshed report placeholder. Its summaries are committed for that commit, and its zip is uploaded with its sha256 named in the report. (2) The header fields of the report (measured commit, passed/failed steps, suites/tests, freshness) all name that commit. (3) The report lists the inherited TS2769 fix as an inherited-defect fix with file:line. (4) The evidence JSON still has all four criteria with existing references.
-- **Verification:** an empty product-path diff between the new gate commit and head; the criterion and R39 suites pass on the Mac worker; full jest passes 514/514 on the Mac worker; the report's header fields and the gate commit match.
+**DXM-D: re-measure dark B1-14 with the invitation card and drop its reserved zone.**
+- **Purpose:** close the one comparison gap DXM leaves. The light B1-14 now meets the threshold with the card drawn, but the dark comparison manifest still scores B1-14 with the card's zone reserved. Under the owner's "everything as on the board, no reserved zones" rule, the dark record should measure the drawn card too.
+- **Exact scope:**
+  - `docs/design/dx/results/simple-dark.json`: the B1-14 entry, re-run on a commit that contains DXM.
+  - The reserved-zone list and expectation in `artifacts/milesign/__tests__/dx/dxd-dark-scores.test.ts` for B1-14 only, citing the owner records that require it.
+  - The matching line in `docs/design/dx/threshold.md`.
+  - No product code, unless the dark render of the card fails the threshold. In that case, only dark tokens or the card's styling in `app/invite.tsx`.
+- **Acceptance criteria:**
+  - The dark B1-14-InviteSignIn at 390×844 is scored with no zone reserved and meets `docs/design/dx/threshold.md`.
+  - Every other dark board's 390×844 score is unchanged.
+  - 0 layout errors on the other six viewports.
+  - The dark-scores test passes with B1-14 removed from the reserved set.
+  - The lockfile is unchanged.
+- **Verification commands:**
+  - `pnpm --filter @workspace/milesign run dx:compare -- --level simple-dark --canvas <canvas> --out <outside-dir>`, run twice for determinism.
+  - `pnpm --filter @workspace/milesign exec jest __tests__/dx/dxd-dark-scores.test.ts __tests__/dx/dxm-invite-preview.test.tsx`.
+  - Typecheck and lint through the offload runner.
+  - `git diff --quiet <base> HEAD -- pnpm-lock.yaml`.
