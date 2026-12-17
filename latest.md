@@ -1,223 +1,109 @@
 # Cesar latest report
 
-- **Generated (UTC):** 2026-12-16T18:09:13Z
+- **Generated (UTC):** 2026-12-17T09:34:19Z
 - **Source repository:** primelayer-dev/Milesign
-- **Workflow:** milesign-claude-codex-gate (fix round after the independent review)
-- **Task:** MO2: motion on the 42 pilot boards (section-4 rules, motion_map counts, rest state, reduced motion, section-5 triggers)
-- **Source branch:** cez/6b383b8a (local task branch; not pushed to origin)
-- **Task base ref:** milesign/v1-integration at dab9eff2dea79346e0a03284120a4a9ed1c61afc (already an ancestor; the requested merge was a no-op)
+- **Workflow:** milesign-claude-codex-gate (step 3 of 3: final report)
+- **Task:** FXA: signed out, the interface-level gate no longer blocks registration, password recovery, e-mail links or invitations on any level
+- **Source branch:** cez/3567df9d (local task branch; not pushed to origin)
+- **Task base ref:** milesign/v1-integration at dab9eff2dea79346e0a03284120a4a9ed1c61afc
 - **origin/main:** 9f86b3820051cb0b64d2ba668552143fd2e90165 (merge base with HEAD = origin/main itself)
-- **Head SHA:** 2e2fbf1458acbb417b60c36fb52865309e67f4b4
-- **Gate commit:** 6102670d57d43f3bc3aeae0cc973cdb9d30f9aec (no product, library, script or lockfile change between it and the head)
-- **Pull request:** none for this branch (spec PR #57 is MERGED)
+- **Head SHA:** 796227e8b749dc3626b5892e9fd12f58efda5af1
+- **Gate commit (task gate):** b989f56ad36bb989fd9e9a7546997ad2d69b082c (no change under artifacts, lib, scripts or the lockfiles between it and the head)
+- **Pull request:** none for this branch
 - **Working tree:** clean
 
 ## Diff statistics
 
-- Task diff (dab9eff2..HEAD, 7 commits): 131 files changed, 6504 insertions(+), 1897 deletions(−)
-- Product and test code (artifacts/): 73 files, +2701/−1220. No dependency, lockfile, package.json, app.json or Supabase change.
-- Fix round: two test files (the trigger test and the motion-count render), new gate summaries, the evidence file, the report and the status document. No product file.
-- Aggregate vs origin/main (merge base 9f86b382..HEAD): 3005 commits, 11233 files, +15872181/−6324. That count is the whole integration line this branch is built on, so those files are not listed one by one.
+- Task diff (dab9eff2..HEAD, 3 commits): 45 files changed, 1843 insertions(+), 3 deletions(−)
+- Without the gate kit and gate summaries: 8 files changed, 861 insertions(+), 3 deletions(−)
+- Product code: one file, `components/LevelGate.tsx` (+9/−1). No schema, dependency, lockfile, package.json or app.json change.
+- Aggregate vs origin/main (merge base 9f86b382..HEAD): 3001 commits, 11213 files, +15869414/−6324. That count covers the whole integration line this branch is built on, so those files are not listed one by one.
 
 ## Commits after the task base
 
-1. 495ad8eb: motion on the 42 pilot boards, plus criterion checks, inventory, gate kit and report draft
-2. fb9ba861: a sheet at rest under reduced motion keeps the Modal's own fade
-3. c167d592: first gate summaries and report (superseded)
-4. 172c78a0: autosave of the review's product fixes (UI-thread end callbacks, sync entrance latch, tall sheet scrolling)
-5. 7369c82e: fix round: trigger test on a real stack and tab navigator; Login measured with its Google block on (its gate stopped at typecheck)
-6. 6102670d: fix round: typed tab-press helper. **This is the gated commit.**
-7. 2e2fbf14: gate summaries, evidence (A1 not verified), report, status document
+1. 43e34668: the fix (the level gate covers only the signed-in app), tests A1/A2 on the real router and root layout, gate kit, evidence, report placeholder. Gate 1 failed on localization-inventory line pins (superseded).
+2. b989f56a: re-anchor the localization inventory for the two moved literals in LevelGate.tsx. **This is the gated commit.**
+3. 796227e8: gate summaries for both gate runs, and the §10 report
 
 ## Changed files (task diff)
 
-- `STATUS.md` (+1/−0)
-- `artifacts/milesign/__tests__/dx/mo2-motion.render.tsx` (+220/−0)
-- `artifacts/milesign/__tests__/screens/mo2-motion-triggers.screen.test.tsx` (+290/−0)
-- `artifacts/milesign/__tests__/screens/support/nativeMocks.tsx` (+10/−1)
-- `artifacts/milesign/app/(auth)/confirm.tsx` (+2/−2)
-- `artifacts/milesign/app/(auth)/forgot-password.tsx` (+1/−1)
-- `artifacts/milesign/app/(auth)/login.tsx` (+1/−1)
-- `artifacts/milesign/app/(auth)/register.tsx` (+2/−2)
-- `artifacts/milesign/app/(auth)/reset-password.tsx` (+2/−2)
-- `artifacts/milesign/app/(tabs)/owner.tsx` (+44/−40)
-- `artifacts/milesign/app/+not-found.tsx` (+1/−1)
-- `artifacts/milesign/app/change-password.tsx` (+1/−1)
-- `artifacts/milesign/app/invite.tsx` (+4/−4)
-- `artifacts/milesign/app/language.tsx` (+5/−5)
-- `artifacts/milesign/app/onboarding.tsx` (+34/−29)
-- `artifacts/milesign/app/project/[id]/entries.tsx` (+22/−18)
-- `artifacts/milesign/app/settings/interface-level.tsx` (+29/−25)
-- `artifacts/milesign/app/sync.tsx` (+34/−30)
-- `artifacts/milesign/components/LevelGateCard.tsx` (+15/−10)
-- `artifacts/milesign/components/auth/PolicyAcceptance.tsx` (+2/−2)
-- `artifacts/milesign/components/board/BoardAccountParts.tsx` (+14/−8)
-- `artifacts/milesign/components/board/BoardAuth.tsx` (+138/−28)
-- `artifacts/milesign/components/board/BoardButton.tsx` (+4/−2)
-- `artifacts/milesign/components/board/BoardChat.tsx` (+181/−133)
-- `artifacts/milesign/components/board/BoardDialog.tsx` (+7/−3)
-- `artifacts/milesign/components/board/BoardEmptyState.tsx` (+12/−4)
-- `artifacts/milesign/components/board/BoardEntry.tsx` (+51/−18)
-- `artifacts/milesign/components/board/BoardFeed.tsx` (+30/−16)
-- `artifacts/milesign/components/board/BoardFirstRun.tsx` (+28/−15)
-- `artifacts/milesign/components/board/BoardLevelChoice.tsx` (+33/−23)
-- `artifacts/milesign/components/board/BoardLevelStep.tsx` (+101/−66)
-- `artifacts/milesign/components/board/BoardLightPass.tsx` (+15/−0)
-- `artifacts/milesign/components/board/BoardMotion.tsx` (+8/−0)
-- `artifacts/milesign/components/board/BoardPeople.tsx` (+16/−3)
-- `artifacts/milesign/components/board/BoardPhotoDays.tsx` (+30/−20)
-- `artifacts/milesign/components/board/BoardPhotoViewer.tsx` (+62/−52)
-- `artifacts/milesign/components/board/BoardProjectSheet.tsx` (+49/−2)
-- `artifacts/milesign/components/board/BoardSavedOffline.tsx` (+7/−4)
-- `artifacts/milesign/components/board/BoardSheet.tsx` (+32/−1)
-- `artifacts/milesign/components/board/BoardSimpleParts.tsx` (+17/−6)
-- `artifacts/milesign/components/board/BoardStages.tsx` (+82/−46)
-- `artifacts/milesign/components/board/BoardStatus.tsx` (+82/−29)
-- `artifacts/milesign/components/board/BoardSync.tsx` (+51/−36)
-- `artifacts/milesign/components/moderation/ModerationActions.tsx` (+2/−2)
-- `artifacts/milesign/components/motion/MotionBanner.tsx` (+1/−1)
-- `artifacts/milesign/components/motion/MotionBoard.tsx` (+107/−0)
-- `artifacts/milesign/components/motion/MotionCheck.tsx` (+3/−2)
-- `artifacts/milesign/components/motion/MotionCounter.tsx` (+5/−2)
-- `artifacts/milesign/components/motion/MotionEnter.tsx` (+5/−4)
-- `artifacts/milesign/components/motion/MotionGrow.tsx` (+20/−15)
-- `artifacts/milesign/components/motion/MotionHalo.tsx` (+1/−1)
-- `artifacts/milesign/components/motion/MotionLightPass.tsx` (+10/−5)
-- `artifacts/milesign/components/motion/MotionRing.tsx` (+3/−2)
-- `artifacts/milesign/components/motion/MotionScope.tsx` (+16/−8)
-- `artifacts/milesign/components/motion/MotionSheet.tsx` (+1/−1)
-- `artifacts/milesign/components/motion/MotionShimmer.tsx` (+2/−2)
-- `artifacts/milesign/components/motion/motionDriver.ts` (+3/−1)
-- `artifacts/milesign/components/motion/reanimated.ts` (+88/−0)
-- `artifacts/milesign/components/simple/CameraAskSheet.tsx` (+2/−2)
-- `artifacts/milesign/components/simple/SavedOffline.tsx` (+1/−1)
-- `artifacts/milesign/components/simple/SimpleChat.tsx` (+15/−2)
-- `artifacts/milesign/components/simple/SimpleFirstRun.tsx` (+18/−8)
-- `artifacts/milesign/components/simple/SimpleLogoutSheet.tsx` (+1/−0)
-- `artifacts/milesign/components/simple/SimpleNotebook.tsx` (+128/−100)
-- `artifacts/milesign/components/simple/SimpleNotificationsEmpty.tsx` (+18/−13)
-- `artifacts/milesign/components/simple/SimpleObjectSwitcher.tsx` (+1/−1)
-- `artifacts/milesign/components/simple/SimplePhotos.tsx` (+70/−66)
-- `artifacts/milesign/components/simple/SimpleProfile.tsx` (+59/−40)
-- `artifacts/milesign/components/simple/SimpleSettings.tsx` (+115/−106)
-- `artifacts/milesign/components/simple/SimpleTask.tsx` (+105/−79)
-- `artifacts/milesign/components/simple/SimpleToday.tsx` (+93/−59)
-- `artifacts/milesign/components/ui/ConfirmDialog.tsx` (+14/−2)
-- `artifacts/milesign/components/ui/ScreenState.tsx` (+18/−3)
-- `artifacts/milesign/lib/motionRest.ts` (+7/−3)
-- `docs/localization_inventory.json` (+1781/−677)
-- `orchestrator/evidence/MO2-gate/board-table.py` (+26/−0)
-- `orchestrator/evidence/MO2-gate/compare-html.py` (+52/−0)
-- `orchestrator/evidence/MO2-gate/files.txt` (+70/−0)
-- `orchestrator/evidence/MO2-gate/gate.sh` (+81/−0)
-- `orchestrator/evidence/MO2-gate/inventory-added-all.json` (+143/−0)
-- `orchestrator/evidence/MO2-gate/inventory-added.json` (+3/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/00-worker-prepare.log` (+5/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/01-typecheck.log` (+10/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/02-lint.log` (+10/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/03-criterion.log` (+47/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/05a-motion-counts.log` (+47/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/05b-reduced-motion.log` (+47/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/06a-rest-html-light.log` (+47/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/06b-rest-html-dark.log` (+47/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/06c-rest-html-compare.log` (+8/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/07-full-jest.log` (+47/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/08-android-export.log` (+45/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/09-scope.log` (+44/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/10-handoff-check.log` (+5/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/11-pem-guard.log` (+5/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/12-git-diff-check.log` (+4/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/13a-install-local.log` (+11/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/13b-negative-controls.log` (+21/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/14-git-status.log` (+4/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/commit.txt` (+1/−0)
-- `orchestrator/evidence/MO2-gate/logs-6102670d/exits.txt` (+20/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/00-worker-prepare.log` (+5/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/01-typecheck.log` (+10/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/02-lint.log` (+10/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/03-criterion.log` (+47/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/05a-motion-counts.log` (+47/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/05b-reduced-motion.log` (+47/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/06a-rest-html-light.log` (+47/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/06b-rest-html-dark.log` (+47/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/06c-rest-html-compare.log` (+8/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/07-full-jest.log` (+47/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/08-android-export.log` (+45/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/09-scope.log` (+44/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/09b-scope-rerun.log` (+44/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/10-handoff-check.log` (+5/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/11-pem-guard.log` (+5/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/12-git-diff-check.log` (+4/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/13a-install-local.log` (+11/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/13b-negative-controls.log` (+21/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/14-git-status.log` (+4/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/commit.txt` (+1/−0)
-- `orchestrator/evidence/MO2-gate/logs-fb9ba861/exits.txt` (+21/−0)
-- `orchestrator/evidence/MO2-gate/make-inventory-added.py` (+39/−0)
-- `orchestrator/evidence/MO2-gate/negative-controls.sh` (+53/−0)
-- `orchestrator/evidence/MO2-gate/realign-inventory.cjs` (+44/−0)
-- `orchestrator/evidence/MO2-gate/realign.sh` (+23/−0)
-- `orchestrator/evidence/MO2-gate/render-html.sh` (+32/−0)
-- `orchestrator/evidence/MO2-gate/scope-check.py` (+47/−0)
-- `orchestrator/evidence/MO2-gate/summarize-logs.py` (+58/−0)
-- `orchestrator/evidence/MO2.json` (+41/−0)
-- `orchestrator/reports/MO2.md` (+314/−0)
+Product and tests:
+- artifacts/milesign/components/LevelGate.tsx (the fix)
+- artifacts/milesign/__tests__/screens/fxa-signed-out-every-level.screen.test.tsx (FXA.A1)
+- artifacts/milesign/__tests__/screens/fxa-signed-in-gate-unchanged.screen.test.tsx (FXA.A2)
+- artifacts/milesign/__tests__/screens/support/fxaRoutes.tsx (shared route helper for the tests)
+
+Docs, evidence and report:
+- STATUS.md
+- docs/localization_inventory.json (two line values re-anchored)
+- orchestrator/evidence/FXA.json
+- orchestrator/reports/FXA.md
+
+Gate kit:
+- orchestrator/evidence/FXA-gate/gate.sh
+- orchestrator/evidence/FXA-gate/compare-html.py
+- orchestrator/evidence/FXA-gate/render-html.sh
+- orchestrator/evidence/FXA-gate/scope-check.py
+- orchestrator/evidence/FXA-gate/summarize-logs.py
+- orchestrator/evidence/FXA-gate/negative-controls.sh
+- orchestrator/evidence/FXA-gate/realign-inventory.cjs
+- orchestrator/evidence/FXA-gate/inventory-added.json
+
+Gate summaries, gate 1 (43e34668, superseded): orchestrator/evidence/FXA-gate/logs-43e34668/
+- 00-worker-prepare.log, 01-typecheck.log, 02-lint.log, 03-criterion.log, 06a-dx-html-light.log, 06b-dx-html-dark.log, 06c-dx-html-compare.log, 07-full-jest.log, 08-android-export.log, commit.txt, exits.txt
+
+Gate summaries, gate 2 (b989f56a): orchestrator/evidence/FXA-gate/logs-b989f56a/
+- 00-worker-prepare.log, 01-typecheck.log, 02-lint.log, 03-criterion.log, 06a-dx-html-light.log, 06b-dx-html-dark.log, 06c-dx-html-compare.log, 07-full-jest.log, 08-android-export.log, 09-scope.log, 10-handoff-check.log, 11-pem-guard.log, 12-git-diff-check.log, 13a-install-local.log, 13b-negative-controls.log, 14-git-status.log, commit.txt, exits.txt
 
 ## Verified gates
 
-| Gate | Commit measured | Status | Exit |
-|---|---|---|---|
-| Task gate kit (19 steps) | 6102670d | PASS: 19/19 steps exit 0 | 0 |
-| typecheck, lint | 6102670d | PASS | 0 |
-| criterion suites | 6102670d | PASS (83/83 tests) | 0 |
-| MO2.A1 motion counts | 6102670d | check passes **only** because it accepts the documented deviations: 30/42 boards exact | 0 |
-| MO2.A3 reduced motion on 42 boards × 7 sizes | 6102670d | PASS (nothing played or scheduled) | 0 |
-| MO2.A2 rest pages vs base, light and dark | 6102670d | PASS (588/588 identical; reduced 294/294 = rest) | 0 |
-| full jest | 6102670d | PASS | 0 |
-| Android export, scope, handoff, PEM guard, diff check, local install | 6102670d | PASS | 0 |
-| negative controls | 6102670d | PASS (5 OK, 0 MISS) | 0 |
-| tree clean after gate | 6102670d | PASS | 0 |
-| Gate freshness (product diff gate→head) | 2e2fbf14 | empty | 0 |
-| Status document check; req-173 and req-174 | 2e2fbf14 | PASS (54/54 tests) | 0 |
-| Evidence coverage (MO2.json vs registry) | 2e2fbf14 | **FAIL by design: MO2.A1 not verified** | 1 |
-| Earlier gate on fb9ba861 | fb9ba861 | superseded (the review's fixes came after it) | — |
-| Gate attempt on 7369c82e | 7369c82e | stopped: typecheck failed in the new test, fixed in 6102670d | 2 |
+Task gate 2 on b989f56a (16 steps, all exit 0; offloaded steps ran on the owner's Mac worker):
+
+| Step | Result |
+|---|---|
+| 00 worker prepare | exit 0 (worker online) |
+| 01 typecheck | exit 0 |
+| 02 lint | exit 0 |
+| 03 criterion suites (16 suites, incl. A1, A2 and the existing level-gate / navigation-map tests) | exit 0; 16/16 suites, 1515/1515 tests |
+| 06a/06b DX board documents, light and dark | exit 0 |
+| 06c DX compare vs base | exit 0; light 1106 identical, 0 different, 0 missing; dark 1106 identical, 0 different, 0 missing |
+| 07 full jest | exit 0 |
+| 08 Android export | exit 0 |
+| 09 scope (no schema, dependency, lockfile, package.json, app.json change) | exit 0 |
+| 10 handoff check | exit 0 |
+| 11 PEM guard | exit 0 |
+| 12 git diff --check | exit 0 |
+| 13a local install | exit 0 |
+| 13b negative controls (fix reverted → A1 fails on assertions; gate dropped signed in → A2 fails) | exit 0; 2 OK, 0 MISS |
+| 14 git status clean | exit 0 |
+
+Task gate 1 on 43e34668: FAILED (localization inventory / AST audit on two moved literals); fixed in b989f56a and superseded.
+
+Workflow final gate on the head 796227e8 (offloaded to the Mac worker): overall exit 0. Its steps are joined so that the overall exit code reflects only the last step. From its output: frozen install, typecheck (all four workspace projects "Done"), full jest 528/528 suites, production build complete, and an empty git status. Lint has no separate exit code in that run. Lint passed in task gate 2, and the product tree is identical between b989f56a and the head. PEM guard ok.
+
+Evidence coverage check against the live registry: "FXA: every acceptance id covered", exit 0.
 
 ## Test counts
 
-- Full jest on 6102670d: 527 passed of 527 suites; 16122 passed, 13 skipped, 16135 total.
-- Motion counts: 30 of 42 boards match motion_map.json exactly. 12 boards (14 counts) differ.
+- Final gate full jest on the head: 528 suites passed of 528; 16265 tests passed, 13 skipped, 16278 total
+- Criterion step (task gate 2): 16 suites, 1515 tests, all passed
+- Negative controls: 2 of 2 failed on their assertions as required
 
 ## Review verdict
 
-- Independent review of 172c78a0: **FAIL**, with four findings:
-  - A1 (accepted count mismatches): partly fixed. Login now matches; 12 boards remain.
-  - A2 (stale gate claims): fixed by re-gating on 6102670d.
-  - A3 (stale reduced-motion proof): fixed by re-gating on 6102670d.
-  - A4 (no real navigation in the trigger test): fixed with a real stack and tab navigator test that includes a remount control.
-- A new independent review of 2e2fbf14 has not been run yet.
-- Criteria now: A2, A3, A4, A5 and A6 met; **A1 not met** (verified false).
-- Ready for human review: yes, as a partial result. A1 needs a coordinator or owner decision before acceptance.
+The independent review (step 2) went through the full task diff and found no defect, so it changed no files. This final inspection confirms that. The only product change is a guard in the level gate: the off-level card is shown only when there is a session and no password-recovery state. This is the same signed-in condition the root layout uses. Routes added later that a signed-out person can reach are therefore open by construction. The signed-in behaviour is unchanged, as A2 and the existing Simple-level tests show. Every acceptance criterion FXA.A1 to FXA.A5 is covered and verified. **Ready for human review.**
 
 ## Remaining risks
 
-1. MO2.A1 not met. For 5 boards, the harness fixtures don't open in the board's state. For 7 boards, the app's approved structure differs from the board, or the map counts elements the rules forbid moving. Closing it needs a decision on the map, fixtures or screens, which is outside this task's authority.
-2. REC-113 emulator video not delivered: no worker can run a usable Android emulator. No substitute was recorded.
-3. No device proof of worklets or frame pacing.
-4. The gate's per-board count line prints "ok" for accepted deviations as well as exact matches.
-5. Branch not pushed; no PR.
+- deviceVerified: no. The fix has not been run on a device or emulator yet. The coordinator checks it on the owner's emulator with the next emulator build.
+- Workflow final gate: the overall exit code covers only the last step, so lint there is shown by the earlier task gate on an identical product tree, not by its own exit code.
+- The branch is local only. It has not been pushed, has no PR and has not yet been accepted by the controller.
+- A jest worker was force-exited after the tests finished (an existing teardown leak). It did not affect the results.
 
 ## Proposed next task (not created)
 
-**DX harness: board-state fixtures for the MO2 count measurement**
-
-- Purpose: measure five pilot boards in the state their boards draw, so that their motion counts can match motion_map.json without touching product code or the accepted rest fixtures.
-- Scope: the DX motion-count render and harness support only, applied in the play run alone:
-  - B1-10 and B1-26: mismatching passwords typed before mount;
-  - B1-23: an outbox message waiting on open;
-  - B1-25: the unsent-changes note read before the sheet opens;
-  - S-Feed: a sixth entry.
-  
-  Remove the matching deviation entries. No product, rest-fixture or map change.
-- Acceptance criteria: the five boards play exactly their motion_map.json counts in the play run. The reduced and rest runs are unchanged (rest pages 588/588 identical to the base, reduced pages equal to rest). Full jest passes. The report lists the remaining structural deviations for the coordinator's decision.
-- Verification: the MO2 gate kit through the offload runner (motion counts, reduced motion, rest-page comparison, full jest, negative controls). Then the gate-to-head product diff check (must be empty) and the evidence-coverage check.
+**Emulator build of the FXA head for the device check.**
+- Purpose: FXA is the only open item on the coordinator's BLOCKER and still has deviceVerified: no. The owner's decision names a new emulator build as the next step. This task produces that build so the coordinator can repeat the reproduction on the emulator.
+- Scope: build an Android emulator artifact (arm64) from the accepted FXA head, once the controller has accepted it, with the existing build scripts. No source, schema, dependency or version change, and no closed-test or public release.
+- Acceptance criteria: the build is made from the accepted head and records its SHA; it installs and launches on an Android 16 arm64 emulator; signed out on Simple, "Create" and "Forgot password?" open their screens, and the register deep link opens registration, not the off-level card.
+- Verification: build-provenance check (the build's recorded SHA equals the accepted head); install and launch on the emulator; for each of the three onboarding levels, the deep links for register, forgot-password, reset-password and confirm each open their own screen, checked from screenshots.
