@@ -1,57 +1,37 @@
 # Cesar latest report
 
-- **Generated (UTC):** 2026-12-21T22:35:33Z
+- **Generated (UTC):** 2026-12-22T04:38:38Z
 - **Source repository:** primelayer-dev/Milesign
 - **Workflow:** milesign-claude-codex-gate (step 3 of 3: final report)
-- **Task:** RT1: first-party product events in the project's own Supabase (ten events, RLS, metrics views, Data safety)
-- **Source branch:** cez/a00dd5e1 (local task branch; not pushed to origin)
-- **Task base ref:** milesign/v1-integration at 634d3f5d1d4b2c65ffde19dc58e47eabe2025158
+- **Task:** RT4: work_accepted as an immediate push; the daily digest gets a text built from the day's counts
+- **Source branch:** cez/2edb727f (local task branch; not pushed to origin)
+- **Task base ref:** milesign/v1-integration at 8afe4bf3d1cb7d50506997d681d3de645895ef81
 - **origin/main:** 9f86b3820051cb0b64d2ba668552143fd2e90165 (merge base with HEAD = origin/main itself)
-- **Head SHA:** 0d2c41b5f3b766704ecd911714bd3b80efe9a036
+- **Head SHA:** b0ec157a69b9b7971cc7f46c774775d3cdc5e1ae
 - **Pull request:** none for this branch
 - **Working tree:** clean
 
 ## Diff statistics
 
-- Task diff (634d3f5d..HEAD, 4 commits): 136 files changed (72 added, 64 modified), 39264 insertions(+), 32090 deletions(−). Most of the line count is the regenerated localization inventory (docs/localization_inventory.json, about 66k lines changed).
-- Aggregate vs origin/main (merge base 9f86b382..HEAD): 3143 commits, 12070 files, +15924317/−6329. That count covers the whole integration line this branch is built on, so those files are not listed one by one.
-- No package.json, lockfile, app.json or `_layout.tsx` changed. One new migration was added and no existing migration file changed.
+- Task diff (8afe4bf3..HEAD, 4 commits): 97 files changed (50 added, 47 modified), 4244 insertions(+), 171 deletions(−). About 1500 of those lines are the regenerated localization inventory (docs/localization_inventory.json).
+- Aggregate vs origin/main (merge base 9f86b382..HEAD): 3149 commits, 12136 files, +15928813/−6329. That count covers the whole integration line this branch is built on, so those files are not listed one by one.
+- No package.json, lockfile, app.json or `_layout.tsx` changed. One new migration was added (20261222090000_rt4_work_accepted_push.sql) and no existing migration file changed. The migration has not been applied to production; it goes into the shared RTWM → RTW window.
 
 ## Commits after the task base
 
-1. 9b910c0c: the product events feature (migration, client events, retention step, data safety, tests, docs). Gate 1 measured this commit.
-2. 7b94abd5: Settings opt-out switch (RT1.A10, owner decision REC-134) and the gate-1 fix. Gate 2 measured this commit.
-3. 74e08f6f: the AB5 rollback check now allows the later plan's profiles column. Gate 3 measured this commit.
-4. 0d2c41b5: gate summaries, §10 report, evidence file, STATUS.md (no product code)
+1. 7be79f4b: the feature (new migration: work_accepted on the push channel, group still "submissions"; read-only push_digest_counts; push copy «Роботу прийнято»; digest line from counts with plural forms; keys in all 32 catalogs; new test suite rt4-work-accepted-push; three accepted suites amended without dropping assertions). Gate 1 measured this commit.
+2. 0f5f31f2: the gate-1 fix (docs only: push_digest_counts recorded as not-rendered in the localization inventory). Gate 2 measured this commit.
+3. c7e2631e: gate summaries, §10 report, evidence file (no product code)
+4. b0ec157a: autosave of the review's report correction (D3 wording; no code)
 
 ## Changed files (task diff)
 
 - modified: `STATUS.md`
-- added: `artifacts/milesign/__tests__/screens/rt1-client-events.screen.test.tsx`
-- added: `artifacts/milesign/__tests__/screens/rt1-events-switch.screen.test.tsx`
-- modified: `artifacts/milesign/__tests__/spec/ab5-nearby-aggregates.test.ts`
-- modified: `artifacts/milesign/__tests__/spec/dxm-schema-migrations.test.ts`
-- modified: `artifacts/milesign/__tests__/spec/dxwm-live-plan.test.ts`
-- modified: `artifacts/milesign/__tests__/spec/dxwm-migration-order.test.ts`
-- modified: `artifacts/milesign/__tests__/spec/req-158.test.ts`
-- modified: `artifacts/milesign/__tests__/spec/req-35.test.ts`
-- modified: `artifacts/milesign/__tests__/spec/req-37.test.ts`
-- added: `artifacts/milesign/__tests__/spec/rt1-client-events.test.ts`
-- added: `artifacts/milesign/__tests__/spec/rt1-product-events.test.ts`
-- modified: `artifacts/milesign/__tests__/spec/store-data-safety.test.ts`
+- modified: `artifacts/milesign/__tests__/spec/ab6-notification-matrix.test.ts`
+- modified: `artifacts/milesign/__tests__/spec/ab6-notification-migration.test.ts`
+- modified: `artifacts/milesign/__tests__/spec/dx5-g2-notification-types.test.ts`
+- added: `artifacts/milesign/__tests__/spec/rt4-work-accepted-push.test.ts`
 - modified: `artifacts/milesign/__tests__/testUtils/laterPlannedMigrations.ts`
-- modified: `artifacts/milesign/app/(tabs)/settings.tsx`
-- modified: `artifacts/milesign/app/onboarding.tsx`
-- modified: `artifacts/milesign/app/profile/plan.tsx`
-- modified: `artifacts/milesign/app/project/[id]/export.tsx`
-- modified: `artifacts/milesign/components/advanced/AdvancedSettings.tsx`
-- modified: `artifacts/milesign/components/notifications/NotificationOverlay.tsx`
-- added: `artifacts/milesign/components/settings/ProductEventsSwitch.tsx`
-- modified: `artifacts/milesign/components/simple/SimpleSettings.tsx`
-- modified: `artifacts/milesign/content/policies/documents.ts`
-- modified: `artifacts/milesign/content/policies/published.json`
-- modified: `artifacts/milesign/content/store/google-play.json`
-- added: `artifacts/milesign/hooks/useAppOpenedEvent.ts`
 - modified: `artifacts/milesign/i18n/catalogs/ar.ts`
 - modified: `artifacts/milesign/i18n/catalogs/cs.ts`
 - modified: `artifacts/milesign/i18n/catalogs/da.ts`
@@ -82,131 +62,102 @@
 - modified: `artifacts/milesign/i18n/catalogs/vi.ts`
 - modified: `artifacts/milesign/i18n/catalogs/zh-Hans.ts`
 - modified: `artifacts/milesign/i18n/catalogs/zh-Hant.ts`
-- modified: `artifacts/milesign/lib/accountInterfaceLevel.ts`
-- added: `artifacts/milesign/lib/productEventContext.ts`
-- added: `artifacts/milesign/lib/productEventDoor.ts`
-- modified: `artifacts/milesign/lib/pushNotifications.ts`
-- added: `artifacts/milesign/services/productEvents.ts`
-- modified: `artifacts/milesign/services/retentionJob.ts`
-- added: `artifacts/milesign/supabase/migrations/20261221090000_rt1_product_events.sql`
-- modified: `artifacts/milesign/types/database.types.ts`
-- modified: `docs/data_model_dictionary.md`
-- modified: `docs/domain_data_ownership.md`
+- modified: `artifacts/milesign/server/fcmPush.js`
+- modified: `artifacts/milesign/server/pushCopy.js`
+- modified: `artifacts/milesign/server/pushWorker.js`
+- added: `artifacts/milesign/supabase/migrations/20261222090000_rt4_work_accepted_push.sql`
+- modified: `artifacts/milesign/utils/notificationMatrix.ts`
 - modified: `docs/effects_matrix_d1_d2_d3.md`
 - modified: `docs/localization_inventory.json`
-- added: `orchestrator/evidence/RT1-gate/evidence-coverage.sh`
-- added: `orchestrator/evidence/RT1-gate/files.txt`
-- added: `orchestrator/evidence/RT1-gate/gate.sh`
-- added: `orchestrator/evidence/RT1-gate/inventory-added-all.json`
-- added: `orchestrator/evidence/RT1-gate/inventory-added.json`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/00-worker-prepare.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/01-typecheck.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/02-lint.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/03-criterion-suites.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/03b-screen-suites.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/09-scope.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/10-handoff-check.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/11-pem-guard.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/12-git-diff-check.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/13-evidence-coverage.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/13b-install-local.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/13c-negative-controls.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/14-git-status.log`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/commit.txt`
-- added: `orchestrator/evidence/RT1-gate/logs-74e08f6f/exits.txt`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/00-worker-prepare.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/01-typecheck.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/02-lint.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/03-criterion-suites.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/03b-screen-suites.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/07-full-jest.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/09-scope.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/10-handoff-check.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/11-pem-guard.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/12-git-diff-check.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/13-evidence-coverage.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/13b-install-local.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/13c-negative-controls.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/14-git-status.log`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/commit.txt`
-- added: `orchestrator/evidence/RT1-gate/logs-7b94abd5/exits.txt`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/00-worker-prepare.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/01-typecheck.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/02-lint.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/03-criterion-suites.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/03b-screen-suites.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/07-full-jest.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/09-scope.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/10-handoff-check.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/11-pem-guard.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/12-git-diff-check.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/13-evidence-coverage.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/13b-install-local.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/13c-negative-controls.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/14-git-status.log`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/commit.txt`
-- added: `orchestrator/evidence/RT1-gate/logs-9b910c0c/exits.txt`
-- added: `orchestrator/evidence/RT1-gate/make-inventory-added.py`
-- added: `orchestrator/evidence/RT1-gate/negative-controls.sh`
-- added: `orchestrator/evidence/RT1-gate/realign-inventory.cjs`
-- added: `orchestrator/evidence/RT1-gate/realign.sh`
-- added: `orchestrator/evidence/RT1-gate/summarize.sh`
-- added: `orchestrator/evidence/RT1-schema/build-manifest.mjs`
-- added: `orchestrator/evidence/RT1-schema/manifest.json`
-- added: `orchestrator/evidence/RT1-schema/rollback.sql`
-- added: `orchestrator/evidence/RT1.json`
+- added: `orchestrator/evidence/RT4-gate/add-catalog-keys.mjs`
+- added: `orchestrator/evidence/RT4-gate/evidence-coverage.sh`
+- added: `orchestrator/evidence/RT4-gate/files.txt`
+- added: `orchestrator/evidence/RT4-gate/gate.sh`
+- added: `orchestrator/evidence/RT4-gate/inventory-added-all.json`
+- added: `orchestrator/evidence/RT4-gate/inventory-added.json`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/00-worker-prepare.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/01-typecheck.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/02-lint.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/03-criterion-suites.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/03b-screen-suites.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/07-full-jest.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/09-scope.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/10-handoff-check.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/11-pem-guard.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/12-git-diff-check.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/13-evidence-coverage.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/13b-install-local.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/13c-negative-controls.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/14-git-status.log`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/commit.txt`
+- added: `orchestrator/evidence/RT4-gate/logs-0f5f31f2/exits.txt`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/00-worker-prepare.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/01-typecheck.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/02-lint.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/03-criterion-suites.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/03b-screen-suites.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/07-full-jest.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/09-scope.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/10-handoff-check.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/11-pem-guard.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/12-git-diff-check.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/13-evidence-coverage.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/13b-install-local.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/13c-negative-controls.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/14-git-status.log`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/commit.txt`
+- added: `orchestrator/evidence/RT4-gate/logs-7be79f4b/exits.txt`
+- added: `orchestrator/evidence/RT4-gate/make-inventory-added.py`
+- added: `orchestrator/evidence/RT4-gate/negative-controls.sh`
+- added: `orchestrator/evidence/RT4-gate/realign-inventory.cjs`
+- added: `orchestrator/evidence/RT4-gate/realign.sh`
+- added: `orchestrator/evidence/RT4-gate/summarize.sh`
+- added: `orchestrator/evidence/RT4-schema/build-manifest.mjs`
+- added: `orchestrator/evidence/RT4-schema/manifest.json`
+- added: `orchestrator/evidence/RT4-schema/rollback.sql`
+- added: `orchestrator/evidence/RT4.json`
 - modified: `orchestrator/evidence/T04L-local/01-local-migration-history.json`
 - modified: `orchestrator/evidence/T04L-local/02-local-d1-material-delete-activity.json`
 - modified: `orchestrator/evidence/T04L-local/03-local-d2-nine-indexes.json`
 - modified: `orchestrator/evidence/T04L-local/04-local-d3-expenses-category.json`
 - modified: `orchestrator/evidence/T04L-local/env.txt`
 - modified: `orchestrator/evidence/T18L-restore-rehearsal.json`
-- added: `orchestrator/reports/RT1.md`
+- added: `orchestrator/reports/RT4.md`
 
 ## Verified gates
 
-| Gate | Commit measured | Result |
+| Gate | Measured commit | Result |
 |---|---|---|
-| Final automated verification (cezar final-gate, offloaded to the worker, aarch64, Node 22.23.2) | 0d2c41b5 (HEAD) | exit 0. Full jest **541/541 suites passed, 16577 passed / 13 skipped / 16590 tests**. Root typecheck and build completed with no errors in the captured tail. pem-guard ok. |
-| Agent gate 3 | 74e08f6f | Every step it ran was green: typecheck, lint, 30 criterion suites / 680 tests, 9 screen suites / 200 tests, scope, pem-guard, diff-check, evidence coverage, 3 negative controls, clean tree. Full jest was deferred (session time limit). |
-| Agent gate 2 | 7b94abd5 | Full jest 540/541. The one failure (AB5 rollback check) was fixed in 74e08f6f and now passes in the final gate. |
-| Agent gate 1 | 9b910c0c | Superseded. Full jest 539/540 and an evidence-coverage gap, both fixed in 7b94abd5. |
-| Step-2 cross-review rerun | 0d2c41b5 | RT1 client, screen, data-safety and retention suites: 5/5 suites, 68/68 tests |
-| Evidence coverage (step 3, against the live registry) | HEAD | "RT1: every acceptance id covered" (A1–A10), exit 0 |
-| Stale-log check (product paths changed between gate 3 and HEAD) | 74e08f6f..HEAD | empty |
+| Task gate 1 (all steps) | 7be79f4b | every step exit 0, but full jest 541/542 suites (localization-ast-audit failed); fixed in 0f5f31f2 |
+| Task gate 2: typecheck | 0f5f31f2 | exit 0 |
+| Task gate 2: lint | 0f5f31f2 | exit 0 |
+| Task gate 2: criterion suites | 0f5f31f2 | exit 0; 32/32 suites, 860/860 tests |
+| Task gate 2: screen suites | 0f5f31f2 | exit 0; 3/3 suites, 51/51 tests |
+| Task gate 2: full jest (owner worker) | 0f5f31f2 | exit 0; 542/542 suites, 16598 passed, 13 skipped |
+| Task gate 2: scope, handoff check, PEM guard, diff check, evidence coverage, local install, negative controls, clean status | 0f5f31f2 | each exit 0 |
+| Product code changed since gate 2 (artifacts, lib, scripts, lockfile, workspace) | 0f5f31f2 → HEAD | none (empty diff) |
+| Workflow final gate: install, lint, typecheck, full jest, root typecheck, build, diff checks, PEM guard | b0ec157a | exit 0; full jest 542/542 suites, 16598 passed, 13 skipped; build complete; no TypeScript errors in the captured output; PEM guard ok |
+| Evidence coverage check (RT4.A1–A5) | b0ec157a | pass: every acceptance id covered |
 
-Caveats on these results:
-- The final-gate step chains its sub-steps with `;`, so its exit code reflects only the last step. Lint and the first typecheck ran inside the final gate, but their output fell outside the captured tail. For lint, the green evidence comes from agent gate 3 on 74e08f6f, whose product code is identical to HEAD.
-- The committed §10 report still says full jest was "deferred to the controller verification". The final gate has since run full jest green on HEAD (541/541), so that line understates the result rather than overstating it.
+Caveat: the workflow final gate joins its steps with `;`, so its exit code reflects only the last step. Its captured output was the last 16 kB of a 5.9 MB log, so lint and the early typecheck are not visible in it. Lint and typecheck are proven by task gate 2 on 0f5f31f2, and product code has not changed since then.
 
 ## Review verdict
 
-- Step 2 (independent Opus cross-review of the full task diff): **no defects found**, no files changed.
-- Step 3 (this inspection): **ready for human review**, with the risks below.
+The independent review (step 2) checked the code, the migration, the copy, the plural forms, the scope, gate freshness and evidence coverage. It found no code defect. It found one wrong statement in the report: D3 said the digest line never counts more than the digest's total. The report text was corrected (commit b0ec157a). Verdict: ready for human review, with that correction.
 
 ## Remaining risks
 
-- **Legal review:** the privacy-policy paragraph is the agent's own wording and is flagged for legal review (owner decision E2). Proposal P1 in the report covers publishing it as a new policy revision with re-acceptance.
-- **Production:** the migration is not applied to production. It needs the RTWM manifest and then the RTW window, which requires the owner's scoped approval.
-- **Edited test suites:** existing accepted test suites were edited (req-35, req-37, req-158, ab5-nearby-aggregates, dxm/dxwm migration contracts, store-data-safety). They count the new table, triggers and views. Reviewers should check that each edit only adds the new objects and weakens nothing.
-- **Visible change:** a new opt-out switch in Settings is a visible change. It was approved by the owner (REC-134, RT1.A10), but it has not been verified on a device.
-- **Evidence regenerated outside the task's own files:** T04L local observations and the T18L restore rehearsal were re-recorded by their writers because the migration count changed.
+- The counts function has no upper bound on creation time. A digest-type event created after the digest was formed but before it is sent, on the same local day, is counted too, so the line can name more than the digest's total. This is documented as D3.
+- The server does not know the recipient's language (recipient_locale is NULL), so in production the new words are sent from the default catalog (en), as every existing push already is. The Ukrainian wording exists and is tested but will not reach phones. This is raised for the owner as proposal P1.
+- A worker deployed before the RTW window will fail to call the missing function and will send the digest with its title only. work_accepted notifications created before the window keep their digest delivery.
+- The migration has not been applied anywhere in production; that waits for the owner's RTW access.
+- Three accepted test suites were amended (deviation D1); every original assertion was kept.
+- The branch has not been pushed, and there is no pull request.
 
-## Proposed next task (not created or started)
+## Proposed next task (not created)
 
-**RT4: «Роботу прийнято» as an immediate push, and a real digest text.** This is next in the owner's recorded order: RT1, then RT4, RT5, RT2, RT3, then RTWM → RTW, then RCT2.
-
-- **Purpose:** send the contractor a push as soon as their work is accepted, and build the daily digest body from that day's event counts (owner decision E3 А). Its migration shares the RTW window with RT1.
-- **Scope:** one new migration with a version after 20261221090000. It routes `work_accepted` to the push channel in `notification_event_channel`, in the "submissions" group. Server push copy (pushWorker / pushCopy), the digest body built in fcmPush buildDigestMessage, catalog strings in all 32 locales, and tests. No package, lockfile, app.json or `_layout.tsx` change.
-- **Acceptance criteria:**
-  - RT4.A1: the channel routing for work_accepted is tested, and the existing group switch still turns it off.
-  - RT4.A2: the push copy is tested: title «Роботу прийнято», and the line is the project and work title.
-  - RT4.A3: the digest body is built only from counts by type, with correct plural forms per language. With no events there is no digest. Tests cover this.
-  - RT4.A4: no other type, channel, group or the digest timing changes. All 32 catalogs are complete.
-  - RT4.A5: the full gate is green, the §10 report is committed, and nothing is applied to production.
-- **Verification:**
-  - Run the new RT4 suites and the existing push/digest suites through the offload runner.
-  - Run full jest (worker `-w 4`).
-  - Run lint and typecheck.
-  - Run the evidence-coverage check for RT4 against the live registry.
-  - Confirm that the migration-version ordering test passes with RT1 and RT4 together.
+**RT4-fix: bound push_digest_counts to the digest's own window.**
+- Purpose: make the digest line count exactly the events the digest was formed from, so it never names more than the digest's total (closes risk D3) before RTWM builds the manifest.
+- Scope: a new migration after 20261222090000 that redefines public.push_digest_counts with a creation-time upper bound equal to the digest's formation time (taken from the digest notification itself), the matching call in server/pushWorker.js if its arguments change, a test in the rt4 suite, an RT4-schema manifest/rollback refresh, and a report note. Nothing else.
+- Acceptance: an event created after the digest was formed is not counted; the line never exceeds the digest's count; every type, channel, group and the digest time logic are unchanged; no existing migration is edited; nothing is applied to production.
+- Verification: the rt4-work-accepted-push suite plus the notification and migration criterion suites (ab6-*, dx5-g2-*, req-33/34/35/36/37/109/157/158, dxwm-*) through the offload runner; full jest on the owner worker; lint; typecheck; the evidence coverage check.
