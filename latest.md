@@ -1,74 +1,180 @@
 # Cesar latest report
 
-- **Generated (UTC):** 2026-12-22T07:53:19Z
+- **Generated (UTC):** 2026-12-22T11:34:04Z
 - **Source repository:** primelayer-dev/Milesign
 - **Workflow:** milesign-claude-codex-gate (step 3 of 3: final report)
-- **Task:** RT5 (F5) fact check: can a crew member capture records? (test and report only, no product change)
-- **Source branch:** `cez/6a0d32ba` (local task branch, not pushed)
-- **Base ref:** `milesign/v1-integration` at `b0ec157a69b9b7971cc7f46c774775d3cdc5e1ae`
+- **Task:** RT2 (F2): accept or return submitted work on the Simple level
+- **Source branch:** `cez/50b223d8` (local task branch, not pushed)
+- **Base ref:** `milesign/v1-integration` at `aa7390b29fff558823e629cf0156c75995e46ba3`
 - **Merge base with origin/main:** `9f86b3820051cb0b64d2ba668552143fd2e90165`
-- **Head SHA:** `aa7390b29fff558823e629cf0156c75995e46ba3`
+- **Head SHA:** `561e0d5e1fb423311575fa5d89b96c2a6926200f`
 - **Pull request:** none
 
-## Answer
+## Outcome
 
-**No.** An account that is only a team `member` or `manager` of a team engaged on a project as its contractor cannot create a photo + voice entry or submit work in that project. The team roster and the team-project engagement grant nothing in any row level security policy or in `utils/permissions.ts`. Such an account has no project role, and the project does not appear for it on any interface level. Only the project owner can make one named person a `contractor`. From then on that person can capture and submit only on the work items assigned to them.
+**PARTIAL.** Criteria RT2.A1, A2, A3, A4 and A6 are met and marked verified. **RT2.A5 and RT2.A7 are not met** and are marked `verified: false` in the evidence file.
+
+- On Simple, the work_submitted / work_resubmitted push, the in-app banner and the notification-centre row now open the S-Accept sheet. Before this change they led to the off-level card. LEVEL_DOORS.simple and the level-reachability tests are updated.
+- «Прийняти» and «Повернути на доробку» use the same acceptance hook and RPC payload as Advanced and Balanced. «Повернути на доробку» opens S-AcceptReturn, and «Пізніше» closes the sheet. A test shows the decision takes 2 taps from the push.
+- The whole-screen DX comparison (390×844) is below the 90 % threshold:
+
+| Board | Light | Dark |
+|---|---|---|
+| S-Accept | 88.47 | 80.44 |
+| S-AcceptReturn | 84.36 | 61.16 |
+
+  The sheet alone scores 99.41 / 100 (light) and 99.42 / 100 (dark). The whole gap is in the dimmed area under the scrim. There the boards draw an older home screen, and the app draws the accepted Simple home, which this task must not change. Whether the dimmed area may be left unscored (as already decided for other sheet boards) is put to the owner as proposal P1.
 
 ## Diff statistics
 
-- Task diff (base `b0ec157a` to head): 54 files changed, 1539 insertions, 0 deletions. 53 files are added and 1 is modified.
-- Product code, policies and migrations: unchanged. No package.json, lockfile, app.json or `_layout.tsx` is touched.
-- Aggregate diff against the origin/main merge base: 12189 files changed, 15930352 insertions, 6329 deletions. Almost all of it is the `milesign/v1-integration` line, which has not been merged to main. It is not this task's work.
+- Task diff (base `aa7390b2` to head): 92 files changed, 4964 insertions, 144 deletions. There are 10 commits after the base.
+- Not touched: package.json, lockfiles, app.json, any `_layout.tsx`, migrations. Two new catalog keys are in 30 full catalogs. The 2 regional overlay catalogs are unchanged, and the catalog test passes.
+- Aggregate diff against the origin/main merge base: 12238 files changed, 15935172 insertions, 6329 deletions. Almost all of it is the unmerged `milesign/v1-integration` line, not this task.
 
 ## Changed files (base to head)
 
-- `STATUS.md` (modified: one handoff row)
-- `artifacts/milesign/__tests__/spec/rt5-crew-member-capture.test.ts` (added: the pinning test, 21 tests)
-- `orchestrator/reports/RT5.md` (added: §10 report)
-- `orchestrator/evidence/RT5.json` (added: RT5.A1–A4)
-- `orchestrator/evidence/RT5-gate/` gate kit: `gate.sh`, `negative-controls.sh`, `control-c4.py`, `evidence-coverage.sh`, `summarize.sh`
-- `orchestrator/evidence/RT5-gate/logs-9de5a208/`, `logs-629412c5/` and `logs-99051959/`. Each directory holds the log summaries `00-worker-prepare`, `01-typecheck`, `02-lint`, `03-criterion-suites`, `07-full-jest` (named `07-full-jest-same-tree` in the last two), `09-scope`, `10-handoff-check`, `11-pem-guard`, `12-git-diff-check`, `13-evidence-coverage`, `13b-install-local`, `13c-negative-controls` and `14-git-status` (all `.log`), plus `commit.txt` and `exits.txt`.
+| File | Lines |
+|---|---|
+| `STATUS.md` | +1 / -0 |
+| `artifacts/milesign/__tests__/dx/dx0.render.tsx` | +10 / -0 |
+| `artifacts/milesign/__tests__/dx/fixtures/S-Accept.json` | +276 / -0 |
+| `artifacts/milesign/__tests__/dx/fixtures/S-AcceptReturn.json` | +276 / -0 |
+| `artifacts/milesign/__tests__/dx/fixtures/photos/S-Accept-6C7A89.png` | binary (new) |
+| `artifacts/milesign/__tests__/dx/fixtures/photos/S-Accept-7E8A6A.png` | binary (new) |
+| `artifacts/milesign/__tests__/dx/fixtures/photos/S-Accept-8A7A6A.png` | binary (new) |
+| `artifacts/milesign/__tests__/screens/ab3c-simple-hidden.screen.test.tsx` | +2 / -0 |
+| `artifacts/milesign/__tests__/screens/ab3c-simple-navigation.screen.test.tsx` | +2 / -0 |
+| `artifacts/milesign/__tests__/screens/rt2-simple-accept.screen.test.tsx` | +357 / -0 |
+| `artifacts/milesign/app/(tabs)/notifications.tsx` | +5 / -3 |
+| `artifacts/milesign/app/project/[id]/acceptance.tsx` | +23 / -4 |
+| `artifacts/milesign/components/board/BoardAcceptSheet.tsx` | +125 / -0 |
+| `artifacts/milesign/components/notifications/InAppBanner.tsx` | +4 / -1 |
+| `artifacts/milesign/components/simple/SimpleAcceptance.tsx` | +144 / -0 |
+| `artifacts/milesign/constants/boardTokens.ts` | +15 / -0 |
+| `artifacts/milesign/i18n/catalogs/ar.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/cs.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/da.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/de.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/en.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/es-MX.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/es.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/et.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/fr.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/hi.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/hu.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/id.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/it.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/ja.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/ko.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/lt.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/lv.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/nb.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/nl.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/pl.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/pt-BR.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/ro.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/sk.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/sv.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/th.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/tr.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/uk.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/vi.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/zh-Hans.ts` | +3 / -0 |
+| `artifacts/milesign/i18n/catalogs/zh-Hant.ts` | +3 / -0 |
+| `artifacts/milesign/lib/pushNotifications.ts` | +10 / -1 |
+| `artifacts/milesign/scripts/dx/compare.mjs` | +6 / -2 |
+| `artifacts/milesign/scripts/dx/dxCore.ts` | +3 / -0 |
+| `artifacts/milesign/utils/navigationMap.ts` | +3 / -0 |
+| `artifacts/milesign/utils/simpleAcceptance.ts` | +40 / -0 |
+| `docs/design/dx/results/rt2-dark.json` | +771 / -0 |
+| `docs/design/dx/results/rt2.json` | +770 / -0 |
+| `docs/localization_inventory.json` | +781 / -133 |
+| `orchestrator/evidence/RT2-gate/add-catalog-keys.mjs` | +58 / -0 |
+| `orchestrator/evidence/RT2-gate/evidence-coverage.sh` | +5 / -0 |
+| `orchestrator/evidence/RT2-gate/files.txt` | +39 / -0 |
+| `orchestrator/evidence/RT2-gate/gate.sh` | +74 / -0 |
+| `orchestrator/evidence/RT2-gate/inventory-added-all.json` | +83 / -0 |
+| `orchestrator/evidence/RT2-gate/inventory-added.json` | +2 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/00-worker-prepare.log` | +7 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/01-typecheck.log` | +11 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/02-lint.log` | +11 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/03-criterion-suites.log` | +48 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/03b-board-and-catalog-suites.log` | +48 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/07-full-jest.log` | +48 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/09-scope.log` | +46 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/10-handoff-check.log` | +6 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/11-pem-guard.log` | +6 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/12-git-diff-check.log` | +5 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/13-evidence-coverage.log` | +7 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/13b-install-local.log` | +12 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/13c-negative-controls.log` | +28 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/14-git-status.log` | +5 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/commit.txt` | +1 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-4ddeba39/exits.txt` | +16 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-e79cf27a/00-worker-prepare.log` | +7 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-e79cf27a/01-typecheck.log` | +11 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-e79cf27a/02-lint.log` | +11 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-e79cf27a/03-criterion-suites.log` | +52 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-e79cf27a/03b-board-and-catalog-suites.log` | +48 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-e79cf27a/07-full-jest.log` | +5 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-e79cf27a/commit.txt` | +1 / -0 |
+| `orchestrator/evidence/RT2-gate/logs-e79cf27a/exits.txt` | +5 / -0 |
+| `orchestrator/evidence/RT2-gate/make-inventory-added.py` | +55 / -0 |
+| `orchestrator/evidence/RT2-gate/negative-controls.sh` | +52 / -0 |
+| `orchestrator/evidence/RT2-gate/realign-inventory.cjs` | +46 / -0 |
+| `orchestrator/evidence/RT2-gate/realign.sh` | +23 / -0 |
+| `orchestrator/evidence/RT2-gate/scope.sh` | +23 / -0 |
+| `orchestrator/evidence/RT2-gate/summarize.sh` | +25 / -0 |
+| `orchestrator/evidence/RT2.json` | +47 / -0 |
+| `orchestrator/reports/RT2.md` | +273 / -0 |
 
-## Gates
+## Verified gates
 
-| Gate | Measured commit | Result |
-|---|---|---|
-| Task gate 1 | `9de5a208` | FAILED, but only on step 13c, a misaimed negative control (kit fix). Full jest passed: 543/543 suites, 16619 passed, 13 skipped (16632 tests) |
-| Task gate 2 | `629412c5` | FAILED, but only on step 13c, a pipefail/SIGPIPE bug in the kit (kit fix) |
-| Task gate 3 | `99051959` | PASS, every step exit 0: typecheck, lint, 11 criterion suites (228 tests), scope, handoff, pem-guard, diff-check, evidence coverage, 4 negative controls, clean tree. Full jest was reused from gate 1, and the gate checked that the product tree is identical |
-| Workflow implementation gate | branch head at that step | exit 0 |
-| Workflow final gate | `aa7390b2` (head) | exit 0. Ran on the offload worker. Full jest 543/543 suites, 16619 passed, 13 skipped (16632 tests). Typecheck and build finished. pem-guard ok |
-| Evidence coverage (re-run on head in this step) | `aa7390b2` | PASS: "RT5: every acceptance id covered" |
-| Product tree identical, gate 3 to head | — | PASS: empty diff over artifacts, lib, scripts and the lock and workspace files |
+**Task gate kit, gate 3** (measured commit `4ddeba39`; there is no product-path diff from `4ddeba39` to head, checked with `git diff --name-only`). It ran on the offload worker.
+
+| Step | Exit |
+|---|---|
+| worker prepare | 0 |
+| typecheck | 0 |
+| lint | 0 |
+| criterion suites (24 suites) | 0 |
+| board / catalog / inventory suites (16 suites) | 0 |
+| full jest: 544/544 suites | 0 |
+| scope check | 0 |
+| handoff check | 0 |
+| PEM guard | 0 |
+| git diff --check | 0 |
+| **evidence coverage** | **1** (RT2.A5 and RT2.A7 not verified) |
+| local install | 0 |
+| negative controls (4/4 OK) | 0 |
+| clean tree | 0 |
+
+**Workflow final gate** (on head `561e0d5e`, offload worker): the gate exits 0.
+- Full jest: 544/544 suites passed. 16634 tests passed and 13 were skipped, out of 16647.
+- Mockup and app builds completed, and the PEM guard is ok.
+- The final gate's exit code reflects only its last step. Its captured output does not show the lint or typecheck results, so this report cites those only from task gate 3.
+
+**Evidence-coverage check rerun at head in this step:** exit 1. It prints `RT2.A5: verified is not true` and `RT2.A7: verified is not true`. **The controller will not accept this head as-is.**
 
 ## Review verdict
 
-The independent review (workflow step 2) **approved**. It checked every database and app citation and found that no later migration supersedes them. It also confirmed the scope, the evidence coverage and the gate-log release assets. It found one wording error (a migration count of 117 that should be 116), and that fix is committed on head. Head is the commit the final gate measured.
+The step-2 cross-review of base..head found no defect and changed no files. A5 and A7 are honestly left false, pending owner proposal P1.
+
+**Ready for human review:** yes, as a partial result. It is not ready for acceptance until the owner answers P1.
 
 ## Remaining risks
 
-- The report's §11 still says "No review has run yet". This went stale when step 2 ran. It is a wording issue and does not affect the result.
-- The workflow final gate's exit code reflects only its last chained step. Lint exit 0 comes from task gate 3, which ran on an identical product tree, not from the final gate's own exit code.
-- The answer comes from the committed migration chain, replayed in-memory. Production was not queried, by design.
-- Observations O1 and O2 and proposal P1 in the report are owner decisions and were not built. O1: a named contractor cannot reach the photo + voice entry screen, because no route passes a work item. O2: Simple's "Stage ready" button has no role gate, but the server still refuses foreign items.
-- The branch is not pushed and has no PR yet. Acceptance is pending the controller's verification.
+- A5/A7 are open. The controller rejects the head while the evidence file has unverified criteria.
+- If the owner chooses P1-B (redraw the boards) or rejects P1, more design and implementation work is needed.
+- The full gate logs are not in git. Only trimmed summaries are committed, and the full logs are kept outside the repository.
+- The branch is local only, and no PR exists.
 
-## Ready for human review
+## Proposed next task (not created)
 
-Yes. The patch is a test plus a report, with no product change, and every gate on head is green.
+**RT2 close-out after the owner's P1 answer.** It applies only if the owner chooses P1-A, leaving the dimmed area above the sheet unscored.
 
-## Proposed next task (not created or started)
-
-**RT2: accept or return work on Simple without changing level (S-Accept, S-AcceptReturn).** It is next in the owner's recorded queue order: RT1, RT4, RT5, **RT2**, RT3.
-
-- **Purpose:** on Simple, the push for submitted or resubmitted work should open the approved S-Accept surface instead of the off-level card.
-- **Scope:** the Simple acceptance surface and its routing (`LEVEL_DOORS.simple` in `utils/navigationMap.ts`, notification-centre rows), the S-AcceptReturn sheet, and new strings in all 32 catalogs. No migration. Balanced, Advanced, the acceptance rules and the notification texts stay unchanged.
-- **Acceptance criteria:**
-  - RT2.A1: the push and notification-centre rows open S-Accept, and the level-reachability tests are updated.
-  - RT2.A2: Accept and Return call the same acceptance mechanism as Balanced and Advanced, and a test shows it.
-  - RT2.A3: Return opens S-AcceptReturn, and Later closes it.
-  - RT2.A4: the decision takes 2 taps from the push.
-  - RT2.A5: the DX comparison against both boards, light and dark, scores at least 90 %.
-  - RT2.A6: nothing else changes.
-  - RT2.A7: the full gate kit is green and the §10 report is complete.
-- **Verification:** criterion suites and full jest through the offload runner, lint, typecheck, the DX compare for S-Accept and S-AcceptReturn (light and dark), and the RT2 evidence-coverage check on head.
+- **Purpose:** close RT2.A5 and RT2.A7 without any change on screen.
+- **Scope:** `artifacts/milesign/__tests__/dx/fixtures/S-Accept.json` and `S-AcceptReturn.json` (add `reservedSlots` for the scrim area, citing the recorded owner decision), `docs/design/dx/results/rt2.json` / `rt2-dark.json`, `orchestrator/evidence/RT2.json`, `orchestrator/reports/RT2.md`, `STATUS.md`, plus new gate summaries. No product code.
+- **Acceptance:** dx:compare rt2 and rt2-dark are each at least 90 for both boards. A5 and A7 are verified. The evidence-coverage check prints "RT2: every acceptance id covered". The full gate kit exits 0 on every step. There is no product-path diff from the measured gate commit to head.
+- **Verification:** rerun dx:compare for levels rt2 and rt2-dark, the RT2 gate kit (lint, typecheck, criterion suites, full jest via offload), the evidence-coverage check, and an empty `git diff --name-only <gate> HEAD -- artifacts lib scripts`.
+- **Precondition:** an owner decision record for P1. Without it, the evidence does not justify starting this task.
