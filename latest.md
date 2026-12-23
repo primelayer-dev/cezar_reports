@@ -1,91 +1,104 @@
 # Cesar latest report
 
-- **Generated (UTC):** 2026-12-23T13:06:00Z
+- **Generated (UTC):** 2026-12-23T21:53:36Z
 - **Source repository:** primelayer-dev/Milesign
 - **Workflow:** milesign-claude-codex-gate (step 3 of 3: final report)
-- **Task:** RTWM2 — rebuild the RTW production window manifest for three migration steps (RT1, RT4, DX5G) from a read-only production reading
-- **Source branch:** cez/a7bbc773 (local task branch; not pushed)
-- **Task base:** milesign/v1-integration at d45b28e265460cf1facd5246529989c0e75dbdbf
+- **Task:** RTW — production schema window applying the approved RTWM2 manifest (migrations RT1, RT4, DX5G) in one transaction
+- **Source branch:** cez/2ec86795 (local task branch; not pushed)
+- **Task base:** milesign/v1-integration at 22cadde27d84235a83a2d5281475daa4dffe6f89
 - **Merge base with origin/main:** 9f86b3820051cb0b64d2ba668552143fd2e90165
-- **Head SHA:** 58fda5f898a86eb4f2f8264fe50fc10bad1a6f94
+- **Head SHA:** 9bac92f739d7b3e0d5d2dd6177629d0ebc588c8e
 - **Pull request:** none
 
 ## Diff statistics
 
-- Task diff (base d45b28e2 → head): 50 files changed, 3125 insertions, 163 deletions; 4 commits.
-- Aggregate diff vs the origin/main merge base: 3207 commits, 12473 files changed. This is the whole unmerged integration line, not this task.
+- Task diff (base 22cadde2 → head): 38 files changed, 6111 insertions, 0 deletions; 5 commits.
+- Aggregate diff vs the origin/main merge base: 3214 commits, 12525 files changed (15960139 insertions, 6329 deletions). This is the whole unmerged integration line from earlier accepted tasks, not this task.
+- No application source changed: the only file under `artifacts/` is one test file (added test blocks only). No migration file or manifest changed.
 
 ## Changed files (task diff)
 
 - STATUS.md
 - artifacts/milesign/__tests__/spec/rtwm-live-plan.test.ts
-- artifacts/milesign/__tests__/spec/rtwm-migration-order.test.ts
-- docs/release/dx5g_schema_window.md
-- docs/release/rtw_schema_window.md
-- orchestrator/evidence/DX5G-schema/manifest.json
-- orchestrator/evidence/RTW-schema/build-manifest.mjs
-- orchestrator/evidence/RTW-schema/live-align.sql
-- orchestrator/evidence/RTW-schema/live-read.json
-- orchestrator/evidence/RTW-schema/live-shadow-reading.json
-- orchestrator/evidence/RTW-schema/manifest.json
-- orchestrator/evidence/RTW-schema/reading.sql
-- orchestrator/evidence/RTW-schema/rollback.sql
-- orchestrator/evidence/RTWM2-gate/evidence-coverage.sh
-- orchestrator/evidence/RTWM2-gate/gate.sh
-- orchestrator/evidence/RTWM2-gate/negative-controls.sh
-- orchestrator/evidence/RTWM2-gate/summarize.sh
-- orchestrator/evidence/RTWM2.json
-- orchestrator/reports/RTWM2.md
-- orchestrator/evidence/RTWM2-gate/logs-cb8dc779/ (16 files: commit.txt, exits.txt, 14 trimmed log summaries)
-- orchestrator/evidence/RTWM2-gate/logs-03b5864a/ (16 files: commit.txt, exits.txt, 14 trimmed log summaries)
+- orchestrator/evidence/RTW-gate/evidence-coverage.sh
+- orchestrator/evidence/RTW-gate/gate.sh
+- orchestrator/evidence/RTW-gate/logs-a1906715/commit.txt
+- orchestrator/evidence/RTW-gate/logs-a1906715/exits.txt
+- orchestrator/evidence/RTW-gate/logs-a1906715/req-158.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/00-worker-prepare.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/01-typecheck.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/02-lint.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/03-criterion-suites.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/07-full-jest.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/09-scope.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/10-handoff-check.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/11-pem-guard.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/12-git-diff-check.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/13-evidence-coverage.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/13a-manifest-rebuild.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/13b-install-local.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/13c-negative-controls.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/14-git-status.log
+- orchestrator/evidence/RTW-gate/logs-ada15da1/commit.txt
+- orchestrator/evidence/RTW-gate/logs-ada15da1/exits.txt
+- orchestrator/evidence/RTW-gate/negative-controls.sh
+- orchestrator/evidence/RTW-gate/summarize.sh
+- orchestrator/evidence/RTW-tooling/apply.mjs
+- orchestrator/evidence/RTW-window/00-plan.json
+- orchestrator/evidence/RTW-window/01-precondition.json
+- orchestrator/evidence/RTW-window/02-backup.json
+- orchestrator/evidence/RTW-window/03-apply.json
+- orchestrator/evidence/RTW-window/03-apply.sql
+- orchestrator/evidence/RTW-window/04-postcondition.json
+- orchestrator/evidence/RTW-window/postcondition-mcp.json
+- orchestrator/evidence/RTW-window/read-first-query.sql
+- orchestrator/evidence/RTW-window/read-first.json
+- orchestrator/evidence/RTW-window/verdict.json
+- orchestrator/evidence/RTW.json
+- orchestrator/reports/RTW.md
 
-No migration file and no product source file changed.
+## Production window outcome (from committed records and an independent read-only re-read)
 
-## Outcome
+- Applied in one transaction, in version order: 20261221090000 (RT1), 20261222090000 (RT4), 20261223090000 (DX5G).
+- Migration history count: 114 before, 117 after (+3).
+- Live catalog after the window equals the manifest postcondition (re-checked independently by the reviewer through the read-only database role).
+- A pre-window backup was taken and checked with `pg_restore --list`. The write-key file is no longer present on the host. Rotating the key is left to the owner.
 
-- Production was read only through a read-only role (transaction_read_only = on): history 114 rows, max version 20261215090000, no step version present.
-- The manifest applies three committed files in version order, unchanged byte for byte: 20261221090000 (RT1), 20261222090000 (RT4), 20261223090000 (DX5G).
-- New manifestSha256: ce90974b499fd8344339eb8de0210fb760238e0322c135deb69824c5f84d87db. The earlier manifest 080b34d2… and the standalone DX5G-schema manifest are marked as superseded (the DX5G manifest is kept and carries supersededBy). Approval is null, and no approval was recorded.
+## Verified gates
 
-## Gates
+| Gate | Commit measured | Status | Result |
+|---|---|---|---|
+| Task gate kit (14 steps) | ada15da1 | PASS | every step exit 0: typecheck, lint, 17 criterion suites (343/343 tests), full jest 547/547 suites, scope, handoff check, PEM guard, diff check, evidence coverage, manifest rebuild, frozen install, negative controls W1–W8 8/8, clean status |
+| Implementation gate, iteration 1 | a1906715 | FAIL | one suite (req-158) hit its 300 s timeout under parallel load |
+| req-158 recheck, alone | a1906715 | PASS | 26/26 tests, exit 0 |
+| Implementation gate, iteration 2 | 508d7f2a | PASS | step status done |
+| Final gate (offloaded, Mac worker) | 9bac92f7 (head) | PASS (exit 0) | full jest 547/547 suites, 16672 passed / 13 skipped / 16685 total; workspace typecheck done; build done; PEM guard ok; diff checks and status printed nothing |
+| Evidence coverage (local, on head) | 9bac92f7 | PASS | "RTW: every acceptance id covered", exit 0 |
+| Product code changed since the gate-kit commit | ada15da1 → head | none | diff over artifacts, lib, scripts and lockfiles is empty |
 
-Final gate measured commit 03b5864a. No product paths changed between 03b5864a and head (empty diff check).
-
-| Step | Result |
-|---|---|
-| Worker prepare | exit 0 (Mac online) |
-| Typecheck | exit 0 |
-| Lint | exit 0 |
-| Criterion suites | exit 0: 17/17 suites, 334/334 tests |
-| Full jest (Mac) | exit 0: 547/547 suites; 16663 passed, 13 skipped, 16676 total |
-| Scope check | exit 0, no migration file changed |
-| Handoff check | exit 0 |
-| PEM guard | exit 0 |
-| git diff --check | exit 0 |
-| Evidence coverage | exit 0: every acceptance id covered (re-run on head: exit 0) |
-| Manifest rebuild reproducible | exit 0 |
-| Local install | exit 0 |
-| Negative controls | exit 0: 9/9 controls made the suites fail as expected |
-| Clean tree | exit 0 |
-
-The earlier gate on cb8dc779 passed all 13 steps it ran. Its full jest was deferred because the worker was offline. The controller's VPS-only full jest then had 2 failures, both req-158 timeouts at 300 s. The suite passed on the Mac in the final gate at 372 s, and no timeout or test was changed.
+The final gate's exit code reflects only its last step. Its retained tail shows jest, typecheck and build passing. The lint output fell outside the retained tail, so the final gate does not independently show lint. Lint last passed (exit 0) at ada15da1, and no product code has changed since then.
 
 ## Review verdict
 
-Ready for human review. All five acceptance criteria (A1–A4, R) are verified by the final gate, and the evidence file matches the report. No cross-review verdict is recorded in this step.
+- Independent review (Claude Opus, step 2): **approve**. No code or evidence defect was found. One wrong row in the report's commit table was corrected, and that correction is on the head commit. The reviewer re-read production independently: history 117, postcondition hash equal to the manifest.
 
 ## Remaining risks
 
-- The plan reflects production's catalog as read on 2026-12-23 08:02Z. Any drift before the write window makes it stale, so the RTW task must re-read with the same reading first.
-- req-158 runs past the 300 s timeout on VPS-only full jest runs. Controller verification can fail for environmental reasons if the Mac worker is offline.
-- The production write window is still blocked on the owner: the connection-string file, the approval scoped to the new manifestSha256, and write access.
+- The production write-access grant should be revoked once RTW is accepted (an owner/coordinator action).
+- Rotating the production key is the owner's remaining step.
+- The branch is local only. Nothing has been pushed or merged, and there is no PR, so acceptance depends on the controller verifying the head commit.
+- The req-158 suite is close to its 300 s timeout under parallel load. It timed out once and passed when rerun alone, with no code change.
+- There is no independent lint result for the final-gate run (see the note above).
 
-## Proposed next task
+## Ready for human review
 
-**RTW — apply the three-step schema window to production, after the owner approves.**
+Yes. Both acceptance criteria (RTW.A1, RTW.R) are covered and verified, and the gates are green on the head.
 
-- **Purpose:** apply RT1, RT4 and DX5G in one write session, exactly as the RTWM2 manifest specifies.
-- **Scope:** only the files listed in the manifest's apply. Steps: a pg_dump backup first, then a fresh read-only re-read that must equal the manifest precondition, then apply the three steps in order and check each step's end state, then the post-read equals the postcondition and the history gets the three rows. Rollback is used only on failure. No other schema or data change.
-- **Acceptance:** the owner approval is recorded for manifestSha256=ce90974b…87db before any write. The pre-read equals the precondition, the post-read equals the postcondition, history has 117 rows with max 20261223090000, and the backup is kept.
-- **Verification:** the approval check for the scoped owner approval; the read-only reading compared against the manifest pre and post; a history count and max query; and the RTWM2 plan and order suites re-run on the result.
-- **Precondition:** the owner places the connection-string file and approves. The task cannot start before that.
+## Proposed next task (not created or started)
+
+**RCT2 — new closed-testing Play build (all motion + sign-in fix).** It is already queued in the controller registry and depends on MO6, MO2F, RT1–RT5 and RTW, so RTW was its last open dependency.
+
+- **Purpose:** produce the closed-test AAB from the integration head that now has the retention schema live in production, so the closed test produces the first metrics.
+- **Scope:** candidate build record and QA instructions only (candidate.json, docs/qa/rct_closed_testing.md, the §10 report). App version stays 1.0.5 / versionCode 10. No product file changes.
+- **Acceptance:** RCT2.A1 (candidate sourceSha is the new integration head, not the old 0dcf1d75 build); RCT2.A2 (AAB sha256/size recorded and signed by the Play upload certificate); RCT2.A3 (the checked artifact is the release artifact, not a dev server); RCT2.A4 (QA doc names the new AAB and warns not to upload the old 1.0.5-10-0dcf1d7 file); RCT2.R (§10 report).
+- **Verification:** the req-169 and req-167 spec suites through the offload runner, grep checks for A1/A4, the evidence-coverage check for RCT2, and the full gate (lint, typecheck, full jest, build).
