@@ -1,167 +1,92 @@
 # Cesar latest report
 
-- **Generated (UTC):** 2026-12-22T21:34:45Z
+- **Generated (UTC):** 2026-12-23T02:41:09Z
 - **Source repository:** primelayer-dev/Milesign
 - **Workflow:** milesign-claude-codex-gate (step 3 of 3: final report)
-- **Task:** RT3 (F3): data export and account deletion on the Simple level
-- **Source branch:** `cez/73379576` (local task branch, not pushed)
-- **Base ref:** `milesign/v1-integration` at `aa7390b29fff558823e629cf0156c75995e46ba3`
-- **Merge base with origin/main:** `9f86b3820051cb0b64d2ba668552143fd2e90165`
-- **Head SHA:** `f7687fcbe170cc689ef0a0686231da93807cb226`
+- **Task:** RTWM — read-only production manifest for the retention migration window (RT1 + RT4)
+- **Source branch:** cez/a9ac8ce6 (local task branch; not pushed)
+- **Base ref:** milesign/v1-integration @ c81f77ffb9fb2e1fb2e9d53bd99fad0f3b502308
+- **Head SHA:** 735745a35d8979886ea7f1054a8845645111cbc0
+- **Merge base with origin/main:** 9f86b3820051cb0b64d2ba668552143fd2e90165 (the long-lived integration branch is 3186 commits ahead of main; the task's own diff below is measured against its base ref)
 - **Pull request:** none
 
-## Outcome
+## Diff statistics (base ref → head)
 
-**DONE.** All seven criteria, RT3.A1 to RT3.A7, are met and marked verified. The evidence-coverage check at head exits 0.
+3 commits, 33 files changed, 9568 insertions(+), 0 deletions(-). No product source, migration file, lockfile, lint or build config changed. The only changes under `artifacts/` are two new test files.
 
-- The Simple settings now show «Експорт моїх даних» between «Пароль і вхід» and «Вийти». A separate destructive card, «Видалити акаунт», sits under the account card, as on the approved board S-Settings.export-delete (light and dark).
-- The export row uses the same export hook as the other levels. The deletion card opens the same deletion screen. The flow and its 30-day window are unchanged. LEVEL_DOORS.simple and the reachability tests are updated.
-- A new test shows that each action is at most 2 taps from the Simple settings.
-- DX comparison at 390×844 (two identical runs each):
+## Changed files
 
-| Board | Light | Dark |
-|---|---|---|
-| S-Settings.export-delete | 98.91 | 98.74 |
-
-- **Public deletion page (read only):** the page loads (HTTP 200) and names Milesign. It explains how to request deletion, either in the app (Settings → Delete account) or by e-mail without the app, and states a 30-day window. Nothing on the site was changed.
-- **No new strings:** both labels and the spoken name already exist in all 32 catalogs, so no catalog file changed.
-
-## Diff statistics
-
-- Task diff (base `aa7390b2` to head): 63 files changed, 2845 insertions, 124 deletions. There are 5 commits after the base.
-- Not touched: package.json, lockfiles, app.json, any `_layout.tsx`, migrations, i18n catalogs, the export hook and the deletion screen.
-- Aggregate diff against the origin/main merge base: 12238 files changed, 15933073 insertions, 6329 deletions. Almost all of it is the unmerged `milesign/v1-integration` line, not this task.
-
-## Changed files (base to head)
-
-| File | Lines |
-|---|---|
-| `STATUS.md` | +1 / -0 |
-| `artifacts/milesign/__tests__/dx/dx0.render.tsx` | +2 / -0 |
-| `artifacts/milesign/__tests__/dx/fixtures/S-Settings.export-delete.json` | +127 / -0 |
-| `artifacts/milesign/__tests__/screens/ab3c-simple-hidden.screen.test.tsx` | +2 / -0 |
-| `artifacts/milesign/__tests__/screens/ab3c-simple-navigation.screen.test.tsx` | +2 / -0 |
-| `artifacts/milesign/__tests__/screens/ab3c-simple-screens.screen.test.tsx` | +14 / -12 |
-| `artifacts/milesign/__tests__/screens/font-scale-live-change.screen.test.tsx` | +9 / -4 |
-| `artifacts/milesign/__tests__/screens/rt3-simple-export-delete.screen.test.tsx` | +253 / -0 |
-| `artifacts/milesign/__tests__/testUtils/simpleHidden.ts` | +10 / -1 |
-| `artifacts/milesign/components/board/BoardAccountParts.tsx` | +32 / -16 |
-| `artifacts/milesign/components/board/boardIcons.tsx` | +4 / -0 |
-| `artifacts/milesign/components/simple/SimpleSettings.tsx` | +16 / -2 |
-| `artifacts/milesign/scripts/dx/compare.mjs` | +6 / -2 |
-| `artifacts/milesign/scripts/dx/dxCore.ts` | +8 / -1 |
-| `artifacts/milesign/utils/navigationMap.ts` | +2 / -0 |
-| `docs/design/dx/results/rt3-dark.json` | +471 / -0 |
-| `docs/design/dx/results/rt3.json` | +470 / -0 |
-| `docs/localization_inventory.json` | +182 / -86 |
-| `orchestrator/evidence/RT3-gate/evidence-coverage.sh` | +5 / -0 |
-| `orchestrator/evidence/RT3-gate/files.txt` | +4 / -0 |
-| `orchestrator/evidence/RT3-gate/gate.sh` | +75 / -0 |
-| `orchestrator/evidence/RT3-gate/inventory-added-all.json` | +14 / -0 |
-| `orchestrator/evidence/RT3-gate/inventory-added.json` | +14 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/00-worker-prepare.log` | +7 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/01-typecheck.log` | +11 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/02-lint.log` | +11 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/03-criterion-suites.log` | +48 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/03b-board-and-catalog-suites.log` | +48 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/07-full-jest.log` | +50 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/09-scope.log` | +46 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/10-handoff-check.log` | +6 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/11-pem-guard.log` | +6 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/12-git-diff-check.log` | +5 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/13-evidence-coverage.log` | +7 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/13b-install-local.log` | +12 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/13c-negative-controls.log` | +28 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/14-git-status.log` | +5 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/commit.txt` | +1 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-b4dfcb6e/exits.txt` | +16 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/00-worker-prepare.log` | +7 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/01-typecheck.log` | +11 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/02-lint.log` | +11 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/03-criterion-suites.log` | +48 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/03b-board-and-catalog-suites.log` | +48 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/07-full-jest.log` | +48 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/09-scope.log` | +46 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/10-handoff-check.log` | +6 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/11-pem-guard.log` | +6 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/12-git-diff-check.log` | +5 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/13-evidence-coverage.log` | +7 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/13b-install-local.log` | +12 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/13c-negative-controls.log` | +28 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/14-git-status.log` | +5 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/commit.txt` | +1 / -0 |
-| `orchestrator/evidence/RT3-gate/logs-eb91992b/exits.txt` | +16 / -0 |
-| `orchestrator/evidence/RT3-gate/make-inventory-added.py` | +56 / -0 |
-| `orchestrator/evidence/RT3-gate/negative-controls.sh` | +53 / -0 |
-| `orchestrator/evidence/RT3-gate/realign-inventory.cjs` | +47 / -0 |
-| `orchestrator/evidence/RT3-gate/realign.sh` | +23 / -0 |
-| `orchestrator/evidence/RT3-gate/scope.sh` | +27 / -0 |
-| `orchestrator/evidence/RT3-gate/summarize.sh` | +25 / -0 |
-| `orchestrator/evidence/RT3.json` | +47 / -0 |
-| `orchestrator/reports/RT3.md` | +232 / -0 |
+- STATUS.md
+- artifacts/milesign/__tests__/spec/rtwm-live-plan.test.ts
+- artifacts/milesign/__tests__/spec/rtwm-migration-order.test.ts
+- docs/release/rtw_schema_window.md
+- orchestrator/evidence/RTW-schema/build-manifest.mjs
+- orchestrator/evidence/RTW-schema/live-align.sql
+- orchestrator/evidence/RTW-schema/live-read.json
+- orchestrator/evidence/RTW-schema/live-shadow-reading.json
+- orchestrator/evidence/RTW-schema/manifest.json
+- orchestrator/evidence/RTW-schema/reading.sql
+- orchestrator/evidence/RTW-schema/rollback.sql
+- orchestrator/evidence/RTWM-gate/evidence-coverage.sh
+- orchestrator/evidence/RTWM-gate/gate.sh
+- orchestrator/evidence/RTWM-gate/negative-controls.sh
+- orchestrator/evidence/RTWM-gate/summarize.sh
+- orchestrator/evidence/RTWM-gate/logs-1dc295ad/ (16 trimmed summaries: commit.txt, exits.txt, 00-worker-prepare, 01-typecheck, 02-lint, 03-criterion-suites, 07-full-jest, 09-scope, 10-handoff-check, 11-pem-guard, 12-git-diff-check, 13-evidence-coverage, 13a-manifest-rebuild, 13b-install-local, 13c-negative-controls, 14-git-status)
+- orchestrator/evidence/RTWM.json
+- orchestrator/reports/RTWM.md
 
 ## Verified gates
 
-**Task gate kit, gate 2** (measured commit `eb91992b`; there is no product-path diff from `eb91992b` to head, checked with `git diff --name-only`). It ran on the offload worker.
+| Gate | Measured commit | Status | Exit |
+|---|---|---|---|
+| Task gate: worker prepare | 1dc295ad | worker online | 0 |
+| Task gate: typecheck | 1dc295ad | pass | 0 |
+| Task gate: lint | 1dc295ad | pass | 0 |
+| Task gate: criterion suites (16 suites) | 1dc295ad | pass | 0 |
+| Task gate: full jest | 1dc295ad | pass, 547/547 suites | 0 |
+| Task gate: scope, handoff, secret guard, diff check | 1dc295ad | pass | 0 |
+| Task gate: evidence coverage | 1dc295ad | all 4 criteria covered | 0 |
+| Task gate: manifest rebuild reproducible | 1dc295ad | pass | 0 |
+| Task gate: negative controls C1–C5 | 1dc295ad | each fails where expected | 0 |
+| Implementation gate (offloaded worker) | 735745a3 | pass | 0 |
+| Final gate (offloaded worker): install, lint, typecheck, full jest, root typecheck, build, diff check | 735745a3 | pass | 0 |
+| Evidence coverage, re-run in this step | 735745a3 | all 4 criteria covered | 0 |
 
-| Step | Exit |
-|---|---|
-| worker prepare | 0 |
-| typecheck | 0 |
-| lint | 0 |
-| criterion suites (21 suites) | 0 |
-| board / catalog / inventory suites (18 suites) | 0 |
-| full jest: 544/544 suites, 16626 passed, 13 skipped, 16639 total | 0 |
-| scope check | 0 |
-| handoff check | 0 |
-| PEM guard | 0 |
-| git diff --check | 0 |
-| evidence coverage | 0 |
-| local install | 0 |
-| negative controls (4/4 OK: each control makes the RT3 suite fail) | 0 |
-| clean tree | 0 |
+The task gate's logs still apply to the head: between 1dc295ad and the head there are no changes under artifacts, lib, scripts or the lockfile. The final gate's overall exit status comes from its last step only. The captured output shows the full jest and typecheck results below and no lint error, but lint's own exit code is not separately recorded in the final gate. Lint passed (exit 0) in the task gate on the same product code.
 
-Gate 1 (on `b4dfcb6e`) had 543/544 suites: a font-scale suite still counted 8 Simple settings buttons. The count was amended to 10 in `58a8a1dc`, and gate 2 passed every step.
+## Test counts
 
-**Workflow final gate** (on head `f7687fcb`, offload worker): the gate exits 0.
-- Full jest: 544/544 suites passed. 16626 tests passed and 13 were skipped, out of 16639.
-- The app build completed and the PEM guard is ok. `git diff --check` and `git status` printed nothing.
-- The final gate's exit code reflects only its last step. Its captured output does not show the lint or typecheck results, so this report cites those only from task gate 2.
-
-**Evidence-coverage check rerun at head in this step:** exit 0. It prints "RT3: every acceptance id covered".
+- Final gate full jest: 547 suites passed of 547; 16659 tests passed, 13 skipped, 16672 total.
+- Implementation gate full jest: 547/547 suites; 16659 passed, 13 skipped.
+- Criterion suites rtwm-live-plan and rtwm-migration-order, re-run during review: 2/2 suites, 18/18 tests.
 
 ## Review verdict
 
-The step-2 cross-review of base..head found no defect and changed no files.
+Cross-review: **approve, no defects found, no files changed.** The reviewer independently re-read production through the read-only role (history 114 entries, max 20261215090000), checked that both step files' hashes match their tasks' accepted commits, rebuilt the manifest to the same manifestSha256, and confirmed that the RTWM.A2 negative control fails on its own assertion (needsLater). One accepted deviation: the production read happened on 2026-12-23 rather than the expected 2026-12-19. The history count and max version were the same.
 
-**Ready for human review:** yes.
+## Outcome
+
+- Manifest applies exactly two steps in version order: 20261221090000 (RT1), then 20261222090000 (RT4). approval = null.
+- manifestSha256 = 080b34d2c3e9361296f3c77fc0830a08f8d6eb3a48e96dd47fa1548e2f451e44, recorded in the owner's window document.
+- Nothing was written to production. The approval command was not run.
+- **Ready for human review:** yes.
 
 ## Remaining risks
 
-- **Merge overlap with RT2.** A trial merge of this branch with RT2's branch (`cez/50b223d8`), which is not in the base, conflicts in 7 files: `STATUS.md`, two AB3c Simple test files, `scripts/dx/compare.mjs`, `scripts/dx/dxCore.ts`, `utils/navigationMap.ts` and `docs/localization_inventory.json`. The report says both sides should be kept in each spot.
-- **Older board score drops.** The earlier S-Settings board now scores 94.39 instead of 99.15, because the new export row pushes «Вийти» down. It still clears the 90 % threshold. The stored `simple.json` results were not re-measured.
-- **Accepted tests amended.** The AB3c tests that pinned "eight rows, no deletion row" now say ten rows. The Simple leak check now exempts the exact deletion labels.
-- **"2 taps" for deletion.** The test counts 2 taps to reach the flow's own confirmation. Sending the request still needs that confirmation's press, which is part of the unchanged flow.
-- **Not tested on a device.** The changes were checked in jest and in the web DX render only. Under the owner's rule, there are no phone tests until T20.
-- **Branch not pushed.** The branch exists only locally, and no PR exists.
+- The manifest's precondition is the production catalog read on 2026-12-23. Any production schema change before the window makes it stale, so the window's read-first has to match again.
+- The final gate's overall exit reflects only its last step. Lint's pass on the head rests on the task gate (no product diff since then) and on the absence of lint errors in the captured output.
+- The build prints Expo package-version compatibility warnings (expo-asset, jest, jest-expo, @types/jest). These are pre-existing and do not fail the build.
+- Jest prints act() warnings and a forced worker exit. These are pre-existing noise and no test failed.
+- The task branch exists only locally, and no PR is open.
 
-## Proposed next task (not created)
+## Proposed next task
 
-**Integrate RT3 with RT2 into one tree and re-gate the result.**
+**RTW — apply the RTWM manifest in the owner's production window.**
 
-- **Purpose:** RT2 and RT3 both edit the Simple level's door map, the DX compare levels, the owner-revision board list, the AB3c room lists and the localization inventory. A trial merge conflicts in 7 files, so neither branch can land on top of the other cleanly. This task makes the combined tree green before the RTWM/RTW window and the RCT2 build.
-- **Scope:** a merge of the RT2 and RT3 branches on top of `milesign/v1-integration`. Resolve the conflicts by keeping both sides in `utils/navigationMap.ts` (LEVEL_DOORS.simple), `scripts/dx/compare.mjs`, `scripts/dx/dxCore.ts` and the two AB3c Simple test files. Regenerate `docs/localization_inventory.json` and `STATUS.md` with the repo's own tools. Do not change product behaviour or strings beyond what the two branches already contain.
-- **Acceptance:**
-  - Every RT2 and RT3 criterion suite passes on the merged tree.
-  - The DX scores for rt3 and rt3-dark (S-Settings.export-delete) are unchanged at 90 or above. The scores for rt2 and rt2-dark are no lower than on the RT2 branch.
-  - Full jest passes 544+ of 544+ suites.
-  - Lint and typecheck exit 0.
-  - The inventory and catalog suites pass.
-  - The evidence-coverage checks for RT2 and RT3 give the same results as on their own branches.
-- **Verification:**
-  - Run a trial merge with git merge-tree and confirm no conflicts remain after resolution.
-  - Run lint, typecheck and the RT2 and RT3 criterion suites through the offload runner.
-  - Run full jest through the offload runner, after checking the worker.
-  - Run dx:compare for the rt2, rt2-dark, rt3 and rt3-dark levels.
-  - Run the evidence-coverage check for RT2 and RT3.
-  - Confirm that `git diff --name-only <gate> HEAD -- artifacts lib scripts` is empty.
+- **Purpose:** RCT2, the closed-test build, depends on RTW. Applying RT1's and RT4's migrations to production before RCT2 means the closed test produces metrics right away.
+- **Scope:** run the read-first and require it to equal the manifest's precondition. Take a pg_dump and check it with pg_restore --list. Apply the two manifest steps in version order in one transaction, using the owner's access. Record the history before and after and the postcondition reading. Write the §10 report. No other migration, and no product code changes.
+- **Gate:** the owner's scoped approval owner:supabase-rtw-schema-write for manifestSha256 080b34d2…1e44, plus access:supabase-production-write, both granted by the owner at the time of the window. Agents must not start this on their own.
+- **Acceptance:** RTW.A1: exactly the approved manifest is applied, in order, in one transaction, and the live objects equal the postcondition. RTW.R: a §10 report with the pg_dump file name and its pg_restore --list check, the history count before and after, and no secrets.
+- **Verification:** the rtwm-live-plan criterion suite; a read-only production read showing history 116 with max 20261222090000; the post-window reading equal to the manifest's postcondition; the evidence-coverage check for RTW.
+
+Not created or started.
