@@ -1,114 +1,110 @@
 # Cezar latest report
 
-- **Generated (UTC):** 2026-12-25T08:24:59Z
+- **Generated (UTC):** 2026-12-25T23:39:43Z
 - **Source repository:** primelayer-dev/Milesign
 - **Workflow:** milesign-claude-codex-gate
-- **Task:** DEP1c — semver ≥ 7.8.6 for the shipped consumer (GHSA-rfgr-cjwv-66j6) and a fresh vulnerability triage
-- **Source branch:** cez/e43a8711
-- **Base ref / SHA (task base):** milesign/v1-integration @ fb338c015a5674dae71070adbec7258603217c28
-- **Merge base with origin/main:** 9f86b3820051cb0b64d2ba668552143fd2e90165 (the integration line is 3225 commits / 12670 files ahead of main; this report covers the task's own diff against its base)
-- **Head SHA:** a82913922f8e542478d55befecea214c9049504a
+- **Task:** FX6N: replace the milesign.app landing with sample «Г» (EN + UA, day/night themes, roadmap); language switch label UK → UA
+- **Source branch:** cez/d86e46a1
+- **Base ref / SHA (task base):** milesign/v1-integration @ 2281f53ccf133b5ef2727085162069cd3403b07c
+- **Merge base with origin/main:** 9f86b3820051cb0b64d2ba668552143fd2e90165 (origin/main is an ancestor of the head; the integration line is 3233 commits / 12726 files ahead of main, so the aggregate diff against main is the whole unmerged integration line and its files are not listed here; this report covers the task's own diff against its base)
+- **Head SHA:** 0ece813efdc6c39a203eb610dba67fbc8b903306
 - **Pull request:** none
 
 ## Diff statistics (task base → head)
 
-57 files changed, 22241 insertions(+), 2 deletions(-); 5 commits. Working tree clean.
+46 files changed, 6132 insertions(+), 3711 deletions(-); 7 commits. Working tree clean.
 
-Dependency graph change: one scoped override (`react-native-reanimated>semver: ^7.8.6`) in pnpm-workspace.yaml; the lockfile diff is semver only (+10/−1). semver@7.8.5 stays in the closure for build and test tools that are not shipped.
+Untouched (verified): app code, app catalogs, app.json, package.json, pnpm-lock.yaml, migrations, server code, the site's shared stylesheet and script, the auth pages, `.well-known/assetlinks.json` (641 B, byte-identical) and `orchestrator/evidence/T20-candidate/candidate.json` (byte-identical). No dependency change, no deployment.
 
 ## Changed files
 
 - `M` STATUS.md
-- `A` artifacts/milesign/__tests__/spec/dep1c-semver.test.ts
-- `M` artifacts/milesign/__tests__/spec/req-163.test.ts
-- `A` orchestrator/evidence/DEP1c-gate/controls-a6b32402/C1.log
-- `A` orchestrator/evidence/DEP1c-gate/controls-a6b32402/C2.log
-- `A` orchestrator/evidence/DEP1c-gate/controls-a6b32402/C3.log
-- `A` orchestrator/evidence/DEP1c-gate/controls-a6b32402/C4.log
-- `A` orchestrator/evidence/DEP1c-gate/controls-a6b32402/commit.txt
-- `A` orchestrator/evidence/DEP1c-gate/controls-a6b32402/controls.txt
-- `A` orchestrator/evidence/DEP1c-gate/controls-a6b32402/exits.txt
-- `A` orchestrator/evidence/DEP1c-gate/gate.sh
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/00-clean-tree.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/01-typecheck.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/02-lint.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/03-criterion.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/04-accepted-flow.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/05-worker.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/06-jest-full.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/07-export-and-inspect.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/08-audit.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/09-triage.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/10-scope.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/11-diff-check.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/12-compare.log
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/commit.txt
-- `A` orchestrator/evidence/DEP1c-gate/logs-a6b32402/exits.txt
-- `A` orchestrator/evidence/DEP1c-gate/negative-controls.sh
-- `A` orchestrator/evidence/DEP1c-gate/rerun-a6b32402/03-criterion-rerun-1.log
-- `A` orchestrator/evidence/DEP1c-gate/rerun-a6b32402/03-criterion-rerun-2.log
-- `A` orchestrator/evidence/DEP1c-gate/rerun-a6b32402/commit.txt
-- `A` orchestrator/evidence/DEP1c-gate/rerun-a6b32402/exits.txt
-- `A` orchestrator/evidence/DEP1c-gate/summarize-logs.py
-- `A` orchestrator/evidence/DEP1c.json
-- `A` orchestrator/evidence/DEP1c/advisory-GHSA-rfgr-cjwv-66j6.json
-- `A` orchestrator/evidence/DEP1c/after/bundle-packages.json
-- `A` orchestrator/evidence/DEP1c/after/export-and-inspect.log
-- `A` orchestrator/evidence/DEP1c/after/pnpm-audit.json
-- `A` orchestrator/evidence/DEP1c/after/pnpm-why-semver.txt
-- `A` orchestrator/evidence/DEP1c/after/semver-consumers.json
-- `A` orchestrator/evidence/DEP1c/after/semver-in-bundle.json
-- `A` orchestrator/evidence/DEP1c/after/triage.json
-- `A` orchestrator/evidence/DEP1c/audit-table.cjs
-- `A` orchestrator/evidence/DEP1c/before/bundle-packages.json
-- `A` orchestrator/evidence/DEP1c/before/export-and-inspect.log
-- `A` orchestrator/evidence/DEP1c/before/pnpm-audit.json
-- `A` orchestrator/evidence/DEP1c/before/pnpm-why-semver.txt
-- `A` orchestrator/evidence/DEP1c/before/semver-consumers.json
-- `A` orchestrator/evidence/DEP1c/before/semver-in-bundle.json
-- `A` orchestrator/evidence/DEP1c/before/triage.json
-- `A` orchestrator/evidence/DEP1c/compare.cjs
-- `A` orchestrator/evidence/DEP1c/export-and-inspect-semver.sh
-- `A` orchestrator/evidence/DEP1c/lockfile.diff.txt
-- `A` orchestrator/evidence/DEP1c/semver-consumers.cjs
-- `A` orchestrator/evidence/DEP1c/semver-in-bundle.cjs
-- `A` orchestrator/reports/DEP1c.md
-- `M` pnpm-lock.yaml
-- `M` pnpm-workspace.yaml
+- `M` artifacts/milesign/__tests__/spec/fx6d-site-beta-cta.test.ts
+- `M` artifacts/milesign/__tests__/spec/fx6d-site-landing.test.ts
+- `M` artifacts/milesign/__tests__/spec/fx6d-site-language.test.ts
+- `A` artifacts/milesign/content/site/chrome.en.json
+- `A` artifacts/milesign/content/site/chrome.uk.json
+- `M` artifacts/milesign/content/site/landing.en.json
+- `M` artifacts/milesign/content/site/landing.uk.json
+- `M` artifacts/milesign/release/publicSiteLegalPages.cjs
+- `M` artifacts/milesign/release/publicSitePages.cjs
+- `M` artifacts/milesign/release/site-templates/landing.html
+- `M` docs/design/site/README.md
+- `A` docs/design/site/boards/Site-Landing-G.html
+- `A` docs/design/site/boards/Site-Landing-G.src.html
+- `M` docs/design/site/manifest.json
+- `M` docs/localization_inventory.json
+- `A` orchestrator/evidence/FX6N-gate/bundle-diff.sh
+- `A` orchestrator/evidence/FX6N-gate/gate.sh
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/01-install.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/01b-install-local.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/02-check-react-types.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/03-lint.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/04-typecheck.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/05-criterion-suites.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/06-jest-full.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/06b-handoff-check.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/07-scripts-test.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/08-build.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/08b-typecheck-after-build.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/09-localization.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/10-android-export.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/10a-scope.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/10b-bundle-diff.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/10c-design-source.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/10d-no-credential-tracked.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/10e-pem-guard.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/11-git-diff-check.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/12-git-status.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/13-negative-controls.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/14-git-status-final.log
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/commit.txt
+- `A` orchestrator/evidence/FX6N-gate/logs-d45a3130/exits.txt
+- `A` orchestrator/evidence/FX6N-gate/negative-controls.sh
+- `A` orchestrator/evidence/FX6N-gate/summarize-logs.sh
+- `A` orchestrator/evidence/FX6N.json
+- `A` orchestrator/reports/FX6N.md
 
 ## Verified gates
 
-| Gate | Measured commit | Status | Result |
+| Gate | Measured commit | Status | Exit |
 |---|---|---|---|
-| cezar implementation gate (Mac worker) | a8291392 | done | exit 0; jest 549/549 suites, 16701 passed, 13 skipped (16714 total); root typecheck and build complete; pem-guard ok |
-| cezar final gate (Mac worker) | a8291392 | done | exit 0; jest 549/549 suites, 16701 passed, 13 skipped (16714 total); root typecheck and build complete; pem-guard ok |
-| Task gate kit, 13 steps | a6b32402 | 12/13 exit 0 | typecheck 0, lint 0, accepted-flow 3/3 suites (65 tests), full jest exit 0, android+web export 0, audit 0, triage 0, scope 0, diff-check 0, compare 0; **step 03 (criterion suites) exit 1**: 2 failed / 71, one screen suite hit a 5000 ms timeout |
-| Step 03 rerun ×2, same commit | a6b32402 | exit 0, exit 0 | 71/71 each |
-| Negative controls | a6b32402 | 4/4 failed as intended | 0 TypeScript errors in each |
+| Task gate kit, 22 steps (install, react-types check, lint, typecheck, 19 criterion suites, full jest, handoff check, scripts test, web build, typecheck after build, localization suites, Android export, scope check, bundle diff, design-source hashes, no tracked credential, PEM guard, whitespace check, clean tree ×2, negative controls) | d45a3130 | pass, 22/22 steps | 0 for every step |
+| Gate freshness (product paths changed between the measured commit and the head) | d45a3130 → head | none changed (only log summaries and the report were added after it) | — |
+| cezar implementation gate (install, lint, typecheck, full jest, typecheck, web build, whitespace check, status, PEM guard) | 0ece813e (head) | pass | 0 |
+| cezar final gate (same steps) | 0ece813e (head) | pass | 0 |
+| Evidence coverage check against the live registry | head | "FX6N: every acceptance id covered" | 0 |
+| Handoff check (STATUS.md vs the acceptance matrix) | head | pass | 0 |
 
-Notes:
-- The product code did not change between the task gate commit and the head (the gate-staleness diff over artifacts, lib, scripts, lockfile and workspace file is empty).
-- The final gate runs its steps joined by `;` and its captured output is a tail only, so the package lint and package typecheck results are not visible in it. They come from the task gate kit (exit 0 each, same product tree).
-- Evidence coverage: all 4 acceptance ids are present and set to verified. The handoff consistency check passes on the head. The protected files (candidate record, SBOM evidence, package manifests, app config) are byte-identical to the base.
+Note: the cezar gate's exit code reflects only its last step. Its captured output shows 0 TypeScript errors and no lint or command failures, and the task gate kit records lint and typecheck as exit 0 on the same product code.
+
+## Test counts
+
+- Full jest (on the owner's Mac worker; same counts in the task gate and both cezar gates): 549/549 suites passed; 16 743 tests: 16 730 passed, 13 skipped, 0 failed.
+- Criterion suites (task gate): 19 suites, 767 tests, all passed. The landing suite has 53/53 tests.
+- Negative controls: 9/9 in the gate kit plus 10 built into the landing suite. Each fails on its own assertions with 0 TypeScript errors (base64 font, price, «UK» label, missing roadmap step, external script, Google Fonts link, missing section, missing uk string, among others).
+- Fidelity: 96/96 shots ≥ 90 on the DX0 scorer (calm render, 1440×900 and 390×844, light and dark, EN and UK, 12 sections). Minimum 99.95. All 18 entries of the motion table are present.
+- Budget: `/` 107 953 B and `/uk/` 114 411 B (HTML + CSS + JS, limit 204 800 B); fonts 67 004 B in total (limit 163 840 B).
+- Bundle: milesign-public-site-efac2b3d.zip (219 142 B) is attached to the draft status release. Nothing was uploaded to milesign.app.
 
 ## Review verdict
 
-Independent review (Claude Opus, cross-review step): **no defects found**. Approved for human review.
+The independent cross-review (Claude Opus; codex was usage-limited) found no code defect and made no change. It approves for human review with one open owner conflict. Three lines of the owner's sample (`s1s`, `s2s`, `s3s`) contain made-up personal names. That conflicts with the site's "no personal name" rule (README D1), while the task requires the sample's text verbatim and forbids invented replacements. The report raises this as Proposal 1. No acceptance criterion tests for names.
+
+**Ready for human review:** yes. The owner should answer Proposal 1 before the coordinator uploads the bundle.
 
 ## Remaining risks
 
-1. Step 03 of the task gate exited 1 on its first run (a screen-suite 5000 ms timeout after the lockfile change). Two reruns on the same commit passed, and the suite passed in both full jest runs. The task report records this as a flake, not as a pass of the first run.
-2. GHSA-rfgr-cjwv-66j6 is out of the artifact only on this branch. The closed-test candidate rc-1.0.5-10 still ships semver@7.8.5 until a new candidate is built.
-3. The decode-uri-component pair (GHSA-qr28-fpjm-wq7f, GHSA-vcc3-ghjq-m6fr) is still in the artifact. The owner accepted that risk on 2026-12-08.
-4. The committed SBOM and vulnerability evidence (T21) still describe the triage of 2026-12-15. They have to be refreshed from this task's triage.
+- Personal names from the sample are on `/` and `/uk/` (see the review verdict). Fixing this needs approved replacement text in both languages.
+- Fidelity was scored in headless Chromium on Linux, in the calm render only. Safari, Firefox and live motion were not compared pixel by pixel; motion is covered by tests that the elements and hooks exist.
+- The integration line is still unmerged into main (3233 commits), so the aggregate diff against main is very large.
+- The cezar gate output is truncated to its tail. Lint and typecheck results rest on the task gate kit's per-step exits on the same product code.
 
-**Ready for human review:** yes.
+## Proposed next task (not created)
 
-## Proposed next task (not started)
+**FX6N-D1 — replace the personal names on the landing with roles (only after the owner approves the text for Proposal 1).**
 
-**RC105 — build the final release candidate with the semver fix and refresh the SBOM and triage**
-
-- **Purpose:** produce the candidate that actually ships semver@7.8.6, and bring the SBOM and vulnerability evidence in line with the DEP1c triage.
-- **Scope:** a new candidate build (AAB plus hashes) from the integration head after DEP1c is accepted; refresh the T20 candidate record and the T21 SBOM, bundle-package and vulnerability evidence; no product code, dependency, version-policy or catalog change beyond what the release plan prescribes.
-- **Acceptance criteria:** the candidate's bundle package lists contain semver@7.8.6 and no semver@7.8.5; the refreshed triage shows only the owner-accepted decode-uri-component pair in the artifact; the SBOM equals the candidate's lockfile closure; req-163 passes with ADDED_AFTER_CANDIDATE empty again; the full gate is green on the Mac worker.
-- **Verification:** the candidate build script, then export-and-inspect for android and web, then pnpm audit and the DEP1 triage against the new bundle lists, then jest on the req-163 and DEP1c spec suites, then the full jest gate through heavy-run.
+- **Purpose:** bring the landing back in line with the "no personal name on the site" rule (README D1, copy rule 6), using owner-approved wording, before the bundle goes to hosting.
+- **Exact scope:** the values of keys `s1s`, `s2s` and `s3s` in `artifacts/milesign/content/site/landing.en.json` and `landing.uk.json`; one new assertion plus one negative control in `artifacts/milesign/__tests__/spec/fx6d-site-landing.test.ts`; the localization inventory regenerated; FX6N evidence, report and STATUS regenerated; a rebuilt site bundle attached to the draft status release. Nothing else changes: no template, build module, other page, app code or dependency.
+- **Acceptance criteria:** (1) both copy files carry the owner-approved texts exactly, with identical key sets. (2) The landing suite asserts that no listed sample name (the four first names in the sample, in both languages) appears in either built landing page, and a control that reinserts one name fails on that assertion with 0 TypeScript errors. (3) All FX6N.A1/A2 suites pass. (4) Fidelity is re-scored for the affected section shots, each ≥ 90. (5) The new bundle differs from milesign-public-site-efac2b3d.zip only in `index.html` and `uk/index.html`.
+- **Verification:** the landing suite and the ten A2 suites, through the offload runner; the localization-inventory suite; the full jest on the worker; the site build plus a bundle diff against the efac2b3d zip; the evidence-coverage check and the handoff check on the final head; and an empty product-path diff between the gate commit and the head.
