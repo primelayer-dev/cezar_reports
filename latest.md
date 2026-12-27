@@ -1,103 +1,165 @@
 # Cezar latest report
 
-- **Generated (UTC):** 2026-12-27T15:58:24Z
+- **Generated (UTC):** 2026-12-27T22:30:00Z
 - **Source repository:** primelayer-dev/Milesign
 - **Workflow:** milesign-claude-codex-gate (3 agent steps; this is step 3, the final report)
-- **Task:** FX15 — open screens follow their stores (connection state, Google button, «today» after midnight, board shadows after a theme switch) plus a React Compiler cache guard
-- **Source branch:** cez/3e95d62d
-- **Base ref:** milesign/v1-integration at 0f2833814cc8223cb8c31a8a3b63a4289b6617a9 (PSH1 head; the task's fork point)
-- **origin/main merge base:** 9f86b3820051cb0b64d2ba668552143fd2e90165 (origin/main is an ancestor of the head; the aggregate diff against main carries the whole unmerged integration line: 3269 commits, 12931 files)
-- **Head SHA:** d0ced604d243b2e60301f160ec4f02d131d06f7a
+- **Task:** FX2 — Google sign-in and registration through the native Android ID-token flow (owner item O1)
+- **Source branch:** cez/c02fe53a (local task branch; not pushed to the source remote)
+- **Base ref:** milesign/v1-integration at d0ced604d243b2e60301f160ec4f02d131d06f7a (the task's fork point; still the remote integration head)
+- **origin/main merge base:** 9f86b3820051cb0b64d2ba668552143fd2e90165 (origin/main is an ancestor of the head; the aggregate diff against main carries the whole unmerged integration line: 3274 commits, 12961 files — orchestrator 10531, artifacts 1964, docs 446, other 20)
+- **Head SHA:** b44383b4694bf49e327c84166150c5199f42a546
 - **Pull request:** none
 - **Working tree:** clean
 
 ## Diff statistics (task base → head)
 
-64 files changed, 3073 insertions(+), 461 deletions(-), in 5 commits (3 authored, 2 workflow autosaves carrying the review fix).
+90 files changed, 160357 insertions(+), 156537 deletions(-), in 5 commits. Most of the line count is the regenerated localization inventory (docs/localization_inventory.json, ~314k lines rewritten); the product change is small (auth flow, two auth screens, the auth board component, tokens, config, 4 new strings in the catalogs, one pinned dependency).
 
 ## Changed files
 
-Product code
-- artifacts/milesign/lib/calendarDay.ts (new: one day store, one midnight timer, AppState foreground check)
-- artifacts/milesign/hooks/useCalendarDay.ts (new)
-- artifacts/milesign/hooks/useNetworkStatus.ts
-- artifacts/milesign/hooks/useGoogleSignInAvailable.ts
-- artifacts/milesign/hooks/useB2PhotoGrid.ts
-- artifacts/milesign/hooks/useBalancedHome.ts
-- artifacts/milesign/hooks/useProjectOverview.ts
-- artifacts/milesign/components/board/boardStyle.ts
-- artifacts/milesign/components/board/BoardHome.tsx
-- artifacts/milesign/components/board/BoardRareP.tsx
-- artifacts/milesign/components/board/B2DateField.tsx
-- artifacts/milesign/components/balanced/BalancedToday.tsx
-- artifacts/milesign/components/balanced/BalancedProject.tsx
-- artifacts/milesign/components/balanced/BalancedProjectWorkList.tsx
-- artifacts/milesign/components/simple/SimpleNotebook.tsx
-- artifacts/milesign/components/simple/SimpleToday.tsx
-- artifacts/milesign/components/advanced/AdvancedCalendar.tsx
-- artifacts/milesign/components/advanced/AdvancedProjectFinanceTab.tsx
-- artifacts/milesign/components/ui/AppCalendar.tsx
-- artifacts/milesign/app/(tabs)/today.tsx
-- artifacts/milesign/app/project/[id]/work.tsx
+Product code and config (8)
+- artifacts/milesign/app.json
+- artifacts/milesign/app/(auth)/login.tsx
+- artifacts/milesign/app/(auth)/register.tsx
+- artifacts/milesign/components/board/BoardAuth.tsx
+- artifacts/milesign/constants/boardPalette.ts
+- artifacts/milesign/constants/boardTokens.ts
+- artifacts/milesign/lib/authFlows.ts
+- artifacts/milesign/package.json
 
-New tests and test utilities
-- artifacts/milesign/__tests__/spec/fx15-store-hooks-compiled.test.tsx
-- artifacts/milesign/__tests__/spec/fx15-calendar-day-compiled.test.tsx
-- artifacts/milesign/__tests__/spec/fx15-board-palette-compiled.test.tsx
-- artifacts/milesign/__tests__/spec/fx15-compiler-sentinel-guard.test.ts
-- artifacts/milesign/__tests__/testUtils/compiledForAndroid.ts
+Localization catalogs (30)
+- artifacts/milesign/i18n/catalogs/ar.ts
+- artifacts/milesign/i18n/catalogs/cs.ts
+- artifacts/milesign/i18n/catalogs/da.ts
+- artifacts/milesign/i18n/catalogs/de.ts
+- artifacts/milesign/i18n/catalogs/en.ts
+- artifacts/milesign/i18n/catalogs/es-MX.ts
+- artifacts/milesign/i18n/catalogs/es.ts
+- artifacts/milesign/i18n/catalogs/et.ts
+- artifacts/milesign/i18n/catalogs/fr.ts
+- artifacts/milesign/i18n/catalogs/hi.ts
+- artifacts/milesign/i18n/catalogs/hu.ts
+- artifacts/milesign/i18n/catalogs/id.ts
+- artifacts/milesign/i18n/catalogs/it.ts
+- artifacts/milesign/i18n/catalogs/ja.ts
+- artifacts/milesign/i18n/catalogs/ko.ts
+- artifacts/milesign/i18n/catalogs/lt.ts
+- artifacts/milesign/i18n/catalogs/lv.ts
+- artifacts/milesign/i18n/catalogs/nb.ts
+- artifacts/milesign/i18n/catalogs/nl.ts
+- artifacts/milesign/i18n/catalogs/pl.ts
+- artifacts/milesign/i18n/catalogs/pt-BR.ts
+- artifacts/milesign/i18n/catalogs/ro.ts
+- artifacts/milesign/i18n/catalogs/sk.ts
+- artifacts/milesign/i18n/catalogs/sv.ts
+- artifacts/milesign/i18n/catalogs/th.ts
+- artifacts/milesign/i18n/catalogs/tr.ts
+- artifacts/milesign/i18n/catalogs/uk.ts
+- artifacts/milesign/i18n/catalogs/vi.ts
+- artifacts/milesign/i18n/catalogs/zh-Hans.ts
+- artifacts/milesign/i18n/catalogs/zh-Hant.ts
 
-Edited accepted test (one stub added; listed in the task report)
-- artifacts/milesign/__tests__/dx/dx1-responsive.test.ts
+Tests (18; 2 new criterion suites, the rest amended accepted tests, each listed with a reason in the task report)
+- artifacts/milesign/__tests__/dx/dxd-dark-tokens.test.ts
+- artifacts/milesign/__tests__/dx/mo2-motion.render.tsx
+- artifacts/milesign/__tests__/dx/mo2f-map-counts-exact.test.ts
+- artifacts/milesign/__tests__/screens/fx2-google-register.screen.test.tsx
+- artifacts/milesign/__tests__/screens/google-sign-in-availability.screen.test.tsx
+- artifacts/milesign/__tests__/spec/ab6-push.test.ts
+- artifacts/milesign/__tests__/spec/fx2-google-native-id-token.test.ts
+- artifacts/milesign/__tests__/spec/fx6-auth-redirects-locale.test.ts
+- artifacts/milesign/__tests__/spec/fx7-sync-row-actions.test.tsx
+- artifacts/milesign/__tests__/spec/psh1-push-function-bundle.test.ts
+- artifacts/milesign/__tests__/spec/req-111.test.ts
+- artifacts/milesign/__tests__/spec/req-163.test.ts
+- artifacts/milesign/__tests__/spec/req-44.test.ts
+- artifacts/milesign/__tests__/spec/req-45.test.ts
+- artifacts/milesign/__tests__/spec/req-48.test.ts
+- artifacts/milesign/__tests__/spec/store-data-safety.test.ts
+- artifacts/milesign/__tests__/testUtils/fakeAuthServer.ts
+- artifacts/milesign/__tests__/testUtils/textFlow.cjs
 
-Docs, status, data
+Docs, lockfile, status (6)
 - STATUS.md
+- docs/design/dx/dark_token_sources.md
+- docs/design/dx/token_sources.json
+- docs/google_sign_in_setup.md
 - docs/localization_inventory.json
-- docs/qa/fx5b_bare_images.md
-- orchestrator/reports/FX5B.md (one line number)
+- pnpm-lock.yaml
 
-Orchestrator evidence and report
-- orchestrator/evidence/FX15.json
-- orchestrator/reports/FX15.md
-- orchestrator/evidence/FX15-gate/evidence-coverage.sh, files.txt, gate.sh, inventory-added-all.json, inventory-added.json, make-inventory-added.py, negative-controls.sh, realign-inventory.cjs, realign.sh, summarize.sh
-- orchestrator/evidence/FX15-gate/logs-3997b64b/ — 14 trimmed summaries plus commit.txt and exits.txt
-- orchestrator/evidence/FX15-gate/logs-ac87fd3e/ — 3 trimmed summaries plus commit.txt and exits.txt
+Gate kit, trimmed gate summaries, evidence and report (28)
+- orchestrator/evidence/FX2-gate/evidence-coverage.sh
+- orchestrator/evidence/FX2-gate/files.txt
+- orchestrator/evidence/FX2-gate/gate.sh
+- orchestrator/evidence/FX2-gate/inventory-added.json
+- orchestrator/evidence/FX2-gate/logs-419986af/00-worker-prepare.log
+- orchestrator/evidence/FX2-gate/logs-419986af/01-typecheck.log
+- orchestrator/evidence/FX2-gate/logs-419986af/02-lint.log
+- orchestrator/evidence/FX2-gate/logs-419986af/03-criterion-suites.log
+- orchestrator/evidence/FX2-gate/logs-419986af/03b-adjacent-suites.log
+- orchestrator/evidence/FX2-gate/logs-419986af/07-full-jest.log
+- orchestrator/evidence/FX2-gate/logs-419986af/07b-req-158-alone.log
+- orchestrator/evidence/FX2-gate/logs-419986af/09-scope.log
+- orchestrator/evidence/FX2-gate/logs-419986af/10-handoff-check.log
+- orchestrator/evidence/FX2-gate/logs-419986af/11-pem-guard.log
+- orchestrator/evidence/FX2-gate/logs-419986af/12-git-diff-check.log
+- orchestrator/evidence/FX2-gate/logs-419986af/13-evidence-coverage.log
+- orchestrator/evidence/FX2-gate/logs-419986af/13b-install-local.log
+- orchestrator/evidence/FX2-gate/logs-419986af/13c-negative-controls.log
+- orchestrator/evidence/FX2-gate/logs-419986af/14-git-status.log
+- orchestrator/evidence/FX2-gate/logs-419986af/commit.txt
+- orchestrator/evidence/FX2-gate/logs-419986af/exits.txt
+- orchestrator/evidence/FX2-gate/make-inventory-added.py
+- orchestrator/evidence/FX2-gate/negative-controls.sh
+- orchestrator/evidence/FX2-gate/realign-inventory.cjs
+- orchestrator/evidence/FX2-gate/realign.sh
+- orchestrator/evidence/FX2-gate/summarize.sh
+- orchestrator/evidence/FX2.json
+- orchestrator/reports/FX2.md
 
 ## Verified gates
 
-| Gate | Measured commit | Status | Result |
-|---|---|---|---|
-| Task gate 1: typecheck, lint, criterion suites (4 suites, 45 tests), adjacent suites (16 suites, 559 tests), full jest (561/561 suites, 16855 passed, 13 skipped), scope, handoff, PEM guard, diff check, evidence coverage, git status | 3997b64b | PASS | exit 0 each — but this commit is no longer the head's product code (see risk 1) |
-| Task gate 1: negative controls | 3997b64b | FAIL | exit 1; three controls were mis-built (control script only) |
-| Negative controls re-run | ac87fd3e | PASS | exit 0; 7 controls plus a base check all OK |
-| Workflow implementation gate | 0a473e35 | PASS | exit 0 |
-| Workflow final gate, run 1 | 06ccd237 | FAIL | exit 1; full jest 559/561 suites, 3 failed (localization inventory pinned a line the review fix moved) |
-| Workflow final gate, run 2 | d0ced604 (head) | PASS | exit 0; full jest 561/561 suites, 16856 passed, 13 skipped; release build completed; diff check and git status clean; PEM guard ok |
-| Step-3 lint and typecheck (offloaded worker) | d0ced604 (head) | PASS | lint exit 0, typecheck exit 0 |
-| Step-3 evidence coverage | d0ced604 (head) | PASS | every acceptance id covered |
+Final automated verification (workflow step "final-gate", offloaded worker, measured head b44383b4):
+- Exit: 0 (done)
+- Full jest: Test Suites 563 passed / 563; Tests 16914 passed, 13 skipped, 16927 total
+- Root typecheck + production web/native bundle build: completed ("Build complete"); bundler printed version-compatibility warnings (expo-asset, jest toolchain), not errors
+- git diff --check (base..head and working tree): no output; git status: clean
+- PEM guard: ok
+- Caveat: the step's exit code reflects its last command; lint and the first typecheck fell outside the retained output window, so their exits are taken from the task's own gate below
 
-- No new dependency: package.json and the lockfile are unchanged between the base and the head.
-- Known limit: the workflow gate joins its steps with `;`, so its exit code is that of the last step only. Lint and typecheck on the head are shown by the separate step-3 run above.
+Implementation gate (workflow step "implementation-gate", same head): exit 0; full jest 563/563 suites, 16914 passed / 13 skipped; build completed; PEM guard ok.
+
+Task gate 4 (measured 419986af; product diff 419986af → head is empty, checked by command):
+- typecheck 0, lint 0, criterion suites 0 (4 suites, 83 tests), adjacent suites 0 (22 suites, 2692 passed, 1 skipped), scope 0, handoff check 0, PEM guard 0, diff check 0, evidence coverage 0, local install 0, negative controls 0 (8/8 bite), clean tree 0
+- Full jest: exit 1 — 562/563 suites; the one failure was req-158's 300 s timeout (a Postgres load test outside FX2's surface) under machine contention; req-158 alone on the same commit: exit 0, 26/26. Both later full runs on the head passed 563/563.
+
+Cross-review (step 2): criterion suites re-run on the head, 4/4 suites, 83/83 tests.
+
+## Acceptance criteria (evidence file vs. checks)
+
+- FX2.A1 login/register Google block shown only when provider on and online (uk/en/ar): PASS (screen suite)
+- FX2.A2 native module mocked: signInWithIdToken with the recorded Web client ID, no browser/no Supabase URL on Android, consents required, localized errors, and no OAuth client secret anywhere — PASS
+- FX2.A3 req-163 / req-111 with exactly one new pinned native dependency: PASS
+- FX2.A4 setup doc names Web client, four Android clients per SHA-1 with device groups, Client IDs field, no redirect URL: PASS (grep)
+- FX2.R committed report: present
 
 ## Review verdict
 
-Independent review (step 2, Claude Opus standing in because Codex was usage-limited): **one defect found and fixed.** The day store compared a new day against the snapshot a render had already moved, so after midnight other mounted screens could miss the new day. The fix keeps a separate "announced" day; a regression case was added to the day suite and fails on the pre-fix store. A follow-up fix re-pinned one localization inventory line that the fix moved. Both are in the head and covered by final gate run 2.
+Step 2 independent review (Claude Opus; Codex usage-limited): no defects found, no changes made. Final inspection (this step): diff, commits, evidence file and gate records agree; ready for human review.
 
 ## Remaining risks
 
-1. **The committed task report and gate summaries describe 3997b64b, not the head.** The review fix changed product code and a test after that gate. The report's own check (the product diff from 3997b64b to the head is empty) is now false: 2 files differ. The head is green in the workflow final gate, but no task-kit gate log, summary or release asset exists for it, and the report does not mention the review fix or the moved inventory line. The controller may reject the head for stale logs.
-2. No phone test. The compiler behaviour is proven in jest with the bundle's own preset and compiler (babel-plugin-react-compiler 1.0.0 from babel-preset-expo 54.0.12). The device check comes with the final build (RC105).
-3. Project Home's UTC «today» is re-read only at local midnight and on foreground. East of UTC, the UTC day turns later, so a screen left open can lag until the next foreground. This is listed as an owner proposal (not built).
-4. The guard is static. It does not see a store kept in a mutated module-level object or calls through an imported object's methods.
-5. Some render-time «today» readers outside the coordinator's list re-read only on a data render, not at midnight. They are out of scope and listed as an owner proposal.
+- Not proven by Jest and not claimed: that the native module links in the release Gradle build, and that Google issues and Supabase accepts the ID token on a real device — for Android 16 and lower (classical Play key), Android 17+ (hybrid Play key pair) and installs outside Play (upload key). These belong to the next candidate's build and the owner's device test.
+- The «no Google account» path depends on which Play-services answer a phone without an account gives; to be confirmed on the device.
+- req-158 can time out under heavy machine load (seen once in gate 4; passed alone and in two later full runs).
+- Bundler version-compatibility warnings (expo-asset, jest toolchain) persist; pre-existing, not introduced here.
+- Three owner proposals are open (web build Google behaviour, interface level for Google-created accounts, «no account» copy trigger); none built.
+- The aggregate diff against main is the whole unmerged integration line; merging FX2 into milesign/v1-integration is the controller's step, not done here.
 
-**Ready for human review:** the code is (every check is green on the head). It is **not ready for controller acceptance** until the task gate is re-run on the head and the report and gate summaries are refreshed (risk 1).
+## Proposed next task (not created or started)
 
-## Proposed next task (not created)
-
-**FX15-R2 — re-gate FX15 on its final head and bring the report and gate evidence up to date**
-
-- **Purpose:** close risk 1. The task's logs and report must describe the accepted code. Today the product diff from the gate commit to the head is not empty.
-- **Scope:** run orchestrator/evidence/FX15-gate/gate.sh on the current head (logs kept outside the tree, zipped and uploaded to the status draft release). Commit the new logs-<sha8>/ summaries. Update orchestrator/reports/FX15.md: key fields, measured commit, §5, §7 (inventory line 86→93), §8–§10 (FAIL line of the new regression case at the start head), and a note on the review fix. Update STATUS.md if it changes. No product code or test change.
-- **Acceptance:** the product diff from the new gate commit to the head (artifacts, lib, scripts, lockfile, workspace file) is empty. Every gate step exits 0, including the negative controls. The report names the new gate commit, asset and zip sha256, and describes the calendarDay fix. Evidence coverage prints every acceptance id covered. The handoff and PEM checks pass.
-- **Verification:** offload worker prepare; the FX15 gate kit on the head; the product-diff command above; the evidence-coverage script; the handoff check; git status clean.
+**RC105 — release candidate carrying FX2 (owner order FX2 → RC105 → KEYS → publication).**
+- Purpose: produce the candidate that proves what Jest cannot — the native Google sign-in module compiles and links in a local prebuild + Gradle release build — and that the owner's single device test runs on.
+- Scope: from milesign/v1-integration once FX2 is accepted onto it; version/versionCode bump per the release registry; local prebuild and Gradle AAB/APK build (no EAS); SBOM for the candidate listing the new module (req-163's next-candidate rule); candidate manifest. No product code change, no production change, no publication.
+- Acceptance: release build succeeds with the module linked; SBOM lists the module at its pinned version and req-163 passes against the new SBOM; candidate artifacts hashed and recorded; full gate green on the candidate commit; device-test checklist for Android 16 and lower, Android 17+ and outside-Play installs prepared for the owner (results not claimed).
+- Verification: full jest (563 suites), typecheck, lint, production bundle build, Gradle release build log showing the module's native library, req-163 suite, artifact sha256 records.
