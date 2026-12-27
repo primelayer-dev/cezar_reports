@@ -1,102 +1,103 @@
 # Cezar latest report
 
-- **Generated (UTC):** 2026-12-27T02:01:03Z
+- **Generated (UTC):** 2026-12-27T15:58:24Z
 - **Source repository:** primelayer-dev/Milesign
 - **Workflow:** milesign-claude-codex-gate (3 agent steps; this is step 3, the final report)
-- **Task:** PSH1 — push sender (scheduled Edge Function + worker hardening), Android 13+ push permission fix, notification channel
-- **Source branch:** cez/9e0c5bfc
-- **Base ref:** milesign/v1-integration at 62d09356f67e7abcb1bfbd897230739f33d7dcd3 (FX6Q head; the task's fork point)
-- **origin/main merge base:** 9f86b3820051cb0b64d2ba668552143fd2e90165 (origin/main is an ancestor of the head; the aggregate diff against main carries the whole unmerged integration line: 3257 commits, 12840 files)
-- **Head SHA:** fafa4f8a5076bb75533a7f6828d239d2cb290cd8
+- **Task:** FX15 — open screens follow their stores (connection state, Google button, «today» after midnight, board shadows after a theme switch) plus a React Compiler cache guard
+- **Source branch:** cez/3e95d62d
+- **Base ref:** milesign/v1-integration at 0f2833814cc8223cb8c31a8a3b63a4289b6617a9 (PSH1 head; the task's fork point)
+- **origin/main merge base:** 9f86b3820051cb0b64d2ba668552143fd2e90165 (origin/main is an ancestor of the head; the aggregate diff against main carries the whole unmerged integration line: 3269 commits, 12931 files)
+- **Head SHA:** d0ced604d243b2e60301f160ec4f02d131d06f7a
 - **Pull request:** none
 - **Working tree:** clean
 
 ## Diff statistics (task base → head)
 
-69 files changed, 6940 insertions(+), 238 deletions(-), in 4 commits.
+64 files changed, 3073 insertions(+), 461 deletions(-), in 5 commits (3 authored, 2 workflow autosaves carrying the review fix).
 
 ## Changed files
 
-Product code and config
-- artifacts/milesign/app.json
-- artifacts/milesign/lib/pushNotifications.ts
-- artifacts/milesign/server/pushWorker.js
-- artifacts/milesign/scripts/build-push-function.mjs
-- artifacts/milesign/supabase/functions/push-tick/index.ts
-- artifacts/milesign/supabase/functions/push-tick/worker.generated.js (generated)
-- artifacts/milesign/supabase/migrations/20261226090000_psh1_push_tick_schedule.sql
+Product code
+- artifacts/milesign/lib/calendarDay.ts (new: one day store, one midnight timer, AppState foreground check)
+- artifacts/milesign/hooks/useCalendarDay.ts (new)
+- artifacts/milesign/hooks/useNetworkStatus.ts
+- artifacts/milesign/hooks/useGoogleSignInAvailable.ts
+- artifacts/milesign/hooks/useB2PhotoGrid.ts
+- artifacts/milesign/hooks/useBalancedHome.ts
+- artifacts/milesign/hooks/useProjectOverview.ts
+- artifacts/milesign/components/board/boardStyle.ts
+- artifacts/milesign/components/board/BoardHome.tsx
+- artifacts/milesign/components/board/BoardRareP.tsx
+- artifacts/milesign/components/board/B2DateField.tsx
+- artifacts/milesign/components/balanced/BalancedToday.tsx
+- artifacts/milesign/components/balanced/BalancedProject.tsx
+- artifacts/milesign/components/balanced/BalancedProjectWorkList.tsx
+- artifacts/milesign/components/simple/SimpleNotebook.tsx
+- artifacts/milesign/components/simple/SimpleToday.tsx
+- artifacts/milesign/components/advanced/AdvancedCalendar.tsx
+- artifacts/milesign/components/advanced/AdvancedProjectFinanceTab.tsx
+- artifacts/milesign/components/ui/AppCalendar.tsx
+- artifacts/milesign/app/(tabs)/today.tsx
+- artifacts/milesign/app/project/[id]/work.tsx
 
-New tests
-- artifacts/milesign/__tests__/spec/psh1-push-channel.test.ts
-- artifacts/milesign/__tests__/spec/psh1-push-function-auth.test.ts
-- artifacts/milesign/__tests__/spec/psh1-push-function-bundle.test.ts
-- artifacts/milesign/__tests__/spec/psh1-push-permission-android.test.ts
-- artifacts/milesign/__tests__/spec/psh1-push-schedule-migration.test.ts
-- artifacts/milesign/__tests__/spec/psh1-push-sender-doc.test.ts
-- artifacts/milesign/__tests__/spec/psh1-push-worker-tick.test.ts
+New tests and test utilities
+- artifacts/milesign/__tests__/spec/fx15-store-hooks-compiled.test.tsx
+- artifacts/milesign/__tests__/spec/fx15-calendar-day-compiled.test.tsx
+- artifacts/milesign/__tests__/spec/fx15-board-palette-compiled.test.tsx
+- artifacts/milesign/__tests__/spec/fx15-compiler-sentinel-guard.test.ts
+- artifacts/milesign/__tests__/testUtils/compiledForAndroid.ts
 
-Edited accepted tests and test utilities (each line listed with its reason in the task report)
-- artifacts/milesign/__tests__/spec/f6-permission-requests.test.ts
-- artifacts/milesign/__tests__/spec/f6-push-pre-permission.test.tsx
-- artifacts/milesign/__tests__/spec/rtwm-live-plan.test.ts
-- artifacts/milesign/__tests__/spec/rtwm-migration-order.test.ts
-- artifacts/milesign/__tests__/testUtils/laterPlannedMigrations.ts
+Edited accepted test (one stub added; listed in the task report)
+- artifacts/milesign/__tests__/dx/dx1-responsive.test.ts
 
-Docs, memory, status
-- .agents/memory/milesign-auth-flow.md
+Docs, status, data
 - STATUS.md
-- docs/effects_matrix_d1_d2_d3.md
 - docs/localization_inventory.json
-- docs/release/push_sender.md
+- docs/qa/fx5b_bare_images.md
+- orchestrator/reports/FX5B.md (one line number)
 
 Orchestrator evidence and report
-- orchestrator/evidence/PSH1.json
-- orchestrator/reports/PSH1.md
-- orchestrator/evidence/PSH1-schema/build-manifest.mjs, manifest.json, rollback.sql
-- orchestrator/evidence/PSH1-gate/evidence-coverage.sh, files.txt, gate.sh, inventory-added-all.json, inventory-added.json, make-inventory-added.py, negative-controls.sh, realign-inventory.cjs, realign.sh, summarize.sh
-- orchestrator/evidence/PSH1-gate/logs-5882a438/ — 16 trimmed summaries plus commit.txt and exits.txt
-- orchestrator/evidence/PSH1-gate/logs-bd7530c7/ — 6 trimmed summaries plus commit.txt and exits.txt
-- orchestrator/evidence/T04L-local/01-local-migration-history.json, 02-local-d1-material-delete-activity.json, 03-local-d2-nine-indexes.json, 04-local-d3-expenses-category.json, env.txt
-- orchestrator/evidence/T18L-restore-rehearsal.json
+- orchestrator/evidence/FX15.json
+- orchestrator/reports/FX15.md
+- orchestrator/evidence/FX15-gate/evidence-coverage.sh, files.txt, gate.sh, inventory-added-all.json, inventory-added.json, make-inventory-added.py, negative-controls.sh, realign-inventory.cjs, realign.sh, summarize.sh
+- orchestrator/evidence/FX15-gate/logs-3997b64b/ — 14 trimmed summaries plus commit.txt and exits.txt
+- orchestrator/evidence/FX15-gate/logs-ac87fd3e/ — 3 trimmed summaries plus commit.txt and exits.txt
 
 ## Verified gates
 
 | Gate | Measured commit | Status | Result |
 |---|---|---|---|
-| Task gate 1 | bd7530c7 | FAIL (stopped at the localization inventory; fixed in 5882a438) | not counted |
-| Task gate 2: typecheck, lint | 5882a438 | PASS | exit 0 |
-| Task gate 2: criterion suites | 5882a438 | PASS | exit 0; 20/20 suites, 323/323 tests |
-| Task gate 2: adjacent suites | 5882a438 | PASS | exit 0; 17/17 suites, 296/296 tests |
-| Task gate 2: full jest (offloaded worker) | 5882a438 | PASS | exit 0; 557/557 suites, 16805 passed, 13 skipped |
-| Task gate 2: scope, generated-file freshness, handoff check, PEM guard, diff check, evidence coverage, git status | 5882a438 | PASS | exit 0 each |
-| Task gate 2: negative controls | 5882a438 | PASS | 8/8 controls failed on their assertions as intended |
-| Workflow implementation gate | fafa4f8a | PASS | exit 0; full jest 557/557 suites, 16805 passed, 13 skipped; PEM guard ok |
-| Workflow final gate | fafa4f8a | PASS | exit 0; full jest 557/557 suites, 16805 passed, 13 skipped; PEM guard ok |
-| Step-3 re-checks | fafa4f8a | PASS | evidence coverage: every acceptance id covered; handoff check ok; generated file reproduces byte for byte |
+| Task gate 1: typecheck, lint, criterion suites (4 suites, 45 tests), adjacent suites (16 suites, 559 tests), full jest (561/561 suites, 16855 passed, 13 skipped), scope, handoff, PEM guard, diff check, evidence coverage, git status | 3997b64b | PASS | exit 0 each — but this commit is no longer the head's product code (see risk 1) |
+| Task gate 1: negative controls | 3997b64b | FAIL | exit 1; three controls were mis-built (control script only) |
+| Negative controls re-run | ac87fd3e | PASS | exit 0; 7 controls plus a base check all OK |
+| Workflow implementation gate | 0a473e35 | PASS | exit 0 |
+| Workflow final gate, run 1 | 06ccd237 | FAIL | exit 1; full jest 559/561 suites, 3 failed (localization inventory pinned a line the review fix moved) |
+| Workflow final gate, run 2 | d0ced604 (head) | PASS | exit 0; full jest 561/561 suites, 16856 passed, 13 skipped; release build completed; diff check and git status clean; PEM guard ok |
+| Step-3 lint and typecheck (offloaded worker) | d0ced604 (head) | PASS | lint exit 0, typecheck exit 0 |
+| Step-3 evidence coverage | d0ced604 (head) | PASS | every acceptance id covered |
 
-- Gate 2 still describes the head: no product file (artifacts, lib, scripts, lockfile, workspace file) differs between 5882a438 and the head.
-- No new dependency: the lockfile and package manifests are unchanged.
-- Known limit: the workflow gates join their steps with `;`, so their exit code is that of the last step only. Lint and typecheck passing is shown by task gate 2 (exit 0 each), not by the workflow gate's exit code. The build step printed Expo version-compatibility warnings; they were not judged as failures.
+- No new dependency: package.json and the lockfile are unchanged between the base and the head.
+- Known limit: the workflow gate joins its steps with `;`, so its exit code is that of the last step only. Lint and typecheck on the head are shown by the separate step-3 run above.
 
 ## Review verdict
 
-Independent review (step 2, Claude Opus standing in because Codex was usage-limited): **no defects found, nothing changed.** The reviewer re-ran 13 suites (153/153 passed), checked the generated file's freshness, the gate-to-head diff, dependencies, a secret scan and evidence coverage. It raised one risk (below).
+Independent review (step 2, Claude Opus standing in because Codex was usage-limited): **one defect found and fixed.** The day store compared a new day against the snapshot a render had already moved, so after midnight other mounted screens could miss the new day. The fix keeps a separate "announced" day; a regression case was added to the day suite and fails on the pre-fix store. A follow-up fix re-pinned one localization inventory line that the fix moved. Both are in the head and covered by final gate run 2.
 
 ## Remaining risks
 
-1. The PSH1 rollback SQL drops pg_net unconditionally, and the pre-deploy check in the push-sender document does not record whether pg_net was already enabled on the live project. If another feature used it, a rollback would remove it.
-2. Nothing is deployed. The Edge Function, pg_net and the cron job wait for the owner's separate yes and a manual dashboard paste. No send to a real device has been verified, including whether the FCM service-account secret is complete.
-3. The Android 13+ permission fix and the notification channel are checked against the library source and in jest only. A device check comes with the final build (RC105).
-4. Delivery is at-least-once: a send that times out but did deliver is retried, so a duplicate push is possible. This is documented; a fix is listed as an owner proposal.
-5. An expired row (older than 24 h) takes 5 claims (about 30 minutes) to end `failed`. It is never sent. A one-call close is listed as an owner proposal and was not built.
+1. **The committed task report and gate summaries describe 3997b64b, not the head.** The review fix changed product code and a test after that gate. The report's own check (the product diff from 3997b64b to the head is empty) is now false: 2 files differ. The head is green in the workflow final gate, but no task-kit gate log, summary or release asset exists for it, and the report does not mention the review fix or the moved inventory line. The controller may reject the head for stale logs.
+2. No phone test. The compiler behaviour is proven in jest with the bundle's own preset and compiler (babel-plugin-react-compiler 1.0.0 from babel-preset-expo 54.0.12). The device check comes with the final build (RC105).
+3. Project Home's UTC «today» is re-read only at local midnight and on foreground. East of UTC, the UTC day turns later, so a screen left open can lag until the next foreground. This is listed as an owner proposal (not built).
+4. The guard is static. It does not see a store kept in a mutated module-level object or calls through an imported object's methods.
+5. Some render-time «today» readers outside the coordinator's list re-read only on a data render, not at midnight. They are out of scope and listed as an owner proposal.
 
-**Ready for human review:** yes. All acceptance criteria have test or report evidence, every gate is green on the head's product code, and the tree is clean.
+**Ready for human review:** the code is (every check is green on the head). It is **not ready for controller acceptance** until the task gate is re-run on the head and the report and gate summaries are refreshed (risk 1).
 
 ## Proposed next task (not created)
 
-**PSH1-RB — make the push-sender rollback safe for a pg_net that was already there**
+**FX15-R2 — re-gate FX15 on its final head and bring the report and gate evidence up to date**
 
-- **Purpose:** close review risk 1 before the coordinator pastes the PSH1 SQL, so a rollback can never remove an extension the migration did not create.
-- **Scope:** orchestrator/evidence/PSH1-schema/build-manifest.mjs, rollback.sql and manifest.json (regenerated); docs/release/push_sender.md (the read-only before-check records whether pg_net is in pg_extension; the rollback section drops pg_net only when that check said it was absent); psh1-push-sender-doc.test.ts and psh1-push-schedule-migration.test.ts, or one new suite. No migration change, no product code, nothing applied to production.
-- **Acceptance:** the rollback SQL drops pg_net only under an explicit marker that the before-check produces, and it is a no-op for pg_net otherwise. The document's before-check queries pg_extension for pg_net, and its rollback step refers to that result. The manifest is regenerated by its script, byte for byte. The existing PSH1 suites and req-168 / req-168-live-plan pass. A negative control (the unconditional DROP restored) fails the new assertion.
-- **Verification:** run the PSH1 schema and doc suites plus req-168 and req-168-live-plan through the offload runner, re-run build-manifest into a temporary directory and compare, run the negative control, and run the evidence-coverage and handoff checks on the final head.
+- **Purpose:** close risk 1. The task's logs and report must describe the accepted code. Today the product diff from the gate commit to the head is not empty.
+- **Scope:** run orchestrator/evidence/FX15-gate/gate.sh on the current head (logs kept outside the tree, zipped and uploaded to the status draft release). Commit the new logs-<sha8>/ summaries. Update orchestrator/reports/FX15.md: key fields, measured commit, §5, §7 (inventory line 86→93), §8–§10 (FAIL line of the new regression case at the start head), and a note on the review fix. Update STATUS.md if it changes. No product code or test change.
+- **Acceptance:** the product diff from the new gate commit to the head (artifacts, lib, scripts, lockfile, workspace file) is empty. Every gate step exits 0, including the negative controls. The report names the new gate commit, asset and zip sha256, and describes the calendarDay fix. Evidence coverage prints every acceptance id covered. The handoff and PEM checks pass.
+- **Verification:** offload worker prepare; the FX15 gate kit on the head; the product-diff command above; the evidence-coverage script; the handoff check; git status clean.
