@@ -1,43 +1,52 @@
 # Cezar latest report
 
-- **Generated (UTC):** 2026-12-29T02:11:54Z
+- **Generated (UTC):** 2026-12-29T10:22:05Z
 - **Source repository:** primelayer-dev/Milesign
 - **Workflow:** milesign-claude-codex-gate (3 steps: implement + implementation gate, cross-review + final gate, final report)
-- **Task:** FX17: contractor capture (F1), photo preview in the capture (F2), confirm before leaving a capture draft and save path (F3), role × level media sweep
-- **Source branch:** cez/c60db4c0 (local task branch; not pushed to origin)
-- **Task base (integration head the task was told):** milesign/v1-integration @ 7f4b1ec24ebb5a78e8a0fe0cf455ed5ab2c87d3b
+- **Task:** FX17B: Simple no-connection notice (F8), voice recorder kept offline (F9), Simple small texts (F14), req-158 large-table test limits (L158)
+- **Source branch:** cez/efd74b12 (local task branch; not pushed to origin)
+- **Task base (integration head the task was told):** milesign/v1-integration @ ed433c24daf732f4bc4a8431498ea06a49fda4f8
 - **Base ref for aggregate diff:** origin/main @ 9f86b3820051cb0b64d2ba668552143fd2e90165 (the merge base is the origin/main tip)
-- **Head SHA:** f75a391dea7c82a6be2d1e4eba32b25c05ee4ff2
+- **Head SHA:** 4c888f5c454847322636fca4576baadc026f0c0e
 - **Pull request:** none
 
 ## Diff statistics
 
-- Task scope (7f4b1ec24..head, 8 commits): 79 files changed, 8658 insertions(+), 65 deletions(-)
-- Aggregate against origin/main: 13178 files changed, 16023166 insertions(+), 6336 deletions(-) across 3300 commits. The integration line has never been merged into main, so this count includes every earlier accepted task. Only the FX17 files are listed below.
+- Task scope (ed433c24..head, 12 commits): 83 files changed, 4394 insertions(+), 329 deletions(-)
+- Aggregate against origin/main: 13211 files changed, 16027571 insertions(+), 6332 deletions(-). The integration line has never been merged into main, so this count includes every earlier accepted task. Only the FX17B files are listed below.
 
 Commits in task scope:
-- 3a622a852: red tests for F1, F2, F3 and the sweep, with product code unchanged from the task base
-- 789e060d6: F2, the capture shows the last photo taken or picked; image lists extended
-- 40c9f2dbf: F1, F3 and sweep fixes; 11 new keys in all 30 catalogs
-- 5c7faeca1: fixes to neighbouring code, gate kit, negative controls, evidence file, report draft
-- fe0738e3c: STATUS.md regenerated
-- 2f089ba8d: negative-control fix in the gate kit (product unchanged)
-- a72acb97a: §10 report and gate summaries for fe0738e3 / 2f089ba8
-- f75a391de: cezar autosave carrying the cross-review fix (`canRemovePhoto`: the remove button is hidden for a photo that is already uploaded), with line numbers re-anchored in the localization inventory
+- 30aa301ba, 053627918: red tests for F8, F9 and F14, with product code unchanged from the task base
+- c32a2cd1b: F9, the server's last "yes" to voice notes is kept on the device per server
+- 4eff0ac60: F8, the no-connection notice on the Simple screens; "По порядку" shows the stages the device already has
+- 628e503fc: F14, neutral capture words for the owner, whole words in Simple settings, a labelled appearance line; 3 keys in all 30 catalogs
+- 88d76aed8: localization inventory re-anchored
+- 6a0788b5b: L158, the two twenty-thousand-row req-158 tests get 3x the file limit (same rows and assertions, no skip)
+- 002851cc4: evidence, gate kit, report draft, STATUS.md regenerated
+- a916741e8: whitespace fix in the F8 test
+- a1ab73723: fixes after the full-jest pre-check (server URL read from the Supabase client module, a board design value for the wrap gap, one guard extended for the owner's tags). This is the product tree the task's own gate measured
+- 193abd105: negative control C11 rewritten in the gate kit (product unchanged)
+- 4c888f5c4: §10 report and gate summaries
 
 ## Changed files (task scope)
 
 - `M` STATUS.md
-- `M` artifacts/milesign/__tests__/dx/dx2-reserved-slots.test.ts
-- `A` artifacts/milesign/__tests__/screens/fx17-capture-leave-and-save.screen.test.tsx
-- `A` artifacts/milesign/__tests__/screens/fx17-capture-photo-preview.screen.test.tsx
-- `A` artifacts/milesign/__tests__/screens/fx17-contractor-capture.screen.test.tsx
-- `A` artifacts/milesign/__tests__/screens/fx17-role-level-media-sweep.screen.test.tsx
-- `A` artifacts/milesign/__tests__/screens/support/fx17World.ts
-- `M` artifacts/milesign/__tests__/spec/fx1-storage-url-exits.test.ts
+- `M` artifacts/milesign/__tests__/screens/dxf2-feed-capture.screen.test.tsx
+- `A` artifacts/milesign/__tests__/screens/fx17b-simple-offline-notice.screen.test.tsx
+- `A` artifacts/milesign/__tests__/screens/fx17b-simple-small-texts.screen.test.tsx
+- `A` artifacts/milesign/__tests__/spec/fx17b-voice-offline-availability.test.ts
+- `M` artifacts/milesign/__tests__/spec/req-158.test.ts
 - `M` artifacts/milesign/app/project/[id]/capture.tsx
+- `M` artifacts/milesign/app/project/[id]/entries.tsx
+- `M` artifacts/milesign/components/advanced/AdvancedSettings.tsx
+- `M` artifacts/milesign/components/board/BoardAccountParts.tsx
 - `M` artifacts/milesign/components/board/BoardCapture.tsx
-- `M` artifacts/milesign/components/media/VoiceRecorderControl.tsx
+- `M` artifacts/milesign/components/board/BoardStages.tsx
+- `M` artifacts/milesign/components/simple/SimpleNotebook.tsx
+- `M` artifacts/milesign/components/simple/SimplePhotos.tsx
+- `M` artifacts/milesign/components/simple/SimpleStages.tsx
+- `M` artifacts/milesign/components/simple/SimpleTask.tsx
+- `M` artifacts/milesign/components/simple/SimpleToday.tsx
 - `M` artifacts/milesign/i18n/catalogs/ar.ts
 - `M` artifacts/milesign/i18n/catalogs/cs.ts
 - `M` artifacts/milesign/i18n/catalogs/da.ts
@@ -68,76 +77,80 @@ Commits in task scope:
 - `M` artifacts/milesign/i18n/catalogs/vi.ts
 - `M` artifacts/milesign/i18n/catalogs/zh-Hans.ts
 - `M` artifacts/milesign/i18n/catalogs/zh-Hant.ts
-- `M` artifacts/milesign/lib/captureEntryForm.ts
-- `A` artifacts/milesign/utils/captureWork.ts
+- `M` artifacts/milesign/lib/supabase.ts
+- `M` artifacts/milesign/services/voiceNotes.ts
 - `M` docs/localization_inventory.json
-- `M` docs/qa/fx5b_bare_images.md
-- `A` orchestrator/evidence/FX17-gate/categorise-added.cjs
-- `A` orchestrator/evidence/FX17-gate/gate.sh
-- `A` orchestrator/evidence/FX17-gate/inventory-added.json
-- `A` orchestrator/evidence/FX17-gate/logs-2f089ba8/13-negative-controls.log
-- `A` orchestrator/evidence/FX17-gate/logs-2f089ba8/14-git-status-final.log
-- `A` orchestrator/evidence/FX17-gate/logs-2f089ba8/commit.txt
-- `A` orchestrator/evidence/FX17-gate/logs-2f089ba8/exits.txt
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/01-install.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/01b-install-local.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/01c-install-local.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/02-check-react-types.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/03-lint.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/04-typecheck.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/05-criterion-suites.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/05b-adjacent-suites.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/06-jest-full.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/06b-handoff-check.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/06c-req-158-alone.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/07-scripts-test.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/08-build.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/08b-typecheck-after-build.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/09-localization.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/10-android-export.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/10a-scope.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/10f-pem-guard.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/11-git-diff-check.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/12-git-status.log
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/commit.txt
-- `A` orchestrator/evidence/FX17-gate/logs-fe0738e3/exits.txt
-- `A` orchestrator/evidence/FX17-gate/negative-controls.sh
-- `A` orchestrator/evidence/FX17-gate/realign-inventory.cjs
-- `A` orchestrator/evidence/FX17-gate/realign.sh
-- `A` orchestrator/evidence/FX17.json
-- `A` orchestrator/reports/FX17.md
+- `A` orchestrator/evidence/FX17B-gate/categorise-added.cjs
+- `A` orchestrator/evidence/FX17B-gate/gate.sh
+- `A` orchestrator/evidence/FX17B-gate/inventory-added.json
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/01-install.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/01b-install-local.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/02-check-react-types.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/03-lint.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/04-typecheck.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/05-criterion-suites.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/05b-adjacent-suites.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/06-jest-full.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/06b-handoff-check.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/07-scripts-test.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/08-build.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/08b-typecheck-after-build.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/09-localization.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/10-android-export.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/10a-scope.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/10d-evidence-coverage.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/10f-pem-guard.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/11-git-diff-check.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/12-git-status.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/13-negative-controls.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/13r-negative-controls.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/14-git-status-final.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/14r-git-status-final.log
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/commit.txt
+- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/exits.txt
+- `A` orchestrator/evidence/FX17B-gate/negative-controls.sh
+- `A` orchestrator/evidence/FX17B-gate/realign-inventory.cjs
+- `A` orchestrator/evidence/FX17B-gate/realign.sh
+- `A` orchestrator/evidence/FX17B.json
+- `A` orchestrator/reports/FX17B.md
 
 ## Verified gates
 
-| Gate | Commit measured | Result |
-|---|---|---|
-| Final automated verification (cezar final gate, Mac offload) | f75a391de (head) | exit 0. Full jest: 571 of 571 suites passed; 17042 tests passed and 13 skipped of 17055. Build complete. pem-guard ok. |
-| Lint, app typecheck, root typecheck (re-run in this step, Mac offload) | f75a391de (head) | each exits 0 |
-| Evidence coverage check against the live registry | f75a391de (head) | exit 0: "FX17: every acceptance id covered" |
-| Implementation gate (cezar, Mac offload) | a72acb97a | exit 0 |
-| FX17 gate kit: lint, typecheck, criterion suites, adjacent suites, full jest, build, Android export, localization, negative controls | fe0738e3c, with controls on 2f089ba8d | Criterion suites 4 of 4 (36 tests). Adjacent suites 31 of 31. Full jest 570 of 571: the only failure was 2 req-158 tests hitting their timeout, and that suite passes when run alone (26 of 26). Negative controls 9 of 9. **This kit is stale for the head:** f75a391de changed 3 product files after it ran. |
-| RED → GREEN (from the §10 report) | red at 3a622a852, green at fe0738e3c | red: 27 failed, 9 passed. Green: 36 of 36. The green run predates the review fix. |
+| Gate | Measured commit | Status | Exit | Tests |
+|---|---|---|---|---|
+| Task's own gate kit, steps 01–12 and 14 (install, react-types, lint, typecheck, criterion suites, adjacent suites, full jest, handoff check, scripts test, build, localization, android export, scope, evidence coverage, PEM guard, diff check, clean tree) | a1ab7372 | PASS | 0 for each step | full jest 574/574 suites, 17080 passed, 13 skipped (17093); criterion suites 4/4, 46 passed; adjacent 51/51 suites, 1796 passed, 4 skipped; localization 22/22, 1766 passed |
+| Task gate step 13, negative controls (first run) | a1ab7372 | FAIL | 1 | 12/13 controls (C11 did not bring the defect back) |
+| Task gate step 13r, negative controls (rerun with rewritten C11, same product tree) | kit 193abd10 / product = a1ab7372 | PASS | 0 | 13/13 controls |
+| Cezar implementation gate (offload worker) | 4c888f5c (head) | PASS | 0 | 574/574 suites, 17080 passed, 13 skipped |
+| Cezar final gate (offload worker) | 4c888f5c (head) | PASS | 0 (*) | 574/574 suites, 17080 passed, 13 skipped; build complete; diff check and git status printed nothing; PEM guard ok |
+| Product tree, gate commit vs head | a1ab7372 vs head | identical | none | no files under artifacts, lib, scripts or the lockfiles differ |
+| Evidence coverage (5 acceptance ids) | head | PASS | 0 | "every acceptance id covered" |
+| req-158 file, before: 3 VPS runs + 1 Mac run | ed433c24 | 2 FAIL, 2 PASS | n/a | VPS 2 failed/24 passed (740.7 s), 2 failed/24 passed (678.5 s), 26 passed (615.0 s); Mac 26 passed (496.8 s) |
+| req-158 file, after: 3 VPS runs + 1 Mac run | 6a0788b5 | PASS | n/a | VPS 26 passed (708.9 s, 625.1 s, 619.5 s); Mac 26 passed (405.4 s) |
 
-Note: the cezar final gate joins its steps with ";", so its exit status reflects only the last step. That is why lint and typecheck were re-run separately on the head.
+(*) The cezar final gate joins its steps with `;`, so its exit is the exit of the last step only. Lint and typecheck failures would not show in that exit. Lint and typecheck exit 0 come from the task's own gate on a1ab7372, which has the same product tree as head.
+
+RED → GREEN: the F8, F9 and F14 tests failed on the task base (17 failed) and passed after the fixes (20 passed), as the task's §10 report records.
 
 ## Review verdict
 
-The independent cross-review (Claude Opus) found and fixed **1 defect**. On a photo that a failed save had already uploaded, the new «Прибрати це фото» control did nothing and gave no message, which is the same class of fault the sweep looks for. The fix hides the control for such photos. Apart from that, the review found the diff sound: no server right is widened, no policy, migration or permission change, guards and image lists are each extended by one entry with its reason, and the F3 recording-finish path is correct. Verdict: **changes needed before acceptance.** The code is fixed, but the evidence for the head is not re-measured.
+Independent cross-review (Claude Opus; codex was usage-limited): **no defects found, nothing changed**. The reviewer checked that the gate tree matches head, that evidence coverage and the handoff check pass, and that the C11 rewrite fixes the check itself and does not weaken a test. The report lists no proposals for the owner.
+
+**Ready for human review:** yes, on the integration line (not into main).
 
 ## Remaining risks
 
-- The committed FX17 gate-log summaries and §10 report (§1 diff stat, §5, §8) describe fe0738e3c. The report states that the product diff from fe0738e3c to HEAD is empty, which is false at f75a391de (3 product files differ). Under the task's own rule, those logs are invalid for the head until the kit is re-run.
-- No test covers the review fix (a save that fails partway, then a remove attempt on an uploaded photo).
-- The F1 test checks «Сьогодні», «Записи» and the work, but not the stage view the criterion also names.
-- The sweep leaves accept and chat controls to their existing suites.
-- req-158's 20,000-row replay tests sit close to their timeout in the full suite on the Mac (they failed in the kit run and passed in the final gate run).
-- Nothing was checked on a real device; owner device testing of 1.0.7 is still to come.
+- L158 raises time limits. It does not make the tests faster: after the change the req-158 file still takes 620–709 s on the VPS and 405 s on the Mac. The two tests now have a 900 s limit each. Slower hosts or contention could still push them close to that limit.
+- The negative-control step failed on its first run (12/13). It passed 13/13 only after the gate kit's control C11 was rewritten after the gate. The product tree did not change, but the control was changed after the measurement.
+- The cezar final-gate exit reflects only its last step (see (*)).
+- None of this was tested on a real device. F8 (connectivity) and F9 (voice recorder offline in a new run) are proven only by jest screen and spec tests. The owner's 1.0.7 device test is still pending.
+- Leftover output in the full-jest run: "a worker process has failed to exit gracefully" (a teardown leak) and Expo package version-mismatch warnings during the build. Neither failed a gate.
+- The branch is local and not pushed. No pull request exists.
 
-**Ready for human review:** yes for code reading. **Not ready for controller acceptance** until the gate kit and report are refreshed on a commit that contains the fix.
+## Proposed next task (not created)
 
-## Proposed next task (not created, not started)
-
-- **Purpose:** make the FX17 evidence describe the code that will be accepted. The review fix in f75a391de came after the FX17 gate kit ran, so the committed summaries and the §10 report are stale, and the controller's freshness check fails.
-- **Scope:** on cez/c60db4c0, add one focused test to fx17-capture-photo-preview: after a partial save failure, an already-uploaded photo shows no remove control, and a not-yet-uploaded photo can still be removed. The test must be red on a72acb97a and green on the head. Then re-run the FX17 gate kit once on the new commit, replace the stale log summaries with ones for that commit, upload the zip to the draft status release, and update §1, §5, §8 and §14 of orchestrator/reports/FX17.md. No other product change.
-- **Acceptance criteria:** (1) the new test fails on a72acb97a and passes on the head; (2) the product diff between the gate commit and HEAD is empty; (3) criterion suites 4 of 4, full jest green or deferred per protocol, negative controls all pass; (4) the evidence coverage check prints "FX17: every acceptance id covered"; (5) every gate claim in the report names the commit it measured.
-- **Verification:** run the new test file and the four criterion suites through heavy-run; run the full gate kit through heavy-run with the Mac worker; run `git diff --name-only GATE HEAD -- artifacts lib scripts pnpm-lock.yaml pnpm-workspace.yaml`, which must print nothing; run the evidence coverage check and pem-guard.
+**Make req-158's large-table tests fast instead of long-limited.**
+- *Purpose:* the two twenty-thousand-row tests still take most of the 615–740 s file time on the VPS, now covered by 3x limits (FX17B L158). That leaves the integration gates slow and fragile across tasks.
+- *Scope:* only `artifacts/milesign/__tests__/spec/req-158.test.ts` (and its test helpers if needed). Keep the product, the migrations and other tests as they are.
+- *Acceptance:* same 20,000 rows per table, every row through every trigger under test, the same assertions, no skip or test.failing. The file passes 3 of 3 times on the VPS with the controller's command and once on the Mac. Its VPS time is measurably below FX17B's after-runs (619–709 s), and each large-table test stays under the original 300 s limit, so the 3x limit can be removed.
+- *Verification:* the req-158 file run through the offload runner (VPS command `-w 2 --workerIdleMemoryLimit=1500M`, 3 runs and 1 Mac run, with times), the full jest through the offload worker, `handoff --check`, and the evidence-coverage check.
