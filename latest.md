@@ -1,156 +1,167 @@
 # Cezar latest report
 
-- **Generated (UTC):** 2026-12-29T10:22:05Z
+- **Generated (UTC):** 2026-12-29T15:18:38Z
 - **Source repository:** primelayer-dev/Milesign
-- **Workflow:** milesign-claude-codex-gate (3 steps: implement + implementation gate, cross-review + final gate, final report)
-- **Task:** FX17B: Simple no-connection notice (F8), voice recorder kept offline (F9), Simple small texts (F14), req-158 large-table test limits (L158)
-- **Source branch:** cez/efd74b12 (local task branch; not pushed to origin)
-- **Task base (integration head the task was told):** milesign/v1-integration @ ed433c24daf732f4bc4a8431498ea06a49fda4f8
-- **Base ref for aggregate diff:** origin/main @ 9f86b3820051cb0b64d2ba668552143fd2e90165 (the merge base is the origin/main tip)
-- **Head SHA:** 4c888f5c454847322636fca4576baadc026f0c0e
-- **Pull request:** none
+- **Workflow:** milesign-claude-codex-gate (step 3 of 3: final report, publication, next task)
+- **Task:** FX18 — sign-in and registration fixes after the 1.0.6 test (F4, F5, F6, F10, F14 age question)
+- **Source branch:** cez/983992a2
+- **Task base:** milesign/v1-integration @ 4c888f5c454847322636fca4576baadc026f0c0e
+- **Base ref (origin/main):** 9f86b3820051cb0b64d2ba668552143fd2e90165 (merge base of HEAD with origin/main; the branch sits on the integration line, 3,328 commits / 13,253 files ahead of main — not reviewed as this task's diff)
+- **Head SHA:** 57b2e950387fc0618a36f933ee0481abf8677fe4
+- **Pull request:** none (no PR exists for the source branch)
+- **Working tree:** clean
 
-## Diff statistics
+## Diff statistics (task base 4c888f5c → head)
 
-- Task scope (ed433c24..head, 12 commits): 83 files changed, 4394 insertions(+), 329 deletions(-)
-- Aggregate against origin/main: 13211 files changed, 16027571 insertions(+), 6332 deletions(-). The integration line has never been merged into main, so this count includes every earlier accepted task. Only the FX17B files are listed below.
+108 files changed, 4,101 insertions(+), 341 deletions(-) — 70 of them under the app package (1,873+ / 127−).
+10 task commits (red tests first, then F6+F10, F14, F4, F5+F10 layouts, inventory + gate kit, evidence/report draft, motion-map follow-up, §10 report).
 
-Commits in task scope:
-- 30aa301ba, 053627918: red tests for F8, F9 and F14, with product code unchanged from the task base
-- c32a2cd1b: F9, the server's last "yes" to voice notes is kept on the device per server
-- 4eff0ac60: F8, the no-connection notice on the Simple screens; "По порядку" shows the stages the device already has
-- 628e503fc: F14, neutral capture words for the owner, whole words in Simple settings, a labelled appearance line; 3 keys in all 30 catalogs
-- 88d76aed8: localization inventory re-anchored
-- 6a0788b5b: L158, the two twenty-thousand-row req-158 tests get 3x the file limit (same rows and assertions, no skip)
-- 002851cc4: evidence, gate kit, report draft, STATUS.md regenerated
-- a916741e8: whitespace fix in the F8 test
-- a1ab73723: fixes after the full-jest pre-check (server URL read from the Supabase client module, a board design value for the wrap gap, one guard extended for the owner's tags). This is the product tree the task's own gate measured
-- 193abd105: negative control C11 rewritten in the gate kit (product unchanged)
-- 4c888f5c4: §10 report and gate summaries
+## Changed files
 
-## Changed files (task scope)
-
-- `M` STATUS.md
-- `M` artifacts/milesign/__tests__/screens/dxf2-feed-capture.screen.test.tsx
-- `A` artifacts/milesign/__tests__/screens/fx17b-simple-offline-notice.screen.test.tsx
-- `A` artifacts/milesign/__tests__/screens/fx17b-simple-small-texts.screen.test.tsx
-- `A` artifacts/milesign/__tests__/spec/fx17b-voice-offline-availability.test.ts
-- `M` artifacts/milesign/__tests__/spec/req-158.test.ts
-- `M` artifacts/milesign/app/project/[id]/capture.tsx
-- `M` artifacts/milesign/app/project/[id]/entries.tsx
-- `M` artifacts/milesign/components/advanced/AdvancedSettings.tsx
-- `M` artifacts/milesign/components/board/BoardAccountParts.tsx
-- `M` artifacts/milesign/components/board/BoardCapture.tsx
-- `M` artifacts/milesign/components/board/BoardStages.tsx
-- `M` artifacts/milesign/components/simple/SimpleNotebook.tsx
-- `M` artifacts/milesign/components/simple/SimplePhotos.tsx
-- `M` artifacts/milesign/components/simple/SimpleStages.tsx
-- `M` artifacts/milesign/components/simple/SimpleTask.tsx
-- `M` artifacts/milesign/components/simple/SimpleToday.tsx
-- `M` artifacts/milesign/i18n/catalogs/ar.ts
-- `M` artifacts/milesign/i18n/catalogs/cs.ts
-- `M` artifacts/milesign/i18n/catalogs/da.ts
-- `M` artifacts/milesign/i18n/catalogs/de.ts
-- `M` artifacts/milesign/i18n/catalogs/en.ts
-- `M` artifacts/milesign/i18n/catalogs/es-MX.ts
-- `M` artifacts/milesign/i18n/catalogs/es.ts
-- `M` artifacts/milesign/i18n/catalogs/et.ts
-- `M` artifacts/milesign/i18n/catalogs/fr.ts
-- `M` artifacts/milesign/i18n/catalogs/hi.ts
-- `M` artifacts/milesign/i18n/catalogs/hu.ts
-- `M` artifacts/milesign/i18n/catalogs/id.ts
-- `M` artifacts/milesign/i18n/catalogs/it.ts
-- `M` artifacts/milesign/i18n/catalogs/ja.ts
-- `M` artifacts/milesign/i18n/catalogs/ko.ts
-- `M` artifacts/milesign/i18n/catalogs/lt.ts
-- `M` artifacts/milesign/i18n/catalogs/lv.ts
-- `M` artifacts/milesign/i18n/catalogs/nb.ts
-- `M` artifacts/milesign/i18n/catalogs/nl.ts
-- `M` artifacts/milesign/i18n/catalogs/pl.ts
-- `M` artifacts/milesign/i18n/catalogs/pt-BR.ts
-- `M` artifacts/milesign/i18n/catalogs/ro.ts
-- `M` artifacts/milesign/i18n/catalogs/sk.ts
-- `M` artifacts/milesign/i18n/catalogs/sv.ts
-- `M` artifacts/milesign/i18n/catalogs/th.ts
-- `M` artifacts/milesign/i18n/catalogs/tr.ts
-- `M` artifacts/milesign/i18n/catalogs/uk.ts
-- `M` artifacts/milesign/i18n/catalogs/vi.ts
-- `M` artifacts/milesign/i18n/catalogs/zh-Hans.ts
-- `M` artifacts/milesign/i18n/catalogs/zh-Hant.ts
-- `M` artifacts/milesign/lib/supabase.ts
-- `M` artifacts/milesign/services/voiceNotes.ts
-- `M` docs/localization_inventory.json
-- `A` orchestrator/evidence/FX17B-gate/categorise-added.cjs
-- `A` orchestrator/evidence/FX17B-gate/gate.sh
-- `A` orchestrator/evidence/FX17B-gate/inventory-added.json
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/01-install.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/01b-install-local.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/02-check-react-types.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/03-lint.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/04-typecheck.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/05-criterion-suites.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/05b-adjacent-suites.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/06-jest-full.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/06b-handoff-check.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/07-scripts-test.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/08-build.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/08b-typecheck-after-build.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/09-localization.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/10-android-export.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/10a-scope.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/10d-evidence-coverage.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/10f-pem-guard.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/11-git-diff-check.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/12-git-status.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/13-negative-controls.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/13r-negative-controls.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/14-git-status-final.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/14r-git-status-final.log
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/commit.txt
-- `A` orchestrator/evidence/FX17B-gate/logs-a1ab7372/exits.txt
-- `A` orchestrator/evidence/FX17B-gate/negative-controls.sh
-- `A` orchestrator/evidence/FX17B-gate/realign-inventory.cjs
-- `A` orchestrator/evidence/FX17B-gate/realign.sh
-- `A` orchestrator/evidence/FX17B.json
-- `A` orchestrator/reports/FX17B.md
+- `STATUS.md` (M)
+- `artifacts/milesign/__tests__/screens/ab2b-onboarding-level.screen.test.tsx` (M)
+- `artifacts/milesign/__tests__/screens/dx2-onboarding-flow.screen.test.tsx` (M)
+- `artifacts/milesign/__tests__/screens/first-launch-language.screen.test.tsx` (M)
+- `artifacts/milesign/__tests__/screens/fx18-age-question-once.screen.test.tsx` (A)
+- `artifacts/milesign/__tests__/screens/fx18-auth-link-first-press.screen.test.tsx` (A)
+- `artifacts/milesign/__tests__/screens/fx18-google-first-registration-lands-home.screen.test.tsx` (A)
+- `artifacts/milesign/__tests__/screens/fx18-level-step-new-accounts-only.screen.test.tsx` (A)
+- `artifacts/milesign/__tests__/screens/fx2-google-register.screen.test.tsx` (M)
+- `artifacts/milesign/__tests__/screens/fxa-signed-out-every-level.screen.test.tsx` (M)
+- `artifacts/milesign/__tests__/screens/google-sign-in-availability.screen.test.tsx` (M)
+- `artifacts/milesign/__tests__/screens/req-46.screen.test.tsx` (M)
+- `artifacts/milesign/__tests__/screens/support/fx18World.tsx` (A)
+- `artifacts/milesign/__tests__/spec/fx1-storage-url-exits.test.ts` (M)
+- `artifacts/milesign/__tests__/spec/fx18-google-new-account-level.test.ts` (A)
+- `artifacts/milesign/__tests__/spec/fx6b-auth-confirm-email-change.test.ts` (M)
+- `artifacts/milesign/__tests__/spec/fx7-sync-row-actions.test.tsx` (M)
+- `artifacts/milesign/__tests__/spec/locales-i10.test.ts` (M)
+- `artifacts/milesign/__tests__/spec/locales-i11.test.ts` (M)
+- `artifacts/milesign/__tests__/spec/locales-i12.test.ts` (M)
+- `artifacts/milesign/__tests__/spec/locales-i13.test.ts` (M)
+- `artifacts/milesign/__tests__/spec/locales-i14.test.ts` (M)
+- `artifacts/milesign/__tests__/spec/locales-i16.test.ts` (M)
+- `artifacts/milesign/__tests__/spec/locales-i17.test.ts` (M)
+- `artifacts/milesign/__tests__/spec/req-161.test.ts` (M)
+- `artifacts/milesign/__tests__/spec/store-data-safety.test.ts` (M)
+- `artifacts/milesign/app/(auth)/_layout.tsx` (M)
+- `artifacts/milesign/app/(auth)/confirm.tsx` (M)
+- `artifacts/milesign/app/(auth)/login.tsx` (M)
+- `artifacts/milesign/app/(auth)/register.tsx` (M)
+- `artifacts/milesign/app/(auth)/reset-password.tsx` (M)
+- `artifacts/milesign/app/_layout.tsx` (M)
+- `artifacts/milesign/app/onboarding.tsx` (M)
+- `artifacts/milesign/components/board/BoardAuth.tsx` (M)
+- `artifacts/milesign/components/onboarding/AccountStepGate.tsx` (M)
+- `artifacts/milesign/hooks/useResendCountdown.ts` (A)
+- `artifacts/milesign/i18n/catalogs/ar.ts` (M)
+- `artifacts/milesign/i18n/catalogs/cs.ts` (M)
+- `artifacts/milesign/i18n/catalogs/da.ts` (M)
+- `artifacts/milesign/i18n/catalogs/de.ts` (M)
+- `artifacts/milesign/i18n/catalogs/en.ts` (M)
+- `artifacts/milesign/i18n/catalogs/es-MX.ts` (M)
+- `artifacts/milesign/i18n/catalogs/es.ts` (M)
+- `artifacts/milesign/i18n/catalogs/et.ts` (M)
+- `artifacts/milesign/i18n/catalogs/fr.ts` (M)
+- `artifacts/milesign/i18n/catalogs/hi.ts` (M)
+- `artifacts/milesign/i18n/catalogs/hu.ts` (M)
+- `artifacts/milesign/i18n/catalogs/id.ts` (M)
+- `artifacts/milesign/i18n/catalogs/it.ts` (M)
+- `artifacts/milesign/i18n/catalogs/ja.ts` (M)
+- `artifacts/milesign/i18n/catalogs/ko.ts` (M)
+- `artifacts/milesign/i18n/catalogs/lt.ts` (M)
+- `artifacts/milesign/i18n/catalogs/lv.ts` (M)
+- `artifacts/milesign/i18n/catalogs/nb.ts` (M)
+- `artifacts/milesign/i18n/catalogs/nl.ts` (M)
+- `artifacts/milesign/i18n/catalogs/pl.ts` (M)
+- `artifacts/milesign/i18n/catalogs/pt-BR.ts` (M)
+- `artifacts/milesign/i18n/catalogs/ro.ts` (M)
+- `artifacts/milesign/i18n/catalogs/sk.ts` (M)
+- `artifacts/milesign/i18n/catalogs/sv.ts` (M)
+- `artifacts/milesign/i18n/catalogs/th.ts` (M)
+- `artifacts/milesign/i18n/catalogs/tr.ts` (M)
+- `artifacts/milesign/i18n/catalogs/uk.ts` (M)
+- `artifacts/milesign/i18n/catalogs/vi.ts` (M)
+- `artifacts/milesign/i18n/catalogs/zh-Hans.ts` (M)
+- `artifacts/milesign/i18n/catalogs/zh-Hant.ts` (M)
+- `artifacts/milesign/lib/accountInterfaceLevel.ts` (M)
+- `artifacts/milesign/lib/authFlows.ts` (M)
+- `artifacts/milesign/lib/authLinkArrival.ts` (A)
+- `artifacts/milesign/lib/authLinks.ts` (M)
+- `artifacts/milesign/lib/onboardingLevelPick.ts` (M)
+- `docs/design/motion/motion_map.json` (M)
+- `docs/localization_inventory.json` (M)
+- `orchestrator/evidence/FX18-gate/categorise-added.cjs` (A)
+- `orchestrator/evidence/FX18-gate/gate.sh` (A)
+- `orchestrator/evidence/FX18-gate/inventory-added.json` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/01-install.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/01b-install-local.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/02-check-react-types.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/03-lint.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/04-typecheck.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/05-criterion-suites.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/05b-adjacent-suites.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/06-jest-full.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/06b-handoff-check.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/06r-commit.txt` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/06r-diff.txt` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/06r-jest-motion-and-criterion.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/07-scripts-test.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/08-build.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/08b-typecheck-after-build.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/09-localization.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/10-android-export.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/10a-scope.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/10d-evidence-coverage.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/10f-pem-guard.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/11-git-diff-check.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/12-git-status.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/13-negative-controls.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/14-git-status-final.log` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/commit.txt` (A)
+- `orchestrator/evidence/FX18-gate/logs-3049048f/exits.txt` (A)
+- `orchestrator/evidence/FX18-gate/negative-controls.sh` (A)
+- `orchestrator/evidence/FX18-gate/realign-inventory.cjs` (A)
+- `orchestrator/evidence/FX18-gate/realign.sh` (A)
+- `orchestrator/evidence/FX18.json` (A)
+- `orchestrator/reports/DX2.md` (M)
+- `orchestrator/reports/FX18.md` (A)
 
 ## Verified gates
 
-| Gate | Measured commit | Status | Exit | Tests |
-|---|---|---|---|---|
-| Task's own gate kit, steps 01–12 and 14 (install, react-types, lint, typecheck, criterion suites, adjacent suites, full jest, handoff check, scripts test, build, localization, android export, scope, evidence coverage, PEM guard, diff check, clean tree) | a1ab7372 | PASS | 0 for each step | full jest 574/574 suites, 17080 passed, 13 skipped (17093); criterion suites 4/4, 46 passed; adjacent 51/51 suites, 1796 passed, 4 skipped; localization 22/22, 1766 passed |
-| Task gate step 13, negative controls (first run) | a1ab7372 | FAIL | 1 | 12/13 controls (C11 did not bring the defect back) |
-| Task gate step 13r, negative controls (rerun with rewritten C11, same product tree) | kit 193abd10 / product = a1ab7372 | PASS | 0 | 13/13 controls |
-| Cezar implementation gate (offload worker) | 4c888f5c (head) | PASS | 0 | 574/574 suites, 17080 passed, 13 skipped |
-| Cezar final gate (offload worker) | 4c888f5c (head) | PASS | 0 (*) | 574/574 suites, 17080 passed, 13 skipped; build complete; diff check and git status printed nothing; PEM guard ok |
-| Product tree, gate commit vs head | a1ab7372 vs head | identical | none | no files under artifacts, lib, scripts or the lockfiles differ |
-| Evidence coverage (5 acceptance ids) | head | PASS | 0 | "every acceptance id covered" |
-| req-158 file, before: 3 VPS runs + 1 Mac run | ed433c24 | 2 FAIL, 2 PASS | n/a | VPS 2 failed/24 passed (740.7 s), 2 failed/24 passed (678.5 s), 26 passed (615.0 s); Mac 26 passed (496.8 s) |
-| req-158 file, after: 3 VPS runs + 1 Mac run | 6a0788b5 | PASS | n/a | VPS 26 passed (708.9 s, 625.1 s, 619.5 s); Mac 26 passed (405.4 s) |
+| Gate | Measured commit | Status | Result |
+|---|---|---|---|
+| cezar final gate (Mac offload: install, lint, typecheck, full jest, typecheck, build, diff checks, git status) | 57b2e950 (head) | PASS (exit 0) | full jest 579/579 suites; 17,116 passed, 13 skipped, 0 failed of 17,129; typecheck + build completed; pem guard ok |
+| cezar implementation gate (same command) | 57b2e950 (head) | PASS (exit 0) | full jest 579/579 suites; 17,116 passed, 13 skipped |
+| Task gate kit — install, react-types, lint, typecheck, build, android export, scope, evidence coverage, pem guard, diff check, git status | 3049048f | PASS (each exit 0) | product code identical to head (gate→head diff over app/lib/scripts/lockfile is empty) |
+| Task gate kit — FX18 criterion suites | 3049048f | PASS (exit 0) | 5 suites, 36/36 |
+| Task gate kit — adjacent suites | 3049048f | PASS (exit 0) | 75 suites, 4,575/4,575 |
+| Task gate kit — localization suites | 3049048f | PASS (exit 0) | — |
+| Task gate kit — full jest | 3049048f | FAIL (exit 1) | 578/579 suites (2 tests failed: a motion-map block count for the sign-in board); fixed in 62bb9c4b (docs-only), superseded by the head full jest above |
+| Task gate kit — motion + criterion re-run | 62bb9c4b | PASS (exit 0) | 13 suites, 147 passed, 1 skipped |
+| Negative controls | 3049048f | PASS (exit 0) | 8 of 8 controls made the criterion suites fail as required |
+| RED runs (criterion tests on the start head) | 75788827 and 4c888f5c + final tests | FAIL as required | 28 failed / 8 passed → GREEN 36/36 after the fixes |
+| Evidence coverage (5 test criteria + report) | 3049048f | PASS (exit 0) | every acceptance id covered |
 
-(*) The cezar final gate joins its steps with `;`, so its exit is the exit of the last step only. Lint and typecheck failures would not show in that exit. Lint and typecheck exit 0 come from the task's own gate on a1ab7372, which has the same product tree as head.
-
-RED → GREEN: the F8, F9 and F14 tests failed on the task base (17 failed) and passed after the fixes (20 passed), as the task's §10 report records.
+Gate logs are kept outside the repository and uploaded as a release asset (fx18-gate-logs-3049048f.zip).
 
 ## Review verdict
 
-Independent cross-review (Claude Opus; codex was usage-limited): **no defects found, nothing changed**. The reviewer checked that the gate tree matches head, that evidence coverage and the handoff check pass, and that the C11 rewrite fixes the check itself and does not weaken a test. The report lists no proposals for the owner.
-
-**Ready for human review:** yes, on the integration line (not into main).
+Step 2 independent review (Opus): **no verified defect** in 4c888f5c..57b2e950; 7 FX18/adjacent suites 121/121 at head. Final inspection (this step): head gates green, tree clean, evidence file and report consistent. **Ready for human review.**
 
 ## Remaining risks
 
-- L158 raises time limits. It does not make the tests faster: after the change the req-158 file still takes 620–709 s on the VPS and 405 s on the Mac. The two tests now have a 900 s limit each. Slower hosts or contention could still push them close to that limit.
-- The negative-control step failed on its first run (12/13). It passed 13/13 only after the gate kit's control C11 was rewritten after the gate. The product tree did not change, but the control was changed after the measurement.
-- The cezar final-gate exit reflects only its last step (see (*)).
-- None of this was tested on a real device. F8 (connectivity) and F9 (voice recorder offline in a new run) are proven only by jest screen and spec tests. The owner's 1.0.7 device test is still pending.
-- Leftover output in the full-jest run: "a worker process has failed to exit gracefully" (a teardown leak) and Expo package version-mismatch warnings during the build. Neither failed a gate.
-- The branch is local and not pushed. No pull request exists.
+- Nothing was verified on a real phone: F4 (first press of an email link from a backgrounded app) and F5/F10 navigation are proven in jest on the real expo-router tree only; the owner's 1.0.7 device test is the real confirmation.
+- The committed report's §8 headline still describes the 3049048f gate (full jest 578/579); the green full jest on the head comes from the cezar final gate, not from a committed summary.
+- Accepted tests (onboarding, Google sign-in, store data-safety, locale and inventory audits — 19 files) were amended where F10/F14 change the order; the report lists each line and the deciding record — a human should confirm none was weakened beyond that.
+- Design copy: the sign-in board still draws the age row that F14 removed from the app; board update is left to the owner (listed under proposals).
+- Lint ran in the cezar final gate, but its output was cut off in the captured log; lint exit 0 is recorded on 3049048f, which has the same product code.
 
-## Proposed next task (not created)
+## Proposed next task
 
-**Make req-158's large-table tests fast instead of long-limited.**
-- *Purpose:* the two twenty-thousand-row tests still take most of the 615–740 s file time on the VPS, now covered by 3x limits (FX17B L158). That leaves the integration gates slow and fragile across tasks.
-- *Scope:* only `artifacts/milesign/__tests__/spec/req-158.test.ts` (and its test helpers if needed). Keep the product, the migrations and other tests as they are.
-- *Acceptance:* same 20,000 rows per table, every row through every trigger under test, the same assertions, no skip or test.failing. The file passes 3 of 3 times on the VPS with the controller's command and once on the Mac. Its VPS time is measurably below FX17B's after-runs (619–709 s), and each large-table test stays under the original 300 s limit, so the 3x limit can be removed.
-- *Verification:* the req-158 file run through the offload runner (VPS command `-w 2 --workerIdleMemoryLimit=1500M`, 3 runs and 1 Mac run, with times), the full jest through the offload worker, `handoff --check`, and the evidence-coverage check.
+**FX18B — the rest of the 1.0.6 test findings (F11, F12, F13, sign-in small texts).** Already in the controller registry, depends on FX16 + FX18.
+
+- **Purpose:** close the remaining findings of the owner's negative 1.0.6 test before the 1.0.7 build the owner tests again.
+- **Scope:** F11 — a Google-made account can set a password («Задати пароль», no current-password field) and then sign in both ways; F12 — one event shows one time (activity, day groups, 14-day chart, notifications in the phone's zone; object screens keep and name the object's zone); F13 — every password-recovery and confirmation state drawn per the approved sign-in boards; F14 sign-in small texts (terms link doesn't overlap, empty new-password fields look empty, «Забули пароль?» carries the typed address). No live database, auth settings, site or store change.
+- **Acceptance:** FX18B.F11, F12, F13, F14 each proven by its registry test (fx18b-google-account-set-password, fx18b-one-clock, fx18b-recovery-screens-board, fx18b-auth-small-texts screen tests), RED on the FX18-accepted head and GREEN after; FX18B.R §10 report with RED/GREEN runs, the server's way of setting a password for a Google account, and the boards used.
+- **Verification:** run the four criterion suites through the offload runner; run lint, typecheck and full jest on the final commit; run the evidence-coverage check for FX18B against the registry; negative controls for each finding.
