@@ -1,44 +1,120 @@
 # Cezar latest report
 
-- Generated (UTC): 2027-01-01T05:40Z
+- Generated (UTC): 2027-01-01T11:04Z
 - Source repository: primelayer-dev/Milesign
 - Workflow: milesign-claude-codex-gate
-- Task: FX19 — capture save without crypto (D2) and voice offered offline after sign-in (D3)
-- Source branch: cez/62b47efd
-- Base ref: milesign/v1-integration at 5684ec4cbbbb435cba4c869ff779e4b5f26431b9 (origin/main 9f86b3820051 is an ancestor; the diff against main covers the whole integration line: 13,498 files, 3,403 commits)
-- Head SHA: 628ac5046fb5eab4d988d68dc84ac8d690633d37
+- Task: FX19B — «Простий» level: returned work gets its own resubmit place (D1), and «Етап готовий — повідомити» starts and submits the person's unstarted works (D4)
+- Source branch: cez/bf83daac (local task branch, not pushed)
+- Base ref: milesign/v1-integration at 628ac5046fb5eab4d988d68dc84ac8d690633d37. origin/main 9f86b3820051 is an ancestor and is also the merge base. The diff against main covers the whole integration line: 13,538 files, 3,413 commits, +16,051,479 / −6,341.
+- Head SHA: 51b7012f646bc0c3bf831dd3e0b2affee81439a1
 - Pull request: none
 
-## Diff against the task base (5684ec4c..head)
-76 files changed, 3,879 insertions(+), 203 deletions(-)
+## Diff against the task base (628ac504..head)
+10 commits. 83 files changed: 40 added, 43 modified. +4,061 / −162.
 
-Product code: app/project/[id]/capture.tsx, app/project/[id]/payments.tsx, context/AuthContext.tsx, lib/captureEntryForm.ts, utils/offlineMutation.ts, utils/uploadPipeline.ts (all under artifacts/milesign).
-Tests: __tests__/screens/fx19-capture-save-without-crypto.screen.test.tsx (new), __tests__/spec/fx19-device-ids-and-phone-web-apis.test.ts (new), __tests__/spec/fx19-voice-yes-kept-at-sign-in.test.ts (new), __tests__/screens/fx18b-one-clock.screen.test.tsx and __tests__/spec/req-91.test.ts (seeds that depended on the date; no assertion changed).
-Docs and evidence: STATUS.md, docs/localization_inventory.json, docs/qa/fx19_emulator_run.json, orchestrator/reports/FX19.md, orchestrator/evidence/FX19.json, orchestrator/evidence/FX19-gate/ (gate.sh, evidence-coverage.sh, categorise-added.cjs, realign.sh, realign-inventory.cjs, inventory-added.json, and the trimmed log summaries for logs-fcb04432 and logs-6bc1e74c).
+Every changed file:
 
-## Gate (measured on 6bc1e74c; no product, lib or script file changed between it and the head)
-Every step exited 0: install, react-types, lint, typecheck, criterion suites, full jest in 6 shards, handoff check, scripts test, build, typecheck after build, localization, android export, scope, evidence coverage, pem-guard, diff --check, clean tree.
-- Criterion suites: 3 suites, 31 of 31 tests passed
-- Full jest: 587 of 587 suites; 17,241 passed and 13 skipped of 17,254 tests
-- RED on the start head, then GREEN: 22 of the 31 criterion tests failed on 5684ec4c (19 + 3, as the report gives it) and all 31 pass after the fix
-- Evidence: FX19.D2S, D2C, D3, E and R are all marked verified
+- Product code (artifacts/milesign):
+  - app/(tabs)/notifications.tsx
+  - components/board/BoardSimpleParts.tsx
+  - components/notifications/InAppBanner.tsx
+  - components/simple/SimpleNotebook.tsx
+  - components/simple/SimpleReturnedWork.tsx (new)
+  - components/simple/SimpleTask.tsx
+  - components/simple/StageSubmitSheet.tsx
+  - hooks/usePushNotifications.ts
+  - hooks/useSimpleLevel.ts
+  - utils/simpleAcceptance.ts
+  - utils/simpleLevel.ts
+- Catalogs (artifacts/milesign/i18n/catalogs, +3 lines each, 30 files): ar, cs, da, de, en, es-MX, es, et, fr, hi, hu, id, it, ja, ko, lt, lv, nb, nl, pl, pt-BR, ro, sk, sv, th, tr, uk, vi, zh-Hans, zh-Hant. ar-AE and en-GB hold only overrides of their base catalogs, so they have no change.
+- Tests (artifacts/milesign/__tests__, all new):
+  - screens/fx19b-simple-returned-work.screen.test.tsx
+  - screens/fx19b-simple-start-and-submit.screen.test.tsx
+  - screens/support/simpleAcceptanceServer.ts
+  - spec/fx19b-simple-words-and-look.test.ts
+- Docs:
+  - STATUS.md
+  - docs/design/dx/board_differences_simple.md
+  - docs/design/dx/features_simple.md
+  - docs/localization_inventory.json
+- Report and evidence:
+  - orchestrator/reports/FX19B.md
+  - orchestrator/evidence/FX19B.json
+  - orchestrator/evidence/FX19B-gate/: gate.sh, evidence-coverage.sh, categorise-added.cjs, realign.sh, realign-inventory.cjs, inventory-added.json
+  - orchestrator/evidence/FX19B-gate/logs-0631d608/: commit.txt, exits.txt and 24 trimmed log summaries (00-sha, 01-install, 01b-install-local, 02-check-react-types, 03-lint, 04-typecheck, 04b-handoff-check-early, 05-criterion-suites, 05b-rules-suites, 06-jest-full-s1, 06-jest-full-s2, 06-jest-full-s3, 06b-handoff-check, 07-scripts-test, 08-build, 08b-typecheck-after-build, 09-localization, 10-android-export, 10a-scope, 10d-evidence-coverage, 10f-pem-guard, 11-git-diff-check, 12-git-status, 14-git-status-final)
 
-## Emulator runs (e2e/probe; the app was built from 5d3e466e, the task's product merged in)
-- Runs 53063490519 and 53070452447: 2 of the 3 allowed runs, 111 of the 260 allowed billed minutes
-- 36 checks PASS and 2 FAIL. Scenario 6 passed to the end. In scenario 7 the voice was offered offline on the first capture, and the entry waited, survived a restart and was sent once. The FAIL is the «saved offline» toast check: the kit missed the toast, and the videos show that it appeared.
+## Gates
+
+### Task gate kit
+Measured on 0631d608. Between it and the head, no product, lib, script or lockfile file changed: that diff was checked and is empty.
+
+Every step exited 0:
+
+| Step | Result |
+|---|---|
+| install | exit 0 |
+| react-types | exit 0 |
+| lint | exit 0 |
+| typecheck | exit 0 |
+| criterion suites | 3/3 suites, 29/29 tests |
+| rules suites against the real migrations (req-62/63/64/65/113) | 5/5 suites, 80/80 tests |
+| full jest, 3 shards on the offload worker | 590/590 suites; 17,270 passed, 13 skipped, 0 failed |
+| scripts test | exit 0 |
+| build | exit 0 |
+| typecheck after build | exit 0 |
+| localization | 22/22 suites, 1,766 tests |
+| android export | exit 0 |
+| scope (no dependency, app config or migration change) | exit 0 |
+| evidence coverage | exit 0 |
+| pem-guard | exit 0 |
+| diff --check | exit 0 |
+| clean tree | exit 0 |
+
+The gate-log asset on the draft status release has the same sha256 as the report states.
+
+### Cezar gates on the head (51b7012f)
+- Implementation gate: exit 0, with full jest 590/590 suites (17,270 passed, 13 skipped) and pem-guard ok.
+- Final gate: exit 0, with full jest 590/590 suites (17,270 passed, 13 skipped), typecheck done, build done and pem-guard ok.
+
+Cezar joins the final-gate steps with ';', so its exit code reflects only the last step. Lint on this product code is proven by the task gate above.
+
+### RED on the start head (628ac504, tests only copied in)
+- D1 + D4 suites: 17 failed, 3 passed of 20.
+- W suite: 6 failed, 3 passed of 9.
+
+The tests that pass on the start head check behaviour that is deliberately kept.
+
+### Evidence coverage at the head
+Every acceptance id is covered (FX19B.D1, D4, W, R), each with verified true.
 
 ## Review verdict
-The final inspection found the work ready for human review. The independent controller review has not run yet.
+The independent review (Claude Opus, because codex was usage-limited) found no defects to change. Two points it noted:
+
+- The spec lists «a dependency» as a server refusal, but the migrations have no such check. The code wins here, and the report says so.
+- A returned work in a non-current stage is reached from the notification or from that stage's own screen, not from the «Блокнот» card. This matches the spec wording.
+
+Verdict: ready for human review.
 
 ## Remaining risks
-- The toast check in scenario 7 is recorded as FAIL because the kit could not see the toast. Only the videos show it, so this is not a measured pass.
-- The emulator has no working microphone, so the voice note was recorded silent; the runs proved the file and its database row exist.
-- D1, D4 and D5 (the «Простий» level) and the chat are outside this task and are still open.
+- Nothing was run on a phone or an emulator. The emulator scenario 8 belongs to FX19C. Jest in Node alone does not prove behaviour on a device.
+- After an offline restart, a returned work's reason is not kept on the device. It comes from the server and lives only in the running app's cache. This is listed as a proposal for the owner and was not built.
+- The report's per-suite RED table (D1 8 of 9, D4 7 of 9) does not match the logged aggregate for the same run (17 failed of 20). Minor, only in the report text.
+- The task branch is not pushed and has no PR. It is integrated only by the controller.
 
 ## Proposed next task
-FX19B: on the «Простий» level, a returned work can be submitted again (D1), a planned work can be started (D4), and the owner can reach a waiting submission (D5).
-- Purpose: fix the two remaining STAT-74 defects (D1 is a BLOCKER, D4 is MEDIUM) and the owner-path defect (D5, MEDIUM) before build 1.0.7.
-- Scope: utils/simpleLevel.ts stageSubmission, the useStageSubmit hook (it also has to call submit_correction), and the «Простий» stage and «Блокнот» screens, with their tests and catalogs. No migration and no live change.
-- Precondition: the owner must approve it first, since it changes what a person sees (REC-162).
-- Acceptance: each of D1, D4 and D5 has a test that fails on the FX19 head and passes after the fix; the emulator scenarios for «Простий» pass.
-- Verify: run the focused jest suites through heavy-run, then the full gate kit, then an e2e/probe run of the matching scenarios.
+FX19C: the owner's way to a waiting submission on «Простий» (D5), plus emulator scenario 8 to the end.
+
+- Purpose: finish the REC-162 spec before build 1.0.7. Today the owner reaches a waiting submission only from the notification.
+- Scope:
+  - On «Простий», in the card «Зараз робимо», the owner and a trusted reviewer see "stage submitted" and the button «Перевірити роботу». It opens the existing acceptance screen (S-Accept).
+  - Several waiting submissions come oldest first.
+  - The owner no longer sees the switched-off contractor button, unless they perform works themselves.
+  - A viewer sees neither button.
+  - The new words go into every catalog.
+  - No server rule, migration or dependency change. Starts from a head that contains FX19B.
+- Acceptance criteria:
+  - RED→GREEN screen tests for owner, trusted person and viewer, on the real «Блокнот» with the real router.
+  - Words and look checked in light and dark, at the largest font, with 48 dp targets.
+  - Emulator scenario 8 runs on a new build, both accounts on «Простий»: planned work → submitted → returned with a reason → corrected and resubmitted → owner accepts from «Блокнот». Each step is in the database exactly once.
+  - A §10 report and an evidence file covering every criterion.
+- Verification: the new D5 screen suite and the words suite via the offload runner; the FX19B suites as regression; the full gate kit (lint, typecheck, full jest, build, android export, localization, evidence coverage); and the emulator scenario 8 log from the e2e probe kit.
