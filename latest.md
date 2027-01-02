@@ -1,102 +1,102 @@
 # Cesar latest report
 
-- Generated (UTC): 2027-01-02T10:04:03Z
+- Generated (UTC): 2027-01-02T19:33:58Z
 - Source repository: primelayer-dev/Milesign
 - Workflow: cezar 3-step chain (implement → cross-review → final report); this is step 3
-- Task: NAV1 — real-navigation test harness (expo-router + phone-like stand-ins) and flows 1–7 (start, sign-in/out per level, e-mail registration, Google, policy revision, password recovery, invitations); tests only
-- Source branch: cez/12b5e3c9
+- Task: CHM1P — production window for CHM1 (chat photo/voice media rules): backup, read-first, one-transaction apply of the owner-approved manifest, postcondition, key shred
+- Source branch: cez/7477e33e (local task branch; not pushed to the remote)
 - Task base ref / SHA: milesign/v1-integration @ 21e17e0946ad8d9093d0801048f8ce3feb7375a5
 - origin/main (merge base) SHA: 9f86b3820051cb0b64d2ba668552143fd2e90165
-- Head SHA: 9f4a0595463edb14fbcf9dbaecfee557f8d96d95
+- Head SHA: f85ba5ef01d467e4b9d84cc9c67b12af82c63d49
 - Pull request: none
 
 ## Diff statistics
 
-- Task diff (base SHA → head): 38 files changed, 2830 insertions(+), 0 deletions(-)
-- Product code changed: none (only test files under `__tests__/`, evidence, report, one generated STATUS.md row); no testID, no dependency, no lockfile change
-- Aggregate vs origin/main merge base: 13783 files changed, 16068341 insertions(+), 6337 deletions(-) (3450 commits; the integration line is not merged into main — that accumulated integration history is not this task's work)
-- Task commits after base: 9 (harness, flows 1–2, flows 3–4, flows 5–6, flow 7, evidence + report draft, known-failure rewrite, report + gate summaries, autosave of a review correction to the report)
+- Task diff (base SHA → head): 36 files changed, 4227 insertions(+), 0 deletions(-)
+- Product code changed: none (one new spec test, window records/tool under orchestrator/evidence, report, one generated STATUS.md row); no migration file, manifest, docs or lockfile changed
+- Aggregate vs origin/main merge base: 13781 files changed, 16069738 insertions(+), 6337 deletions(-) (3446 commits; the integration line is not merged into main — that accumulated history is not this task's work)
+- Task commits after base: 5 (window tool + plan test, window records, live-plan test, evidence + gate kit, §10 report + gate summaries)
 
 ## Changed files (task diff, base → head)
 
 - M STATUS.md
-- A artifacts/milesign/__tests__/screens/nav1-invitation.screen.test.tsx
-- A artifacts/milesign/__tests__/screens/nav1-phone-like-router-harness.screen.test.tsx
-- A artifacts/milesign/__tests__/screens/nav1-policy-and-recovery.screen.test.tsx
-- A artifacts/milesign/__tests__/screens/nav1-registration-and-google.screen.test.tsx
-- A artifacts/milesign/__tests__/screens/nav1-start-and-sign-in.screen.test.tsx
-- A artifacts/milesign/__tests__/testUtils/nav1PhoneRouter.tsx
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/01-install.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/01b-install-local.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/02-check-react-types.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/03-lint.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/04-typecheck.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/05-criterion-suites.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/05b-adjacent-suites.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/06-jest-full.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/06b-handoff-check.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/07-scripts-test.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/08-build.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/08b-typecheck-after-build.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/08c-build-rerun-heap.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/08d-typecheck-after-build-rerun.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/09-localization.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/09b-localization-rerun-mac.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/10-android-export.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/10a-scope.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/10d-evidence-coverage.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/10f-pem-guard.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/11-git-diff-check.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/12-git-status.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/13-negative-controls.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/14-git-status-final.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/14b-git-status-after-rerun.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/commit.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/exits-tail.txt
-- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/exits.txt
-- A orchestrator/evidence/NAV1-gate/negative-controls.sh
-- A orchestrator/evidence/NAV1.json
-- A orchestrator/reports/NAV1.md
+- A artifacts/milesign/__tests__/spec/chm1-chat-media-live-plan.test.ts
+- A orchestrator/evidence/CHM1P-gate/evidence-coverage.sh
+- A orchestrator/evidence/CHM1P-gate/gate.sh
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/00-worker-prepare.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/01-typecheck.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/02-lint.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/03-criterion-suites.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/07-full-jest.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/09-scope.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/10-handoff-check.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/11-pem-guard.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/12-git-diff-check.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/13-evidence-coverage.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/13a-manifest-rebuild.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/13b-install-local.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/13c-negative-controls.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/14-git-status.log
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/commit.txt
+- A orchestrator/evidence/CHM1P-gate/logs-2592c74f/exits.txt
+- A orchestrator/evidence/CHM1P-gate/negative-controls.sh
+- A orchestrator/evidence/CHM1P-gate/summarize.sh
+- A orchestrator/evidence/CHM1P-tooling/apply.mjs
+- A orchestrator/evidence/CHM1P-window/00-plan.json
+- A orchestrator/evidence/CHM1P-window/01-backup.json
+- A orchestrator/evidence/CHM1P-window/02-read-first.json
+- A orchestrator/evidence/CHM1P-window/03-precondition.json
+- A orchestrator/evidence/CHM1P-window/04-apply.json
+- A orchestrator/evidence/CHM1P-window/04-apply.sql
+- A orchestrator/evidence/CHM1P-window/05-postcondition.json
+- A orchestrator/evidence/CHM1P-window/key-shred.json
+- A orchestrator/evidence/CHM1P-window/postcondition-mcp.json
+- A orchestrator/evidence/CHM1P-window/read-first-query.sql
+- A orchestrator/evidence/CHM1P-window/verdict.json
+- A orchestrator/evidence/CHM1P.json
+- A orchestrator/reports/CHM1P.md
 
-## Verified gates
+## Production window (from committed records, confirmed by the reviewer's own read-only query)
 
-| gate | measured commit | status | exit / result |
+- Backup first: custom-format dump, 3356752 bytes, mode 600, restore list 4417 lines
+- Read-first (read-only role): catalog equal to the manifest precondition, no drift
+- Applied: exactly one version, 20261231090000 (chm1_chat_thread_media), plus its history row, in one transaction
+- Migration history: 118 → 119
+- Postcondition: equal to the manifest postcondition (checked by the window tool and by the read-only MCP)
+- DBJ1 migration: not in the window (DBJ1 not accepted; the owner's yes does not name it)
+- Production key file: shredded at the end of the window
+
+## Gates
+
+| Gate | Measured commit | Status | Exit |
 |---|---|---|---|
-| cezar final gate (Mac offload: install, lint, typecheck, full jest, typecheck, build, diff-check, status; then PEM guard) | head 9f4a0595 | PASS (with caveat) | exit 0; full jest 599/599 suites, 17352 passed, 13 skipped, 0 failed; build completed; PEM guard ok. Steps are joined by `;`, so exit 0 reflects the last step only; lint and typecheck results fall outside the captured tail and are not individually confirmed by this gate |
-| cezar implementation gate (same kit) | 3d16ecd6 + report commit | PASS (same caveat) | exit 0; full jest 599/599 suites, 17352 passed, 13 skipped; PEM guard ok |
-| task gate: install, react-types, lint, typecheck | 3d16ecd6 | PASS | exit 0 each |
-| task gate: the five new suites (criterion) | 3d16ecd6 | PASS | 5/5 suites, 37/37 tests (Mac) |
-| task gate: adjacent suites (FX18/FX18B, direction-restart, req-9/45/46/56/173/174, jestProjects) | 3d16ecd6 | PASS | 20/20 suites, 328 tests |
-| task gate: full jest | 3d16ecd6 | PASS | 599/599 suites, 17352 passed, 13 skipped (Mac; exit read from the log, not captured directly) |
-| task gate: build | 3d16ecd6 | FAIL then PASS | first run exit 134 (heap); re-run with larger heap exit 0 |
-| task gate: localization suites | 3d16ecd6 | FAIL then PASS | VPS exit 1 (3 suites: jest worker out of memory); Mac re-run 22/22 suites, 1766 tests, exit 0 |
-| task gate: Android export, scope, evidence coverage, PEM guard, diff-check, git status, scripts test | 3d16ecd6 | PASS | exit 0 each |
-| task gate: negative controls (3) | 3d16ecd6 | PASS | 3/3 held (each deliberate break turned its suite red) |
-| gate freshness: no artifacts/lib/scripts/lockfile change from 3d16ecd6 to head | — | PASS | empty diff |
+| Task gate kit (typecheck, lint, criterion suites, full jest, scope, handoff check, secret/PEM guard, diff check, evidence coverage, manifest rebuild, negative controls 8/8, clean status) | 2592c74f | PASS, all 15 steps | 0 |
+| Product paths changed between gate commit and head | 2592c74f → f85ba5ef | empty (logs describe the final code) | — |
+| Evidence coverage (CHM1P.A1, CHM1P.R) | f85ba5ef | "every acceptance id covered" | 0 |
+| cezar final gate (install, lint, typecheck, full jest, root typecheck, build, diff checks, PEM guard), offloaded worker, one reconnect | f85ba5ef | PASS | 0 |
+
+## Test counts
+
+- Full jest, task gate on 2592c74f: 595/595 suites passed
+- Full jest, cezar final gate on f85ba5ef: 595 suites passed of 595; 17328 tests passed, 13 skipped, 17341 total
+- Criterion suites (10 files incl. chm1-chat-media-live-plan): exit 0
 
 ## Review verdict
 
-Independent review (step 2): approve with one correction — a wrong file:line in the report's NAV1-F2 cause was fixed (report only, outside the gated code). The review confirmed no product change, the harness uses the real router over the committed route tree, both findings come from the app and not the harness, and evidence coverage is complete. Deviation explained in the report: the spec asked for `test.failing`, but an accepted test forbids it under `__tests__`, so each known failure is a named plain test pinning today's wrong outcome (red once fixed).
-
-## Findings (recorded, not fixed here — tests only)
-
-- NAV1-F1 (HIGH): a letter's link that starts the closed app on a device with a kept session lands on the home; the link is never redeemed. Cause not pinned (likely the root layout's start while the session loads).
-- NAV1-F2 (HIGH): an invitation opened while signed out is not resumed after a plain sign-in; the user lands on the home. Cause identified: the return to a pending invitation only runs when an onboarding gate lifts; the auth layout's signed-in redirect ignores the pending invitation.
-
-Both block build 1.0.7 under the coordinator's rule until fixed.
+- Independent cross-review (step 2): no blocking defects; approve. Independently confirmed the live history (119, head 20261231090000), the dump size/hash/list count, the key file's absence, no secrets in the diff, the gate-log asset hash, and evidence coverage.
 
 ## Remaining risks
 
-- Two HIGH findings are open; RC107 stays blocked until each has an accepted fix.
-- Flows 8–12 are not covered yet (separate task NAV1B).
-- The harness stand-ins model the phone's link and network behaviour; they are not a device test.
-- The gate kits' exit code reflects only the last step; build and localization needed heap-related re-runs on this host.
-- Ready for human review: yes — tests-only patch, gate green on the measured code, findings documented.
+- Rollback description conflict: the task order says chat files attached after the window stay stored if the change is rolled back; CHM1's accepted rollback.sql and window document delete their records. No rollback is needed now; must be settled before anyone runs rollback.sql.
+- The production write access grant is still open; the coordinator should revoke it after acceptance. Key rotation remains the owner's final step.
+- Dead re-run guard in the window tool (checks a file name the tool never writes). Harmless: a second run fails the history check (119 vs 118) and the transaction guards before writing.
+- Final-gate build printed Expo version-compatibility warnings (expo-asset, @types/jest); pre-existing, not from this task, build completed.
+- Ready for human review: yes (branch is local; no PR).
 
-## Proposed next task (not created, not started)
+## Proposed next task (not created)
 
-**FX-NAV1-F2 — resume a pending invitation after a plain sign-in**
-- Purpose: restore the laid-down behaviour (#56: return the user to the invitation after sign-in), closing a HIGH finding that blocks RC107.
-- Scope: the app's auth layout signed-in redirect and/or root layout invitation-return logic only; turn the three NAV1-F2 pinned tests into plain tests asserting the invitation screen; no other behaviour, look or dependency change.
-- Acceptance: signed out → invitation link → sign in → ends on the invitation route with its heading for valid, expired and another-account cases; all NAV1 suites and the FX18/FX18B suites green; full jest green.
-- Verification: the invitation NAV1 suite and adjacent FX18/FX18B suites via the offload runner; full jest, lint, typecheck and build on the final commit; evidence-coverage check.
+- **CHM1R — rehearse CHM1 rollback on the local replay and record its effect on post-window chat files.**
+  - Purpose: produce evidence for the open rollback-description conflict so the coordinator can decide which description is authoritative before rollback.sql is ever needed.
+  - Scope: one new spec test under artifacts/milesign/__tests__/spec/ plus evidence and report for the task; no change to rollback.sql, migrations, the manifest, docs, the app or production.
+  - Acceptance: on the local replay after the CHM1 migration, a chat photo and voice note attached to a thread are created; rollback.sql runs in one transaction; the test records whether their rows and stored objects survive and who can read them; the catalog afterwards equals the manifest precondition; the report states the measured behaviour next to both descriptions.
+  - Verification: the new spec test and chm1-chat-media-policies / chm1-chat-media-live-plan through the offloaded jest runner; evidence-coverage check exit 0; diff scope limited to the test, evidence and report.
