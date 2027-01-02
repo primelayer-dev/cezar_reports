@@ -1,171 +1,102 @@
 # Cesar latest report
 
-- Generated (UTC): 2027-01-02T01:02:06Z
+- Generated (UTC): 2027-01-02T10:04:03Z
 - Source repository: primelayer-dev/Milesign
 - Workflow: cezar 3-step chain (implement → cross-review → final report); this is step 3
-- Task: FX19C — "Simple" level: owner's way to a waiting submission ("Перевірити роботу") + emulator scenario 8
-- Source branch: cez/6ef218bc
-- Task base ref / SHA: milesign/v1-integration @ fa471c8974a11e6264b1d195eab79255d016b045
+- Task: NAV1 — real-navigation test harness (expo-router + phone-like stand-ins) and flows 1–7 (start, sign-in/out per level, e-mail registration, Google, policy revision, password recovery, invitations); tests only
+- Source branch: cez/12b5e3c9
+- Task base ref / SHA: milesign/v1-integration @ 21e17e0946ad8d9093d0801048f8ce3feb7375a5
 - origin/main (merge base) SHA: 9f86b3820051cb0b64d2ba668552143fd2e90165
-- Head SHA: a203ea38bb78d237e194d4347308fdc238eeccb9
+- Head SHA: 9f4a0595463edb14fbcf9dbaecfee557f8d96d95
 - Pull request: none
 
 ## Diff statistics
 
-- Task diff (base SHA → head): 105 files changed, 4487 insertions(+), 79 deletions(-)
-- Aggregate vs origin/main merge base: 13652 files changed, 16057316 insertions(+), 6341 deletions(-) (3424 commits; the integration line is not merged into main — that accumulated integration history is not this task's work)
-- Task commits after base: 7 (red tests, D5 fix, gate kit, emulator-run file, report, test-clock fix, report update)
+- Task diff (base SHA → head): 38 files changed, 2830 insertions(+), 0 deletions(-)
+- Product code changed: none (only test files under `__tests__/`, evidence, report, one generated STATUS.md row); no testID, no dependency, no lockfile change
+- Aggregate vs origin/main merge base: 13783 files changed, 16068341 insertions(+), 6337 deletions(-) (3450 commits; the integration line is not merged into main — that accumulated integration history is not this task's work)
+- Task commits after base: 9 (harness, flows 1–2, flows 3–4, flows 5–6, flow 7, evidence + report draft, known-failure rewrite, report + gate summaries, autosave of a review correction to the report)
 
 ## Changed files (task diff, base → head)
 
 - M STATUS.md
-- M artifacts/milesign/__tests__/screens/ab3c-simple-screens.screen.test.tsx
-- M artifacts/milesign/__tests__/screens/dxf2-home-today-task.screen.test.tsx
-- M artifacts/milesign/__tests__/screens/fx19b-simple-start-and-submit.screen.test.tsx
-- A artifacts/milesign/__tests__/screens/fx19c-simple-owner-review-way.screen.test.tsx
-- A artifacts/milesign/__tests__/spec/fx19c-simple-words-and-look.test.ts
-- M artifacts/milesign/__tests__/spec/fx8-simple-photo-viewer.test.tsx
-- M artifacts/milesign/components/simple/SimpleNotebook.tsx
-- A artifacts/milesign/components/simple/SimpleReviewWay.tsx
-- M artifacts/milesign/hooks/useSimpleLevel.ts
-- M artifacts/milesign/i18n/catalogs/ar-AE.ts
-- M artifacts/milesign/i18n/catalogs/ar.ts
-- M artifacts/milesign/i18n/catalogs/cs.ts
-- M artifacts/milesign/i18n/catalogs/da.ts
-- M artifacts/milesign/i18n/catalogs/de.ts
-- M artifacts/milesign/i18n/catalogs/en-GB.ts
-- M artifacts/milesign/i18n/catalogs/en.ts
-- M artifacts/milesign/i18n/catalogs/es-MX.ts
-- M artifacts/milesign/i18n/catalogs/es.ts
-- M artifacts/milesign/i18n/catalogs/et.ts
-- M artifacts/milesign/i18n/catalogs/fr.ts
-- M artifacts/milesign/i18n/catalogs/hi.ts
-- M artifacts/milesign/i18n/catalogs/hu.ts
-- M artifacts/milesign/i18n/catalogs/id.ts
-- M artifacts/milesign/i18n/catalogs/it.ts
-- M artifacts/milesign/i18n/catalogs/ja.ts
-- M artifacts/milesign/i18n/catalogs/ko.ts
-- M artifacts/milesign/i18n/catalogs/lt.ts
-- M artifacts/milesign/i18n/catalogs/lv.ts
-- M artifacts/milesign/i18n/catalogs/nb.ts
-- M artifacts/milesign/i18n/catalogs/nl.ts
-- M artifacts/milesign/i18n/catalogs/pl.ts
-- M artifacts/milesign/i18n/catalogs/pt-BR.ts
-- M artifacts/milesign/i18n/catalogs/ro.ts
-- M artifacts/milesign/i18n/catalogs/sk.ts
-- M artifacts/milesign/i18n/catalogs/sv.ts
-- M artifacts/milesign/i18n/catalogs/th.ts
-- M artifacts/milesign/i18n/catalogs/tr.ts
-- M artifacts/milesign/i18n/catalogs/uk.ts
-- M artifacts/milesign/i18n/catalogs/vi.ts
-- M artifacts/milesign/i18n/catalogs/zh-Hans.ts
-- M artifacts/milesign/i18n/catalogs/zh-Hant.ts
-- M artifacts/milesign/utils/simpleLevel.ts
-- M docs/design/dx/board_differences_simple.md
-- M docs/design/dx/features_simple.md
-- M docs/localization_inventory.json
-- A docs/qa/fx19b_emulator_run.json
-- A orchestrator/evidence/FX19C-gate/categorise-added.cjs
-- A orchestrator/evidence/FX19C-gate/evidence-coverage.sh
-- A orchestrator/evidence/FX19C-gate/gate.sh
-- A orchestrator/evidence/FX19C-gate/inventory-added.json
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/01-install.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/01b-install-local.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/02-check-react-types.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/03-lint.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/04-typecheck.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/04b-handoff-check-early.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/05-criterion-suites.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/05b-rules-suites.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/06-jest-full-s1.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/06-jest-full-s2.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/06-jest-full-s3.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/06b-handoff-check.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/07-scripts-test.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/08-build.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/08b-typecheck-after-build.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/09-localization.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/10-android-export.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/10a-scope.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/10d-evidence-coverage.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/10f-pem-guard.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/11-git-diff-check.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/12-git-status.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/14-git-status-final.log
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/commit.txt
-- A orchestrator/evidence/FX19C-gate/logs-59f63eeb/exits.txt
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/01-install.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/01b-install-local.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/02-check-react-types.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/03-lint.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/04-typecheck.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/04b-handoff-check-early.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/05-criterion-suites.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/05b-rules-suites.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/06-jest-full-s1.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/06-jest-full-s2.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/06-jest-full-s3.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/06b-handoff-check.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/07-scripts-test.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/08-build.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/08b-typecheck-after-build.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/09-localization.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/10-android-export.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/10a-scope.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/10d-evidence-coverage.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/10f-pem-guard.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/11-git-diff-check.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/12-git-status.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/14-git-status-final.log
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/commit.txt
-- A orchestrator/evidence/FX19C-gate/logs-8890b7b3/exits.txt
-- A orchestrator/evidence/FX19C-gate/realign-inventory.cjs
-- A orchestrator/evidence/FX19C-gate/realign.sh
-- A orchestrator/evidence/FX19C.json
-- A orchestrator/reports/FX19C.md
+- A artifacts/milesign/__tests__/screens/nav1-invitation.screen.test.tsx
+- A artifacts/milesign/__tests__/screens/nav1-phone-like-router-harness.screen.test.tsx
+- A artifacts/milesign/__tests__/screens/nav1-policy-and-recovery.screen.test.tsx
+- A artifacts/milesign/__tests__/screens/nav1-registration-and-google.screen.test.tsx
+- A artifacts/milesign/__tests__/screens/nav1-start-and-sign-in.screen.test.tsx
+- A artifacts/milesign/__tests__/testUtils/nav1PhoneRouter.tsx
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/01-install.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/01b-install-local.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/02-check-react-types.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/03-lint.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/04-typecheck.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/05-criterion-suites.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/05b-adjacent-suites.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/06-jest-full.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/06b-handoff-check.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/07-scripts-test.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/08-build.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/08b-typecheck-after-build.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/08c-build-rerun-heap.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/08d-typecheck-after-build-rerun.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/09-localization.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/09b-localization-rerun-mac.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/10-android-export.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/10a-scope.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/10d-evidence-coverage.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/10f-pem-guard.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/11-git-diff-check.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/12-git-status.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/13-negative-controls.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/14-git-status-final.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/14b-git-status-after-rerun.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/commit.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/exits-tail.txt
+- A orchestrator/evidence/NAV1-gate/logs-3d16ecd6/exits.txt
+- A orchestrator/evidence/NAV1-gate/negative-controls.sh
+- A orchestrator/evidence/NAV1.json
+- A orchestrator/reports/NAV1.md
 
-## Verified gates (final gate measured commit 59f63eeb; product/test tree identical to head — `git diff --name-only GATE HEAD` over app, lib, scripts and lockfiles is empty)
+## Verified gates
 
-| Step | Status | Exit |
-|---|---|---|
-| install (frozen lockfile) | PASS | 0 |
-| react-types check | PASS | 0 |
-| lint | PASS | 0 |
-| typecheck (before and after build) | PASS | 0 |
-| handoff check (early and late) | PASS | 0 |
-| criterion suites (FX19C D5 + words/look, FX19B suites) | PASS — 5/5 suites, 48/48 tests | 0 |
-| rules suites against real migrations (req-62/63/64/65/113) | PASS — 5/5 suites, 80/80 tests | 0 |
-| full jest, 3 shards | PASS — 592/592 suites, 17,289 passed, 13 skipped | 0 |
-| scripts tests | PASS | 0 |
-| web build | PASS | 0 |
-| localization suites | PASS — 22/22 suites, 1,766 tests | 0 |
-| android export | PASS | 0 |
-| scope (no dependency / app.json / migration / policy change) | PASS | 0 |
-| evidence coverage (re-run in this step on head) | PASS — every acceptance id covered | 0 |
-| PEM key-material guard | PASS | 0 |
-| git diff --check, clean tree | PASS | 0 |
-
-- An earlier gate on 8890b7b3 also passed; the controller's verification on 38df3051 then failed 8 tests in a 22:00–24:00 UTC date window (Kyiv-midnight clock assumptions in three older test files). These were fixed in test clocks only (assertions unchanged), and the gate above was re-run on the fix.
-- Emulator (Android, GitHub Actions run 53194475659, conclusion success): scenario 8 ran to the end, 9 of 9 checks PASS on the first run, with both accounts on "Simple" and no help from the kit. The database held one row per step. 41 billed minutes. The app was built from the task's product commit 9dfaf450 merged into e2e/probe (520c8333). Only test files changed after 9dfaf450.
-- RED → GREEN: the D5 suite failed on the start product (6 of 8 tests) and passes after the fix.
-- Gate log zips and emulator media were uploaded as draft-release assets.
+| gate | measured commit | status | exit / result |
+|---|---|---|---|
+| cezar final gate (Mac offload: install, lint, typecheck, full jest, typecheck, build, diff-check, status; then PEM guard) | head 9f4a0595 | PASS (with caveat) | exit 0; full jest 599/599 suites, 17352 passed, 13 skipped, 0 failed; build completed; PEM guard ok. Steps are joined by `;`, so exit 0 reflects the last step only; lint and typecheck results fall outside the captured tail and are not individually confirmed by this gate |
+| cezar implementation gate (same kit) | 3d16ecd6 + report commit | PASS (same caveat) | exit 0; full jest 599/599 suites, 17352 passed, 13 skipped; PEM guard ok |
+| task gate: install, react-types, lint, typecheck | 3d16ecd6 | PASS | exit 0 each |
+| task gate: the five new suites (criterion) | 3d16ecd6 | PASS | 5/5 suites, 37/37 tests (Mac) |
+| task gate: adjacent suites (FX18/FX18B, direction-restart, req-9/45/46/56/173/174, jestProjects) | 3d16ecd6 | PASS | 20/20 suites, 328 tests |
+| task gate: full jest | 3d16ecd6 | PASS | 599/599 suites, 17352 passed, 13 skipped (Mac; exit read from the log, not captured directly) |
+| task gate: build | 3d16ecd6 | FAIL then PASS | first run exit 134 (heap); re-run with larger heap exit 0 |
+| task gate: localization suites | 3d16ecd6 | FAIL then PASS | VPS exit 1 (3 suites: jest worker out of memory); Mac re-run 22/22 suites, 1766 tests, exit 0 |
+| task gate: Android export, scope, evidence coverage, PEM guard, diff-check, git status, scripts test | 3d16ecd6 | PASS | exit 0 each |
+| task gate: negative controls (3) | 3d16ecd6 | PASS | 3/3 held (each deliberate break turned its suite red) |
+| gate freshness: no artifacts/lib/scripts/lockfile change from 3d16ecd6 to head | — | PASS | empty diff |
 
 ## Review verdict
 
-- Cross-review step: finished with status done. Its verdict text was not available to this step, so no approve/changes verdict is claimed.
-- Final inspection (this step): ready for human review.
+Independent review (step 2): approve with one correction — a wrong file:line in the report's NAV1-F2 cause was fixed (report only, outside the gated code). The review confirmed no product change, the harness uses the real router over the committed route tree, both findings come from the app and not the harness, and evidence coverage is complete. Deviation explained in the report: the spec asked for `test.failing`, but an accepted test forbids it under `__tests__`, so each known failure is a named plain test pinning today's wrong outcome (red once fixed).
+
+## Findings (recorded, not fixed here — tests only)
+
+- NAV1-F1 (HIGH): a letter's link that starts the closed app on a device with a kept session lands on the home; the link is never redeemed. Cause not pinned (likely the root layout's start while the session loads).
+- NAV1-F2 (HIGH): an invitation opened while signed out is not resumed after a plain sign-in; the user lands on the home. Cause identified: the return to a pending invitation only runs when an onboarding gate lifts; the auth layout's signed-in redirect ignores the pending invitation.
+
+Both block build 1.0.7 under the coordinator's rule until fixed.
 
 ## Remaining risks
 
-- The emulator is Android x86_64 on a CI runner, not the owner's phone. Device acceptance is still open.
-- One FX19B test assertion was changed (viewer: the button is now absent, not pressable), because D5 requires "a viewer sees neither button". The report names the reason. A reviewer should confirm it.
-- Report wording: §4 says "no other test was changed". The later test-clock fix touched three more test files, and §8a documents that. This is a small inconsistency in the report, not in the code.
-- The stage screen (S-Task) still has no "Перевірити роботу". This is raised as an owner proposal and was not built.
-- Tests in older suites depend on the time of day (the Kyiv/UTC midnight window). Other suites may still carry the same assumption.
+- Two HIGH findings are open; RC107 stays blocked until each has an accepted fix.
+- Flows 8–12 are not covered yet (separate task NAV1B).
+- The harness stand-ins model the phone's link and network behaviour; they are not a device test.
+- The gate kits' exit code reflects only the last step; build and localization needed heap-related re-runs on this host.
+- Ready for human review: yes — tests-only patch, gate green on the measured code, findings documented.
 
-## Proposed next task (not created)
+## Proposed next task (not created, not started)
 
-**Purpose:** remove time-of-day flakiness from the full jest suite. The controller's verification failed on 38df3051 only because it ran between 22:00 and 24:00 UTC.
-**Scope:** test files under the app's __tests__ only. Find every suite that seeds rows on "today" without pinning the clock. Pin the clock with the existing helper pattern (midday Date plus calendar-day reset). No product code, and no assertion changes.
-**Acceptance criteria:** the full jest passes with the system clock moved to 22:30 UTC and to 23:59 UTC (Kyiv's next day), as well as at midday. Every edited test keeps its assertions byte-identical.
-**Verification:** full jest with a moved-clock preload at 22:30 UTC and at 23:59 UTC, plus a normal full jest. Diff review that only clock setup lines changed.
+**FX-NAV1-F2 — resume a pending invitation after a plain sign-in**
+- Purpose: restore the laid-down behaviour (#56: return the user to the invitation after sign-in), closing a HIGH finding that blocks RC107.
+- Scope: the app's auth layout signed-in redirect and/or root layout invitation-return logic only; turn the three NAV1-F2 pinned tests into plain tests asserting the invitation screen; no other behaviour, look or dependency change.
+- Acceptance: signed out → invitation link → sign in → ends on the invitation route with its heading for valid, expired and another-account cases; all NAV1 suites and the FX18/FX18B suites green; full jest green.
+- Verification: the invitation NAV1 suite and adjacent FX18/FX18B suites via the offload runner; full jest, lint, typecheck and build on the final commit; evidence-coverage check.
